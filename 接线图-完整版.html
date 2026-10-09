@@ -1,0 +1,406 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>知途AI引路杖 - 完整接线图</title>
+<style>
+  body { font-family: -apple-system, "Microsoft YaHei", sans-serif; margin: 0; padding: 20px; background: #f5f5f5; color: #333; }
+  h1 { text-align: center; color: #2c3e50; }
+  h2 { color: #2c3e50; margin: 30px 0 15px 0; padding-bottom: 8px; border-bottom: 2px solid #3498db; }
+  h3 { color: #34495e; margin-top: 25px; }
+  .container { max-width: 1400px; margin: 0 auto; }
+  .diagram-wrap { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; overflow-x: auto; }
+  svg { display: block; margin: 0 auto; }
+  .legend { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  .legend-line { width: 30px; height: 4px; border-radius: 2px; }
+  table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }
+  th { background: #3498db; color: white; padding: 12px; text-align: left; font-weight: 500; }
+  td { padding: 10px 12px; border-bottom: 1px solid #eee; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover { background: #f8f9fa; }
+  .pin { font-family: monospace; background: #ecf0f1; padding: 2px 6px; border-radius: 3px; font-weight: bold; }
+  .comp { font-weight: 500; color: #2c3e50; }
+  .clickable { cursor: pointer; transition: all 0.2s; }
+  .clickable:hover { filter: brightness(1.08); }
+  .highlighted { filter: drop-shadow(0 0 8px gold); }
+  .dimmed { opacity: 0.5; }
+  .info { background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; border-radius: 4px; margin-bottom: 20px; }
+  .info h3 { margin-top: 0; color: #856404; }
+  pre { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🦯 知途AI引路杖 - 完整接线图</h1>
+
+<div class="info">
+<h3>💡 使用说明</h3>
+<p>鼠标悬停在任意模块上，会高亮显示该模块的所有连线。点击模块可锁定/解锁高亮。</p>
+<p><strong>总共使用 17 个引脚</strong>（D2-D13 全部 12 个 + A0、A2、A3、A4、A5 共 5 个），剩余 A1 备用。</p>
+</div>
+
+<div class="diagram-wrap">
+<svg viewBox="0 0 1400 900" xmlns="http://www.w3.org/2000/svg" style="max-width: 1400px; width: 100%; height: auto;">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.2"/>
+    </filter>
+    <linearGradient id="arduino-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00979C"/>
+      <stop offset="100%" stop-color="#007A7E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Arduino Uno (center) -->
+  <g id="arduino" class="clickable" transform="translate(550, 350)">
+    <rect width="300" height="200" rx="15" fill="url(#arduino-grad)" filter="url(#shadow)"/>
+    <text x="150" y="40" text-anchor="middle" fill="white" font-size="24" font-weight="bold">Arduino Uno</text>
+    <text x="150" y="65" text-anchor="middle" fill="#b2ebf2" font-size="13">ATmega328P · 14 Digital + 6 Analog</text>
+    <g transform="translate(15, 85)"><text x="0" y="0" fill="#ffeb3b" font-size="11" font-weight="bold">DIGITAL PINS</text></g>
+    <g transform="translate(10, 95)">
+      <g><rect width="18" height="14" fill="#555"/><text x="9" y="11" text-anchor="middle" fill="white" font-size="9">D0</text></g>
+      <g transform="translate(20,0)"><rect width="18" height="14" fill="#555"/><text x="9" y="11" text-anchor="middle" fill="white" font-size="9">D1</text></g>
+      <g transform="translate(40,0)"><rect width="18" height="14" fill="#e74c3c"/><text x="9" y="11" text-anchor="middle" fill="white" font-size="9">D2</text></g>
+      <g transform="translate(60,0)"><rect width="18" height="14" fill="#e74c3c"/><text x="9" y="11" text-anchor="middle" fill="white" font-size="9">D3</text></g>
+      <g transform="translate(80,0)"><rect width="18" height="14" fill="#e67e22"/><text x="9" y="11" text-anchor="middle" fill="white" font-size="9">D4</text></g>
+      <g transform="translate(100,0)"><rect width="18" height="14" fill="#9b59b6"/><text x="9" y="11" text-anchor="middle" fill="white" font-size="9">D5</text></g>
+      <g transform="translate(120,0)"><rect width="18" height="14" fill="#9b59b6"/><text x="9" y="11" text-anchor="middle" fill="white" font-size="9">D6</text></g>
+      <g transform="translate(140,0)"><rect width="18" height="14" fill="#e67e22"/><text x="9" y="11" text-anchor="middle" fill="white" font-size="9">D7</text></g>
+      <g transform="translate(160,0)"><rect width="18" height="14" fill="#2ecc71"/><text x="9" y="11" text-anchor="middle" fill="white" font-size="9">D8</text></g>
+      <g transform="translate(180,0)"><rect width="18" height="14" fill="#2ecc71"/><text x="9" y="11" text-anchor="middle" fill="white" font-size="9">D9</text></g>
+      <g transform="translate(200,0)"><rect width="18" height="14" fill="#3498db"/><text x="9" y="11" text-anchor="middle" fill="white" font-size="9">D10</text></g>
+      <g transform="translate(220,0)"><rect width="18" height="14" fill="#3498db"/><text x="9" y="11" text-anchor="middle" fill="white" font-size="9">D11</text></g>
+      <g transform="translate(240,0)"><rect width="18" height="14" fill="#f39c12"/><text x="9" y="11" text-anchor="middle" fill="white" font-size="9">D12</text></g>
+      <g transform="translate(260,0)"><rect width="18" height="14" fill="#e84393"/><text x="9" y="11" text-anchor="middle" fill="white" font-size="9">D13</text></g>
+    </g>
+    <g transform="translate(15, 140)"><text x="0" y="0" fill="#ffeb3b" font-size="11" font-weight="bold">ANALOG PINS</text></g>
+    <g transform="translate(10, 150)">
+      <g><rect width="28" height="14" fill="#1abc9c"/><text x="14" y="11" text-anchor="middle" fill="white" font-size="9">A0</text></g>
+      <g transform="translate(32,0)"><rect width="28" height="14" fill="#555"/><text x="14" y="11" text-anchor="middle" fill="white" font-size="9">A1</text></g>
+      <g transform="translate(64,0)"><rect width="28" height="14" fill="#f39c12"/><text x="14" y="11" text-anchor="middle" fill="white" font-size="9">A2</text></g>
+      <g transform="translate(96,0)"><rect width="28" height="14" fill="#1abc9c"/><text x="14" y="11" text-anchor="middle" fill="white" font-size="9">A3</text></g>
+      <g transform="translate(128,0)"><rect width="28" height="14" fill="#34495e"/><text x="14" y="11" text-anchor="middle" fill="white" font-size="9">A4</text></g>
+      <g transform="translate(160,0)"><rect width="28" height="14" fill="#34495e"/><text x="14" y="11" text-anchor="middle" fill="white" font-size="9">A5</text></g>
+    </g>
+    <g transform="translate(15, 180)">
+      <rect width="30" height="14" fill="#c0392b"/><text x="15" y="11" text-anchor="middle" fill="white" font-size="9" font-weight="bold">5V</text>
+      <rect x="35" width="30" height="14" fill="#2c3e50"/><text x="50" y="11" text-anchor="middle" fill="white" font-size="9" font-weight="bold">GND</text>
+    </g>
+  </g>
+
+  <!-- Front HC-SR04 -->
+  <g id="front-hc" class="clickable module" transform="translate(50, 80)">
+    <rect width="180" height="100" rx="10" fill="#e74c3c" filter="url(#shadow)"/>
+    <text x="90" y="25" text-anchor="middle" fill="white" font-size="16" font-weight="bold">HC-SR04 #1</text>
+    <text x="90" y="45" text-anchor="middle" fill="#ffebee" font-size="12">前方超声波</text>
+    <text x="90" y="70" text-anchor="middle" fill="white" font-size="11">Trig→D2 Echo→D3</text>
+    <text x="90" y="88" text-anchor="middle" fill="#ffeb3b" font-size="10">朝向：正前方</text>
+  </g>
+
+  <!-- Left HC-SR04 -->
+  <g id="left-hc" class="clickable module" transform="translate(50, 220)">
+    <rect width="180" height="100" rx="10" fill="#e67e22" filter="url(#shadow)"/>
+    <text x="90" y="25" text-anchor="middle" fill="white" font-size="16" font-weight="bold">HC-SR04 #2</text>
+    <text x="90" y="45" text-anchor="middle" fill="#fff3e0" font-size="12">左侧超声波</text>
+    <text x="90" y="70" text-anchor="middle" fill="white" font-size="11">Trig→D4 Echo→D7</text>
+    <text x="90" y="88" text-anchor="middle" fill="#ffeb3b" font-size="10">朝向：左前方 45°</text>
+  </g>
+
+  <!-- Stairs HC-SR04 -->
+  <g id="stairs-hc" class="clickable module" transform="translate(50, 360)">
+    <rect width="180" height="100" rx="10" fill="#2ecc71" filter="url(#shadow)"/>
+    <text x="90" y="25" text-anchor="middle" fill="white" font-size="16" font-weight="bold">HC-SR04 #3</text>
+    <text x="90" y="45" text-anchor="middle" fill="#e8f5e9" font-size="12">台阶检测</text>
+    <text x="90" y="70" text-anchor="middle" fill="white" font-size="11">Trig→D8 Echo→D9</text>
+    <text x="90" y="88" text-anchor="middle" fill="#ffeb3b" font-size="10">朝向：向下 30-45°</text>
+  </g>
+
+  <!-- Right Motor -->
+  <g id="right-motor" class="clickable module" transform="translate(50, 500)">
+    <rect width="180" height="100" rx="10" fill="#9b59b6" filter="url(#shadow)"/>
+    <text x="90" y="25" text-anchor="middle" fill="white" font-size="16" font-weight="bold">振动马达 (右)</text>
+    <text x="90" y="45" text-anchor="middle" fill="#f3e5f5" font-size="12">经三极管驱动</text>
+    <text x="90" y="70" text-anchor="middle" fill="white" font-size="11">D5 → 1kΩ → B极</text>
+    <text x="90" y="88" text-anchor="middle" fill="#ffeb3b" font-size="10">+二极管保护</text>
+  </g>
+
+  <!-- Left Motor -->
+  <g id="left-motor" class="clickable module" transform="translate(50, 640)">
+    <rect width="180" height="100" rx="10" fill="#9b59b6" filter="url(#shadow)"/>
+    <text x="90" y="25" text-anchor="middle" fill="white" font-size="16" font-weight="bold">振动马达 (左)</text>
+    <text x="90" y="45" text-anchor="middle" fill="#f3e5f5" font-size="12">经三极管驱动</text>
+    <text x="90" y="70" text-anchor="middle" fill="white" font-size="11">D6 → 1kΩ → B极</text>
+    <text x="90" y="88" text-anchor="middle" fill="#ffeb3b" font-size="10">+二极管保护</text>
+  </g>
+
+  <!-- ESP32-CAM -->
+  <g id="esp32-cam" class="clickable module" transform="translate(1170, 80)">
+    <rect width="180" height="110" rx="10" fill="#3498db" filter="url(#shadow)"/>
+    <text x="90" y="25" text-anchor="middle" fill="white" font-size="16" font-weight="bold">ESP32-CAM</text>
+    <text x="90" y="45" text-anchor="middle" fill="#e3f2fd" font-size="12">📷 AI 摄像头</text>
+    <text x="90" y="65" text-anchor="middle" fill="white" font-size="11">TX → Arduino D10</text>
+    <text x="90" y="80" text-anchor="middle" fill="white" font-size="11">RX ← Arduino D11</text>
+    <text x="90" y="100" text-anchor="middle" fill="#ffeb3b" font-size="10">单独 USB 供电！</text>
+  </g>
+
+  <!-- MPU6050 -->
+  <g id="mpu6050" class="clickable module" transform="translate(1170, 230)">
+    <rect width="180" height="100" rx="10" fill="#34495e" filter="url(#shadow)"/>
+    <text x="90" y="25" text-anchor="middle" fill="white" font-size="16" font-weight="bold">MPU6050</text>
+    <text x="90" y="45" text-anchor="middle" fill="#cfd8dc" font-size="12">🎯 摔倒检测</text>
+    <text x="90" y="70" text-anchor="middle" fill="white" font-size="11">SDA→A4  SCL→A5</text>
+    <text x="90" y="88" text-anchor="middle" fill="#ffeb3b" font-size="10">I2C 通信</text>
+  </g>
+
+  <!-- DFPlayer -->
+  <g id="dfplayer" class="clickable module" transform="translate(1170, 370)">
+    <rect width="180" height="100" rx="10" fill="#f39c12" filter="url(#shadow)"/>
+    <text x="90" y="25" text-anchor="middle" fill="white" font-size="16" font-weight="bold">DFPlayer Mini</text>
+    <text x="90" y="45" text-anchor="middle" fill="#fff8e1" font-size="12">🔊 语音播报</text>
+    <text x="90" y="70" text-anchor="middle" fill="white" font-size="11">RX ← Arduino D12</text>
+    <text x="90" y="88" text-anchor="middle" fill="#ffeb3b" font-size="10">+ 喇叭 + TF卡</text>
+  </g>
+
+  <!-- Buzzer -->
+  <g id="buzzer" class="clickable module" transform="translate(1170, 510)">
+    <rect width="180" height="100" rx="10" fill="#e84393" filter="url(#shadow)"/>
+    <text x="90" y="25" text-anchor="middle" fill="white" font-size="16" font-weight="bold">有源蜂鸣器</text>
+    <text x="90" y="45" text-anchor="middle" fill="#fce4ec" font-size="12">🚨 摔倒报警</text>
+    <text x="90" y="70" text-anchor="middle" fill="white" font-size="11">D13 → 蜂鸣器(+)</text>
+    <text x="90" y="88" text-anchor="middle" fill="#ffeb3b" font-size="10">5V 有源型</text>
+  </g>
+
+  <!-- LED + Photo -->
+  <g id="led-photo" class="clickable module" transform="translate(1170, 650)">
+    <rect width="180" height="110" rx="10" fill="#1abc9c" filter="url(#shadow)"/>
+    <text x="90" y="25" text-anchor="middle" fill="white" font-size="16" font-weight="bold">LED + 光敏电阻</text>
+    <text x="90" y="45" text-anchor="middle" fill="#e0f2f1" font-size="12">💡 夜间警示</text>
+    <text x="90" y="65" text-anchor="middle" fill="white" font-size="11">LED: A3 → 220Ω → (+)</text>
+    <text x="90" y="80" text-anchor="middle" fill="white" font-size="11">光敏: A0 (分压电路)</text>
+    <text x="90" y="100" text-anchor="middle" fill="#ffeb3b" font-size="10">光敏+10kΩ 分压</text>
+  </g>
+
+  <g class="wire-group" data-module="front-hc">
+    <path d="M 230 120 Q 400 120 609 452" fill="none" stroke="#e74c3c" stroke-width="3"/>
+    <text x="400" y="110" fill="#e74c3c" font-size="11" font-weight="bold">Trig → D2</text>
+    <path d="M 230 148 Q 420 200 629 452" fill="none" stroke="#e74c3c" stroke-width="3" stroke-dasharray="6,3"/>
+    <text x="430" y="200" fill="#e74c3c" font-size="11" font-weight="bold">Echo → D3</text>
+  </g>
+  <g class="wire-group" data-module="left-hc">
+    <path d="M 230 260 Q 430 260 649 452" fill="none" stroke="#e67e22" stroke-width="3"/>
+    <text x="400" y="250" fill="#e67e22" font-size="11" font-weight="bold">Trig → D4</text>
+    <path d="M 230 288 Q 470 360 709 452" fill="none" stroke="#e67e22" stroke-width="3" stroke-dasharray="6,3"/>
+    <text x="480" y="355" fill="#e67e22" font-size="11" font-weight="bold">Echo → D7</text>
+  </g>
+  <g class="wire-group" data-module="stairs-hc">
+    <path d="M 230 400 Q 460 400 729 452" fill="none" stroke="#2ecc71" stroke-width="3"/>
+    <text x="400" y="395" fill="#2ecc71" font-size="11" font-weight="bold">Trig → D8</text>
+    <path d="M 230 428 Q 490 440 749 452" fill="none" stroke="#2ecc71" stroke-width="3" stroke-dasharray="6,3"/>
+    <text x="490" y="445" fill="#2ecc71" font-size="11" font-weight="bold">Echo → D9</text>
+  </g>
+  <g class="wire-group" data-module="right-motor">
+    <path d="M 230 540 Q 430 490 669 452" fill="none" stroke="#9b59b6" stroke-width="3"/>
+    <text x="380" y="485" fill="#9b59b6" font-size="11" font-weight="bold">D5 → 马达(右)</text>
+  </g>
+  <g class="wire-group" data-module="left-motor">
+    <path d="M 230 680 Q 440 560 689 452" fill="none" stroke="#9b59b6" stroke-width="3" stroke-dasharray="6,3"/>
+    <text x="380" y="555" fill="#9b59b6" font-size="11" font-weight="bold">D6 → 马达(左)</text>
+  </g>
+  <g class="wire-group" data-module="esp32-cam">
+    <path d="M 1170 120 Q 950 140 769 452" fill="none" stroke="#3498db" stroke-width="3"/>
+    <text x="950" y="130" fill="#3498db" font-size="11" font-weight="bold">TX → D10</text>
+    <path d="M 1170 148 Q 960 250 789 452" fill="none" stroke="#3498db" stroke-width="3" stroke-dasharray="6,3"/>
+    <text x="960" y="245" fill="#3498db" font-size="11" font-weight="bold">RX ← D11</text>
+  </g>
+  <g class="wire-group" data-module="mpu6050">
+    <path d="M 1170 265 Q 930 380 702 507" fill="none" stroke="#34495e" stroke-width="3"/>
+    <text x="920" y="375" fill="#34495e" font-size="11" font-weight="bold">SDA → A4</text>
+    <path d="M 1170 295 Q 940 405 734 507" fill="none" stroke="#34495e" stroke-width="3" stroke-dasharray="6,3"/>
+    <text x="935" y="405" fill="#34495e" font-size="11" font-weight="bold">SCL → A5</text>
+  </g>
+  <g class="wire-group" data-module="dfplayer">
+    <path d="M 1170 405 Q 970 420 809 452" fill="none" stroke="#f39c12" stroke-width="3"/>
+    <text x="980" y="415" fill="#f39c12" font-size="11" font-weight="bold">RX ← D12</text>
+  </g>
+  <g class="wire-group" data-module="buzzer">
+    <path d="M 1170 545 Q 970 500 829 452" fill="none" stroke="#e84393" stroke-width="3"/>
+    <text x="980" y="495" fill="#e84393" font-size="11" font-weight="bold">D13 → 蜂鸣器</text>
+  </g>
+  <g class="wire-group" data-module="led-photo">
+    <path d="M 1170 685 Q 900 590 670 507" fill="none" stroke="#1abc9c" stroke-width="3"/>
+    <text x="900" y="580" fill="#1abc9c" font-size="11" font-weight="bold">LED → A3</text>
+    <path d="M 1170 715 Q 850 610 574 507" fill="none" stroke="#1abc9c" stroke-width="3" stroke-dasharray="6,3"/>
+    <text x="840" y="610" fill="#1abc9c" font-size="11" font-weight="bold">光敏 → A0</text>
+  </g>
+
+  <text x="700" y="30" text-anchor="middle" fill="#2c3e50" font-size="22" font-weight="bold">知途AI引路杖 · 完整接线示意图</text>
+  <text x="700" y="55" text-anchor="middle" fill="#7f8c8d" font-size="14">悬停/点击模块高亮连线 · 共 17 引脚使用</text>
+</svg>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-line" style="background:#e74c3c"></div>前方超声波 (D2/D3)</div>
+  <div class="legend-item"><div class="legend-line" style="background:#e67e22"></div>左侧超声波 (D4/D7)</div>
+  <div class="legend-item"><div class="legend-line" style="background:#2ecc71"></div>台阶超声波 (D8/D9)</div>
+  <div class="legend-item"><div class="legend-line" style="background:#9b59b6"></div>振动马达 (D5/D6)</div>
+  <div class="legend-item"><div class="legend-line" style="background:#3498db"></div>ESP32-CAM (D10/D11)</div>
+  <div class="legend-item"><div class="legend-line" style="background:#34495e"></div>MPU6050 I2C (A4/A5)</div>
+  <div class="legend-item"><div class="legend-line" style="background:#f39c12"></div>DFPlayer (D12)</div>
+  <div class="legend-item"><div class="legend-line" style="background:#e84393"></div>蜂鸣器 (D13)</div>
+  <div class="legend-item"><div class="legend-line" style="background:#1abc9c"></div>LED+光敏 (A0/A3)</div>
+  <div class="legend-item"><div class="legend-line" style="background:#c0392b"></div>5V 电源</div>
+  <div class="legend-item"><div class="legend-line" style="background:#2c3e50"></div>GND 接地</div>
+</div>
+</div>
+
+<h2>📋 引脚分配总表（17 个引脚）</h2>
+<table>
+<thead>
+<tr><th>Arduino 引脚</th><th>方向</th><th>连接模块</th><th>功能</th><th>备注</th></tr>
+</thead>
+<tbody>
+<tr><td class="pin">D0 (RX)</td><td>—</td><td class="comp">USB 串口</td><td>调试输出</td><td>保留，勿占用</td></tr>
+<tr><td class="pin">D1 (TX)</td><td>—</td><td class="comp">USB 串口</td><td>调试输出</td><td>保留，勿占用</td></tr>
+<tr style="background:#ffebee"><td class="pin">D2</td><td>输出 →</td><td class="comp">HC-SR04 #1</td><td>前方超声波 Trig</td><td>红色线</td></tr>
+<tr style="background:#ffebee"><td class="pin">D3</td><td>输入 ←</td><td class="comp">HC-SR04 #1</td><td>前方超声波 Echo</td><td>红色线</td></tr>
+<tr style="background:#fff3e0"><td class="pin">D4</td><td>输出 →</td><td class="comp">HC-SR04 #2</td><td>左侧超声波 Trig</td><td>橙色线</td></tr>
+<tr style="background:#f3e5f5"><td class="pin">D5</td><td>输出 PWM</td><td class="comp">振动马达（右）</td><td>右侧振动</td><td>经 1kΩ + 三极管</td></tr>
+<tr style="background:#f3e5f5"><td class="pin">D6</td><td>输出 PWM</td><td class="comp">振动马达（左）</td><td>左侧振动</td><td>经 1kΩ + 三极管</td></tr>
+<tr style="background:#fff3e0"><td class="pin">D7</td><td>输入 ←</td><td class="comp">HC-SR04 #2</td><td>左侧超声波 Echo</td><td>橙色线</td></tr>
+<tr style="background:#e8f5e9"><td class="pin">D8</td><td>输出 →</td><td class="comp">HC-SR04 #3</td><td>台阶超声波 Trig</td><td>绿色线</td></tr>
+<tr style="background:#e8f5e9"><td class="pin">D9</td><td>输入 ←</td><td class="comp">HC-SR04 #3</td><td>台阶超声波 Echo</td><td>绿色线</td></tr>
+<tr style="background:#e3f2fd"><td class="pin">D10</td><td>输入 ←</td><td class="comp">ESP32-CAM</td><td>串口 RX</td><td>接收摄像头指令</td></tr>
+<tr style="background:#e3f2fd"><td class="pin">D11</td><td>输出 →</td><td class="comp">ESP32-CAM</td><td>串口 TX</td><td>发送数据给摄像头</td></tr>
+<tr style="background:#fff8e1"><td class="pin">D12</td><td>输出 →</td><td class="comp">DFPlayer Mini</td><td>语音模块 RX</td><td>发送播放指令</td></tr>
+<tr style="background:#fce4ec"><td class="pin">D13</td><td>输出 →</td><td class="comp">有源蜂鸣器</td><td>摔倒报警</td><td>蜂鸣器(+)接这里</td></tr>
+<tr style="background:#e0f2f1"><td class="pin">A0</td><td>模拟输入</td><td class="comp">光敏电阻</td><td>光线强度</td><td>分压电路中点</td></tr>
+<tr><td class="pin">A1</td><td>—</td><td class="comp">—</td><td>空闲备用</td><td>可用于扩展</td></tr>
+<tr style="background:#fff8e1"><td class="pin">A2</td><td>输入</td><td class="comp">DFPlayer</td><td>虚拟 RX（不接线）</td><td>SoftwareSerial 占位</td></tr>
+<tr style="background:#e0f2f1"><td class="pin">A3</td><td>输出</td><td class="comp">LED 警示灯</td><td>夜间警示</td><td>经 220Ω 接 LED(+)</td></tr>
+<tr style="background:#eceff1"><td class="pin">A4 (SDA)</td><td>I2C</td><td class="comp">MPU6050</td><td>陀螺仪数据线</td><td>Arduino 硬件 I2C</td></tr>
+<tr style="background:#eceff1"><td class="pin">A5 (SCL)</td><td>I2C</td><td class="comp">MPU6050</td><td>陀螺仪时钟线</td><td>Arduino 硬件 I2C</td></tr>
+<tr><td class="pin">5V</td><td>电源 →</td><td class="comp">所有模块</td><td>供电</td><td>超声波/马达/传感器</td></tr>
+<tr><td class="pin">GND</td><td>接地 →</td><td class="comp">所有模块</td><td>公共地</td><td>必须全部连在一起</td></tr>
+</tbody>
+</table>
+
+<h2>⚠️ 关键接线细节</h2>
+
+<h3>1. 振动马达驱动电路（左右各一套）</h3>
+<pre>
+Arduino 5V ──────→ 马达红线(+)
+                       │
+                   [振动马达]
+                       │
+                   ┌───┴───┐
+                   │1N4007 │ ← 银色环朝 5V 侧
+                   └───┬───┘
+                       │
+              S8050 三极管 C极(集电极)
+                       │
+              S8050 三极管 B极(基极) ←── 1kΩ ──→ Arduino D5(右) 或 D6(左)
+                       │
+              S8050 三极管 E极(发射极)
+                       │
+                   Arduino GND
+
+⚠️ S8050 引脚识别（扁平面朝你）：E | B | C （从左到右）
+</pre>
+
+<h3>2. 光敏电阻分压电路</h3>
+<pre>
+Arduino 5V ──→ [光敏电阻] ──┬──→ Arduino A0  ← 分压点
+                            │
+                         [10kΩ 电阻]
+                            │
+                       Arduino GND
+
+光线亮 → 光敏阻值小 → A0 读数大（接近 1023）
+光线暗 → 光敏阻值大 → A0 读数小（接近 0）
+</pre>
+
+<h3>3. ESP32-CAM 连接（重要！）</h3>
+<pre>
+ESP32-CAM TX (GPIO 1) ──→ Arduino D10 (RX)
+ESP32-CAM RX (GPIO 3) ←── Arduino D11 (TX)  ← 建议加分压电阻
+ESP32-CAM GND ─────────→ Arduino GND
+
+⚠️ ESP32-CAM 的 5V 由 USB 充电宝单独供电，不要和 Arduino 共 5V！
+⚠️ Arduino D11 (5V) 接 ESP32 RX (3.3V) 建议加分压：
+   Arduino D11 ── 2kΩ ──┬──→ ESP32 RX
+                        │
+                       3.3kΩ
+                        │
+                       GND
+</pre>
+
+<h3>4. DFPlayer Mini 连接</h3>
+<pre>
+DFPlayer VCC ──→ Arduino 5V
+DFPlayer GND ──→ Arduino GND
+DFPlayer RX  ←── Arduino D12 (TX)
+DFPlayer SPK_1 ──→ 喇叭(+)
+DFPlayer SPK_2 ──→ 喇叭(-)
+TF 卡插入 DFPlayer 卡槽
+
+代码中用 SoftwareSerial(A2, D12)：A2 是虚拟 RX（不接线），D12 是 TX
+</pre>
+
+<script>
+const modules = document.querySelectorAll('.module');
+const wireGroups = document.querySelectorAll('.wire-group');
+let locked = null;
+
+function highlightWires(id) {
+  wireGroups.forEach(w => {
+    if (w.dataset.module === id) {
+      w.style.opacity = '1';
+      w.querySelectorAll('path').forEach(p => p.setAttribute('stroke-width', '5'));
+    } else {
+      w.style.opacity = '0.15';
+      w.querySelectorAll('path').forEach(p => p.setAttribute('stroke-width', '3'));
+    }
+  });
+}
+
+function clearHighlight() {
+  wireGroups.forEach(w => {
+    w.style.opacity = '1';
+    w.querySelectorAll('path').forEach(p => p.setAttribute('stroke-width', '3'));
+  });
+}
+
+modules.forEach(m => {
+  m.addEventListener('mouseenter', () => {
+    if (!locked) highlightWires(m.id);
+  });
+  m.addEventListener('mouseleave', () => {
+    if (!locked) clearHighlight();
+  });
+  m.addEventListener('click', () => {
+    if (locked === m.id) {
+      locked = null;
+      clearHighlight();
+    } else {
+      locked = m.id;
+      highlightWires(m.id);
+    }
+  });
+});
+
+// 点击空白区域清除高亮
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.module')) {
+    locked = null;
+    clearHighlight();
+  }
+});
+</script>
+
+<div style="text-align:center; margin: 30px 0; color:#7f8c8d; font-size:13px;">
+  知途AI引路杖 · 完整接线图 v2.0 · 2026-10-09
+</div>
+
+</div>
+</body>
+</html>

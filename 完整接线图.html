@@ -188,27 +188,27 @@
         <text x="190" y="475" text-anchor="middle" fill="#e67e22" font-size="9">左侧</text>
       </g>
       
-      <!-- 台阶超声波 #3 -->
+      <!-- 右侧超声波 #3 -->
       <g id="us-stairs" class="component" data-info="us-stairs">
         <rect x="130" y="520" width="120" height="80" rx="8" fill="#34495e" stroke="#2c3e50" stroke-width="2"/>
         <circle cx="160" cy="550" r="12" fill="#7f8c8d"/>
         <circle cx="220" cy="550" r="12" fill="#7f8c8d"/>
         <text x="190" y="580" text-anchor="middle" fill="white" font-size="10" font-weight="bold">HC-SR04</text>
-        <text x="190" y="595" text-anchor="middle" fill="#27ae60" font-size="9">台阶</text>
+        <text x="190" y="595" text-anchor="middle" fill="#27ae60" font-size="9">右侧</text>
       </g>
       
       <!-- 振动马达 1 -->
       <g id="motor1" class="component" data-info="motor1">
         <circle cx="340" cy="310" r="30" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
-        <text x="340" y="305" text-anchor="middle" fill="white" font-size="9" font-weight="bold">振动</text>
-        <text x="340" y="320" text-anchor="middle" fill="white" font-size="9" font-weight="bold">马达1</text>
+        <text x="340" y="305" text-anchor="middle" fill="white" font-size="9" font-weight="bold">左马达</text>
+        <text x="340" y="320" text-anchor="middle" fill="white" font-size="9" font-weight="bold">D12</text>
       </g>
       
       <!-- 振动马达 2 -->
       <g id="motor2" class="component" data-info="motor2">
         <circle cx="340" cy="430" r="30" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
-        <text x="340" y="425" text-anchor="middle" fill="white" font-size="9" font-weight="bold">振动</text>
-        <text x="340" y="440" text-anchor="middle" fill="white" font-size="9" font-weight="bold">马达2</text>
+        <text x="340" y="425" text-anchor="middle" fill="white" font-size="9" font-weight="bold">右马达</text>
+        <text x="340" y="440" text-anchor="middle" fill="white" font-size="9" font-weight="bold">D5</text>
       </g>
       
       <!-- RGB LED -->
@@ -273,7 +273,7 @@
       <path class="wire" data-component="us-left" d="M 205 485 Q 205 480 630 435" stroke="#e67e22" stroke-width="2" fill="none" stroke-dasharray="2,3"/>
       <path class="wire" data-component="us-left" d="M 225 485 L 225 805" stroke="#3498db" stroke-width="2.5" fill="none"/>
       
-      <!-- 台阶超声波 -->
+      <!-- 右侧超声波 -->
       <path class="wire" data-component="us-stairs" d="M 165 605 L 165 205" stroke="#e74c3c" stroke-width="2.5" fill="none"/>
       <path class="wire" data-component="us-stairs" d="M 185 605 Q 185 550 650 435" stroke="#27ae60" stroke-width="2.5" fill="none" stroke-dasharray="5,3"/>
       <path class="wire" data-component="us-stairs" d="M 205 605 Q 205 560 670 435" stroke="#27ae60" stroke-width="2" fill="none" stroke-dasharray="2,3"/>
@@ -368,14 +368,14 @@
       <tr><td>D2</td><td>前方超声波</td><td>Trig触发</td><td>—</td></tr>
       <tr><td>D3</td><td>前方超声波</td><td>Echo回波</td><td>—</td></tr>
       <tr><td>D4</td><td>左侧超声波</td><td>Trig触发</td><td>—</td></tr>
-      <tr><td>D5</td><td>振动马达1</td><td>PWM控制</td><td>可调强度</td></tr>
+      <tr><td>D5</td><td>右侧振动马达</td><td>开关控制</td><td>PWM 可用，当前只用开关</td></tr>
       <tr><td>D6</td><td>RGB LED</td><td>红色通道</td><td>PWM</td></tr>
       <tr><td>D7</td><td>左侧超声波</td><td>Echo回波</td><td>—</td></tr>
-      <tr><td>D8</td><td>台阶超声波</td><td>Trig触发</td><td>—</td></tr>
-      <tr><td>D9</td><td>台阶超声波</td><td>Echo回波</td><td>—</td></tr>
+      <tr><td>D8</td><td>右侧超声波</td><td>Trig触发</td><td>—</td></tr>
+      <tr><td>D9</td><td>右侧超声波</td><td>Echo回波</td><td>蜂鸣器已挪到 D13</td></tr>
       <tr><td>D10</td><td>RGB LED</td><td>绿色通道</td><td>PWM</td></tr>
       <tr><td>D11</td><td>RGB LED</td><td>蓝色通道</td><td>PWM</td></tr>
-      <tr><td>D12</td><td>振动马达2</td><td>PWM控制</td><td>可调强度</td></tr>
+      <tr><td>D12</td><td>左侧振动马达</td><td>开关控制</td><td>非 PWM，只能开关</td></tr>
       <tr><td>D13</td><td>蜂鸣器</td><td>报警控制</td><td>HIGH响</td></tr>
       <tr><td>A0</td><td>光敏电阻</td><td>光线检测</td><td>模拟输入</td></tr><tr><td>A4</td><td>MPU6050</td><td>SDA数据线</td><td>硬件I2C</td></tr><tr><td>A5</td><td>MPU6050</td><td>SCL时钟线</td><td>硬件I2C</td></tr>
       <tr><td>A1</td><td>MAX30102</td><td>SDA数据线</td><td>软件I2C（不共用）</td></tr>
@@ -404,16 +404,16 @@ const infoData = {
     content: '<p>检测左侧障碍物。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">TRIG</span> → Arduino <strong>D4</strong></li><li><span class="pin-tag">ECHO</span> → Arduino <strong>D7</strong></li></ul>'
   },
   'us-stairs': {
-    title: '📡 台阶超声波 HC-SR04 #3',
-    content: '<p>检测台阶和坑洞（向下安装）。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">TRIG</span> → Arduino <strong>D8</strong></li><li><span class="pin-tag">ECHO</span> → Arduino <strong>D9</strong></li></ul>'
+    title: '📡 右侧超声波 HC-SR04 #3',
+    content: '<p>检测右侧障碍物（侧后方来的人、自行车）。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">TRIG</span> → Arduino <strong>D8</strong></li><li><span class="pin-tag">ECHO</span> → Arduino <strong>D9</strong></li></ul><p style="color:#e74c3c;">原来这颗是朝下探台阶的，一直没装。v7 改成装右侧——台阶功能因此取消。</p>'
   },
   motor1: {
-    title: '📳 振动马达 1',
-    content: '<p>触觉反馈，提醒用户注意障碍。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">S/信号</span> → Arduino <strong>D5</strong> (PWM)</li></ul><p style="color:#555;">PWM值0-255控制振动强度。</p>'
+    title: '📳 左侧振动马达',
+    content: '<p>左侧障碍时单独振，告诉用户"往右让"。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">S/信号</span> → Arduino <strong>D12</strong></li></ul><p style="color:#e74c3c;">D12 不是 PWM 脚，只能开/关，不能调强度。v7 用节奏而不是强度，所以没有影响。</p>'
   },
   motor2: {
-    title: '📳 振动马达 2',
-    content: '<p>第二个振动马达，增强反馈效果。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">S/信号</span> → Arduino <strong>D12</strong> (PWM)</li></ul><p style="color:#555;">PWM值0-255控制振动强度。</p>'
+    title: '📳 右侧振动马达',
+    content: '<p>右侧障碍时单独振，告诉用户"往左让"。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">S/信号</span> → Arduino <strong>D5</strong> (PWM)</li></ul><p style="color:#555;">装反了（左右颠倒）就把两根信号线对调。</p>'
   },
   'rgb-led': {
     title: '💡 RGB LED 模块',

@@ -7,9 +7,9 @@
  * 引脚：
  *   D2/D3   前方超声波
  *   D4/D7   左侧超声波
- *   D8/D9   台阶超声波
- *   D5      马达1（PWM）
- *   D12     马达2（非 PWM）
+ *   D8/D9   右侧超声波
+ *   D5      右马达
+ *   D12     左马达（非 PWM）
  *   D6/D10/D11  RGB LED (R/G/B)
  *   D13     蜂鸣器
  *   A0      光敏电阻
@@ -24,20 +24,20 @@
 // 国产 0x70（MPU6500 兼容片）会被直接拒绝。下面用原始寄存器读写。
 
 // ========== 硬件配置（按实际接线改）==========
-// 台阶超声波：当前只有前方 + 左侧两路，台阶还没装 -> 0
-#define HAS_STAIRS 0
+// 右侧超声波：v7 新增。还没装就改成 0，程序会跳过这一项。
+#define HAS_RIGHT 1
 
-// 蜂鸣器：原设计 D13。实际插在 D9 就改成 9。
+// 蜂鸣器：v7 在 D13。如果还在 D9 就改成 9（但 D9 要给右侧超声波）。
 #define BUZZER_PIN  13
 
 #define TRIG_FRONT  2
 #define ECHO_FRONT  3
 #define TRIG_LEFT   4
 #define ECHO_LEFT   7
-#define TRIG_STAIRS 8
-#define ECHO_STAIRS 9
-#define MOTOR1_PIN  5
-#define MOTOR2_PIN  12
+#define TRIG_RIGHT  8
+#define ECHO_RIGHT  9
+#define MOTOR_R_PIN 5
+#define MOTOR_L_PIN 12
 #define PIN_R       6
 #define PIN_G       10
 #define PIN_B       11
@@ -53,18 +53,18 @@ void setup() {
 
   pinMode(TRIG_FRONT, OUTPUT);  pinMode(ECHO_FRONT, INPUT);
   pinMode(TRIG_LEFT, OUTPUT);   pinMode(ECHO_LEFT, INPUT);
-#if HAS_STAIRS
-  pinMode(TRIG_STAIRS, OUTPUT); pinMode(ECHO_STAIRS, INPUT);
+#if HAS_RIGHT
+  pinMode(TRIG_RIGHT, OUTPUT);  pinMode(ECHO_RIGHT, INPUT);
 #endif
-  pinMode(MOTOR1_PIN, OUTPUT);
-  pinMode(MOTOR2_PIN, OUTPUT);
+  pinMode(MOTOR_L_PIN, OUTPUT);
+  pinMode(MOTOR_R_PIN, OUTPUT);
   pinMode(PIN_R, OUTPUT);
   pinMode(PIN_G, OUTPUT);
   pinMode(PIN_B, OUTPUT);
   pinMode(BUZZER_PIN, OUTPUT);
 
-  analogWrite(MOTOR1_PIN, 0);
-  digitalWrite(MOTOR2_PIN, LOW);
+  digitalWrite(MOTOR_R_PIN, LOW);
+  digitalWrite(MOTOR_L_PIN, LOW);
   digitalWrite(BUZZER_PIN, LOW);
   setColor(0, 0, 0);
 
@@ -93,15 +93,15 @@ void loop() {
 
   testSonar("前方超声波 D2/D3", TRIG_FRONT, ECHO_FRONT);
   testSonar("左侧超声波 D4/D7", TRIG_LEFT, ECHO_LEFT);
-#if HAS_STAIRS
-  testSonar("台阶超声波 D8/D9", TRIG_STAIRS, ECHO_STAIRS);
+#if HAS_RIGHT
+  testSonar("右侧超声波 D8/D9", TRIG_RIGHT, ECHO_RIGHT);
 #else
-  Serial.println("\n--- 台阶超声波 D8/D9 ---");
-  Serial.println("  未安装，跳过（HAS_STAIRS = 0）");
+  Serial.println("\n--- 右侧超声波 D8/D9 ---");
+  Serial.println("  未安装，跳过（HAS_RIGHT = 0）");
 #endif
 
-  testMotor("马达1 D5 (PWM)", MOTOR1_PIN, true);
-  testMotor("马达2 D12 (开关)", MOTOR2_PIN, false);
+  testMotor("右马达 D5", MOTOR_R_PIN);
+  testMotor("左马达 D12", MOTOR_L_PIN);
 
   testRGB();
   testBuzzer();
@@ -138,15 +138,14 @@ void testSonar(const char *name, int trig, int echo) {
 }
 
 // ---------- 马达 ----------
-void testMotor(const char *name, int pin, bool pwm) {
+// v7 主程序只用开/关（距离靠节奏表达，不靠强度），所以测试也用开/关
+void testMotor(const char *name, int pin) {
   Serial.print("\n--- ");
   Serial.print(name);
   Serial.println(" 振动 1 秒 ---");
-  if (pwm) analogWrite(pin, 255);
-  else digitalWrite(pin, HIGH);
+  digitalWrite(pin, HIGH);
   delay(1000);
-  if (pwm) analogWrite(pin, 0);
-  else digitalWrite(pin, LOW);
+  digitalWrite(pin, LOW);
   Serial.println("  已停止（刚才应该明显感觉到振动）");
   delay(300);
 }

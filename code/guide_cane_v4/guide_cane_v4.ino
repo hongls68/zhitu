@@ -42,6 +42,7 @@
 
 #include <Wire.h>
 #include <SoftwareWire.h>
+#include <avr/wdt.h>
 
 // ========== 引脚 ==========
 #define TRIG_FRONT 2
@@ -71,15 +72,27 @@
 #define DIST_FAR   150
 
 // ========== 其他参数 ==========
-#define DARK_THRESHOLD  700
+// 光敏极性：遮住光敏电阻，看串口"光"值的变化方向
+//   遮住后变大 → 填 1
+//   遮住后变小 → 填 0
+// 填错不会坏，只是白天亮灯、晚上不亮，现场一眼能看出来
+#define PHOTO_DARK_IS_HIGH 0
+#if PHOTO_DARK_IS_HIGH
+  #define DARK_LEVEL 700
+#else
+  #define DARK_LEVEL 300
+#endif
 
 #define IMPACT_G        2.5
 #define GYRO_DPS        250.0
 #define FALL_CONFIRM_MS 1500
-#define FALL_COUNTDOWN  8000
-#define FALL_ALARM_MS   10000
-#define SHAKE_G         2.0
+#define FALL_COUNTDOWN  8000    // 手已离开握把（更像真摔）
+#define FALL_COUNTDOWN_SAFE 12000  // 手还握着（可能是敲击），多给 4 秒取消
+#define FALL_ALARM_MS   15000
+#define SHAKE_G         2.0     // 倒计时阶段的拍打判据
+#define SHAKE_G_ALARM   3.0     // 报警阶段的拍打判据（要高于马达振动）
 #define SHAKE_GAP_MS    150
+#define SHAKE_GAP_ALARM 300
 #define SHAKE_TIMES     3
 
 // ========== 对象 ==========
@@ -115,6 +128,7 @@ static uint16_t curGapMs = 0;
 bool fallDetected = false;
 uint8_t fallPhase = 0;       // 0=无 1=倒计时 2=报警
 unsigned long fallTimer = 0;
+unsigned long fallCountdown = FALL_COUNTDOWN;   // 本次倒计时长度，进入摔倒时定
 bool impactFlag = false;
 unsigned long impactTime = 0;
 uint8_t shakeCount = 0;
@@ -162,9 +176,12 @@ void setup() {
   Serial.println(maxReady ? "MAX30102: OK" : "MAX30102: 失败");
 
   startupBeep();
+
+  wdt_enable(WDTO_2S);   // 2 秒看门狗：程序跑飞就复位，不会静默死机
 }
 
 void loop() {
+  wdt_reset();
   unsigned long now = millis();
 
   if (now - lastImu >= 20) {
@@ -172,8 +189,10 @@ void loop() {
     checkFall();
   }
 
-  // 三路超声波轮流触发，每路约 90ms 更新一次
-  if (now - lastSonar >= 30) {
+  // 三路超声波轮流触发。间隔 40ms 而不是 30ms：
+  // readUltrasonic 最坏阻塞 20ms（10ms 触发 + 10ms pulseIn 超时），
+  // 30ms 间隔时占空比 73%，会把触觉节奏拖变形。40ms 降到 50%。
+  if (now - lastSonar >= 40) {
     lastSonar = now;
     if (sonarStep == 0)      sonarFront = readUltrasonic(TRIG_FRONT, ECHO_FRONT);
     else if (sonarStep == 1) sonarLeft  = readUltrasonic(TRIG_LEFT, ECHO_LEFT);
@@ -213,15 +232,15 @@ void loop() {
 }
 
 // ========== 超声波 ==========
-// 超时 12ms ≈ 2m。超时太长会卡住触觉节奏：pulseIn 是阻塞的，
-// 25ms 的空等足够把一个"急"脉冲（周期 130ms）拖变形。
+// 超时 10ms ≈ 170cm。必须大于 DIST_FAR(150cm)，但不能更长：
+// pulseIn 是阻塞的，空等会拖慢触觉节奏和 MAX30102 读取。
 int readUltrasonic(int trigPin, int echoPin) {
   digitalWrite(trigPin, LOW);
   delayMicroseconds(2);
   digitalWrite(trigPin, HIGH);
   delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
-  long duration = pulseIn(echoPin, HIGH, 12000);
+  long duration = pulseIn(echoPin, HIGH, 10000);
   if (duration == 0) return -1;
   return duration * 0.034 / 2;
 }
@@ -292,7 +311,9 @@ void updateHaptic() {
 void updateLed() {
   if (fallDetected) return;   // 摔倒时由 checkFall 控制
 
-  if (lightLevel > DARK_THRESHOLD) setColor(255, 0, 0);   // 天黑常亮红
+  bool isDark = PHOTO_DARK_IS_HIGH ? (lightLevel > DARK_LEVEL)
+                                   : (lightLevel < DARK_LEVEL);
+  if (isDark) setColor(255, 0, 0);
   else setColor(0, 0, 0);
 }
 
@@ -322,7 +343,13 @@ void checkFall() {
       fallTimer = now;
       shakeCount = 0;
       lastShake = 0;
-      Serial.println("!!! 摔倒！3秒内拍打拐杖3下可取消 !!!");
+      // 握持状态决定给多少取消时间：
+      //   手已离开 → 更像真摔，8 秒
+      //   手还握着 → 可能只是敲到硬物，给 12 秒
+      fallCountdown = handOnCane ? FALL_COUNTDOWN_SAFE : FALL_COUNTDOWN;
+      Serial.print("!!! 疑似摔倒！");
+      Serial.print(fallCountdown / 1000);
+      Serial.println(" 秒内拍打拐杖 3 下可取消 !!!");
     }
   }
 
@@ -331,7 +358,7 @@ void checkFall() {
   unsigned long elapsed = now - fallTimer;
 
   // 倒计时：1Hz 长振 + 蜂鸣，盲人能数出还剩几秒
-  if (elapsed < FALL_COUNTDOWN) {
+  if (elapsed < fallCountdown) {
     if (fallPhase != 1) {
       fallPhase = 1;
       hapBeep = true;
@@ -360,8 +387,25 @@ void checkFall() {
     fallPhase = 2;
     hapBeep = true;
     setRawPattern(PAT_FALL_ALARM, 1, 0);
+    shakeCount = 0;          // 报警阶段重新计数
+    lastShake = now;
   }
   setColor(255, 0, 0);
+
+  // 报警阶段也必须能取消——误报时用户拍打要停得下来。
+  // 判据抬高到 3.0g，避开马达自身振动（约 1-2g）。
+  if (accG > SHAKE_G_ALARM && now - lastShake > SHAKE_GAP_ALARM) {
+    lastShake = now;
+    if (++shakeCount >= SHAKE_TIMES) {
+      fallDetected = false;
+      fallPhase = 0;
+      hapDir = 0; hapLevel = 0; hapBeep = false;
+      setRawPattern(NULL, 0, 0);
+      setColor(0, 0, 0);
+      Serial.println("已取消（报警阶段）");
+      return;
+    }
+  }
 
   if (elapsed > FALL_ALARM_MS) {
     fallDetected = false;

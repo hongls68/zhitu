@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>知途 AI 引路杖 · 项目材料</title>
+<style>
+  @page { margin: 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    color: #2C2C2A;
+    line-height: 1.7;
+    font-size: 11pt;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+    background: #fff;
+  }
+  h1 { font-size: 22pt; font-weight: 600; margin: 0 0 6px; letter-spacing: 1px; }
+  h2 {
+    font-size: 14pt; font-weight: 600; margin: 40px 0 14px;
+    padding-bottom: 6px; border-bottom: 2px solid #2C2C2A;
+  }
+  h3 { font-size: 11.5pt; font-weight: 600; margin: 22px 0 8px; color: #444441; }
+  p { margin: 8px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 10pt; }
+  th, td { border: 1px solid #D3D1C7; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #F1EFE8; font-weight: 600; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  .cover { text-align: center; padding: 60px 0 40px; border-bottom: 1px solid #D3D1C7; margin-bottom: 8px; }
+  .cover .sub { font-size: 12pt; color: #5F5E5A; margin-top: 10px; }
+  .cover .meta { font-size: 10pt; color: #888780; margin-top: 28px; line-height: 2; }
+  .lead { font-size: 11.5pt; color: #444441; background: #FAEEDA; border-left: 4px solid #EF9F27; padding: 12px 16px; margin: 16px 0; }
+  .note { font-size: 9.5pt; color: #5F5E5A; background: #F1EFE8; padding: 10px 14px; border-radius: 4px; margin: 12px 0; }
+  .warn { font-size: 10pt; background: #FCEBEB; border-left: 4px solid #E24B4A; padding: 10px 14px; margin: 12px 0; }
+  .fig { margin: 18px 0 8px; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .cap { font-size: 9.5pt; color: #888780; text-align: center; margin-top: 6px; }
+  .tag { display: inline-block; font-size: 9pt; padding: 1px 8px; border-radius: 3px; margin-right: 6px; }
+  .ok { background: #EAF3DE; color: #3B6D11; }
+  .no { background: #FCEBEB; color: #A32D2D; }
+  .mid { background: #FAEEDA; color: #854F0B; }
+  .pb { page-break-before: always; }
+  .avoid { page-break-inside: avoid; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #D3D1C7; font-size: 9pt; color: #888780; }
+  @media print { body { padding: 0; } .noprint { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>知途 AI 引路杖</h1>
+  <div class="sub">智能盲杖原型 · 项目材料</div>
+  <div class="meta">
+    团队：洪丽莎 / 郑浩霖 / 林思好<br>
+    2026 年 10 月
+  </div>
+</div>
+
+<div class="lead">
+  <strong>一句话：</strong>一根能提前 1.5 米感知障碍的盲杖，用<strong>手掌的振动节奏</strong>告诉使用者「哪边有东西、还有多远」。
+  不是概念稿，硬件已验证、固件可烧录的原型。
+</div>
+
+<h2>一、产品预期形态</h2>
+
+<div class="fig avoid">
+<svg viewBox="0 0 680 600" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <title>知途引路杖外观示意</title>
+  <desc>弯钩握把、白色铝杆、琥珀灯带、深灰杖尖的盲杖正视图</desc>
+
+  <line x1="200" y1="67" x2="200" y2="572" stroke="#888780" stroke-width="0.5"/>
+  <line x1="194" y1="67" x2="206" y2="67" stroke="#888780" stroke-width="0.5"/>
+  <line x1="194" y1="572" x2="206" y2="572" stroke="#888780" stroke-width="0.5"/>
+  <text x="192" y="325" text-anchor="end" font-size="11.5" fill="#5F5E5A">850–1150 mm</text>
+
+  <rect x="245" y="140" width="10" height="412" fill="#FAFAF8" stroke="#B4B2A9" stroke-width="0.8"/>
+  <path d="M 250 140 L 250 105 A 38 38 0 0 0 212 67 L 172 67 A 38 38 0 0 0 134 105 L 134 130"
+        fill="none" stroke="#5F5E5A" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 134 140 C 130 190 140 232 162 248" fill="none" stroke="#888780" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <rect x="243" y="175" width="14" height="65" fill="#EF9F27"/>
+  <rect x="243" y="552" width="14" height="20" rx="3" fill="#444441"/>
+  <circle cx="250" cy="100" r="4.5" fill="#D85A30"/>
+
+  <circle cx="192" cy="58" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+  <text x="192" y="58" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">1</text>
+  <circle cx="126" cy="200" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+  <text x="126" y="200" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">2</text>
+  <circle cx="258" cy="207" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+  <text x="258" y="207" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">3</text>
+  <circle cx="250" cy="420" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+  <text x="250" y="420" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">4</text>
+  <circle cx="250" cy="562" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+  <text x="250" y="562" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">5</text>
+
+  <g font-size="11.5" fill="#444441">
+    <circle cx="352" cy="88" r="10" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+    <text x="352" y="88" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">1</text>
+    <text x="372" y="84" dominant-baseline="central">弯钩握把</text>
+    <text x="372" y="102" font-size="10.5" fill="#888780" dominant-baseline="central">深灰硅胶，内置两个振动马达</text>
+
+    <circle cx="352" cy="162" r="10" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+    <text x="352" y="162" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">2</text>
+    <text x="372" y="158" dominant-baseline="central">腕带</text>
+    <text x="372" y="176" font-size="10.5" fill="#888780" dominant-baseline="central">松手时杖挂在腕上，不会掉</text>
+
+    <circle cx="352" cy="236" r="10" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+    <text x="352" y="236" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">3</text>
+    <text x="372" y="232" dominant-baseline="central">琥珀灯带</text>
+    <text x="372" y="250" font-size="10.5" fill="#888780" dominant-baseline="central">天黑自动亮，给司机和路人看</text>
+
+    <circle cx="352" cy="310" r="10" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+    <text x="352" y="310" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">4</text>
+    <text x="372" y="306" dominant-baseline="central">杖身</text>
+    <text x="372" y="324" font-size="10.5" fill="#888780" dominant-baseline="central">白色阳极氧化铝，五档可调</text>
+
+    <circle cx="352" cy="384" r="10" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+    <text x="352" y="384" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">5</text>
+    <text x="372" y="380" dominant-baseline="central">杖尖</text>
+    <text x="372" y="398" font-size="10.5" fill="#888780" dominant-baseline="central">耐磨橡胶，敲击地面传回手感</text>
+  </g>
+</svg>
+<div class="cap">图 1　外观正视图（当前为设计目标形态，实物为 PVC 管临时结构）</div>
+</div>
+
+<h3>尺寸与材料</h3>
+<table>
+  <tr><th style="width:26%">部位</th><th style="width:26%">参数</th><th>说明</th></tr>
+  <tr><td>总长</td><td>850–1150 mm</td><td>五档可调，适配身高 150–190 cm</td></tr>
+  <tr><td>握把</td><td>弯钩形，横段 φ25 mm</td><td>手掌「罩」在横段上，握力近乎为零，靠虎口和腕带定位</td></tr>
+  <tr><td>杖身</td><td>φ20 mm</td><td>白色阳极氧化铝</td></tr>
+  <tr><td>整机重量</td><td>目标 ≤ 380 g</td><td>传统盲杖 250–300 g，同类智能杖 320–400 g</td></tr>
+  <tr><td>供电</td><td>18650 × 2，5 V 输出</td><td>续航目标 4–5 小时（未实测）</td></tr>
+</table>
+
+<div class="note">
+  <strong>为什么是弯钩，不是 T 型或手枪握把：</strong>盲杖的核心动作是<strong>左右画弧扫地面</strong>，靠腕关节旋转。
+  弯钩握把让手「罩」在横段上、腕带松套，手腕能自由转；手枪握把是「包」住的，为推拉设计，会锁死腕关节。
+  T 型（丁字拐）是老年人助行杖形态，会勾衣物门框，且没有钩尾挂腕带。
+</div>
+
+<h2 class="pb">二、模块连接</h2>
+
+<div class="fig avoid">
+<svg viewBox="0 0 680 480" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <title>系统框图</title>
+  <desc>Arduino Uno 为主控，连接三路超声波、IMU、光电传感器、振动马达、蜂鸣器、RGB LED 与光敏电阻</desc>
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="250" y="190" width="180" height="92" rx="10" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+  <text x="340" y="222" text-anchor="middle" font-size="14" font-weight="600" fill="#0C447C">Arduino Uno R3</text>
+  <text x="340" y="244" text-anchor="middle" font-size="10.5" fill="#185FA5">ATmega328P · 16 MHz</text>
+  <text x="340" y="262" text-anchor="middle" font-size="10.5" fill="#185FA5">32 KB Flash / 2 KB RAM</text>
+
+  <rect x="40" y="50" width="180" height="84" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1"/>
+  <text x="130" y="76" text-anchor="middle" font-size="12.5" font-weight="600" fill="#085041">三路超声波</text>
+  <text x="130" y="98" text-anchor="middle" font-size="10.5" fill="#0F6E56">HC-SR04 × 3</text>
+  <text x="130" y="116" text-anchor="middle" font-size="10.5" fill="#0F6E56">前 D2/D3　左 D4/D7　右 D8/D9</text>
+
+  <rect x="470" y="50" width="180" height="84" rx="8" fill="#EEEDFE" stroke="#7F77DD" stroke-width="1"/>
+  <text x="560" y="76" text-anchor="middle" font-size="12.5" font-weight="600" fill="#26215C">姿态与在场</text>
+  <text x="560" y="98" text-anchor="middle" font-size="10.5" fill="#534AB7">MPU6050　A4/A5</text>
+  <text x="560" y="116" text-anchor="middle" font-size="10.5" fill="#534AB7">MAX30102　A1/A2</text>
+
+  <rect x="40" y="300" width="180" height="84" rx="8" fill="#FAEEDA" stroke="#EF9F27" stroke-width="1"/>
+  <text x="130" y="326" text-anchor="middle" font-size="12.5" font-weight="600" fill="#412402">触觉与声音</text>
+  <text x="130" y="348" text-anchor="middle" font-size="10.5" fill="#854F0B">振动马达 × 2　D5 / D12</text>
+  <text x="130" y="366" text-anchor="middle" font-size="10.5" fill="#854F0B">蜂鸣器　D13</text>
+
+  <rect x="470" y="300" width="180" height="84" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
+  <text x="560" y="326" text-anchor="middle" font-size="12.5" font-weight="600" fill="#2C2C2A">光与色</text>
+  <text x="560" y="348" text-anchor="middle" font-size="10.5" fill="#444441">RGB LED　D6 / D10 / D11</text>
+  <text x="560" y="366" text-anchor="middle" font-size="10.5" fill="#444441">光敏电阻　A0</text>
+
+  <rect x="250" y="386" width="180" height="58" rx="8" fill="#FCEBEB" stroke="#E24B4A" stroke-width="1"/>
+  <text x="340" y="410" text-anchor="middle" font-size="12.5" font-weight="600" fill="#501313">电池盒</text>
+  <text x="340" y="430" text-anchor="middle" font-size="10.5" fill="#A32D2D">18650 × 2　5 V 输出</text>
+
+  <path d="M 220 92 L 232 92 L 232 205 L 250 205" fill="none" stroke="#888780" stroke-width="1" marker-end="url(#a2)"/>
+  <path d="M 470 92 L 448 92 L 448 205 L 430 205" fill="none" stroke="#888780" stroke-width="1" marker-end="url(#a2)"/>
+  <path d="M 250 258 L 232 258 L 232 342 L 220 342" fill="none" stroke="#888780" stroke-width="1" marker-end="url(#a2)"/>
+  <path d="M 430 258 L 448 258 L 448 342 L 470 342" fill="none" stroke="#888780" stroke-width="1" marker-end="url(#a2)"/>
+  <line x1="340" y1="386" x2="340" y2="284" stroke="#888780" stroke-width="1" marker-end="url(#a2)"/>
+</svg>
+<div class="cap">图 2　系统框图（引脚号与固件一致）</div>
+</div>
+
+<h3>引脚分配</h3>
+<table>
+  <tr><th style="width:18%">引脚</th><th style="width:30%">连接</th><th>备注</th></tr>
+  <tr><td>D2 / D3</td><td>前方超声波 Trig / Echo</td><td rowspan="3">三路轮流触发，间隔 40 ms，避免相互串扰</td></tr>
+  <tr><td>D4 / D7</td><td>左侧超声波 Trig / Echo</td></tr>
+  <tr><td>D8 / D9</td><td>右侧超声波 Trig / Echo</td></tr>
+  <tr><td>D5</td><td>振动马达 A</td><td rowspan="2">两个马达同步驱动，只负责振感强度</td></tr>
+  <tr><td>D12</td><td>振动马达 B</td></tr>
+  <tr><td>D6 / D10 / D11</td><td>RGB LED 红 / 绿 / 蓝</td><td>仅夜间警示，不参与避障</td></tr>
+  <tr><td>D13</td><td>蜂鸣器</td><td>近距离同步响；摔倒时独立节奏</td></tr>
+  <tr><td>A0</td><td>光敏电阻</td><td>分压中点，判断天黑</td></tr>
+  <tr><td>A1 / A2</td><td>MAX30102 SDA / SCL</td><td>软件 I2C（硬件 I2C 已给 MPU6050）</td></tr>
+  <tr><td>A4 / A5</td><td>MPU6050 SDA / SCL</td><td>硬件 I2C</td></tr>
+</table>
+
+<h2 class="pb">三、技术方案</h2>
+
+<h3>3.1 探测：三路超声波</h3>
+<p>前、左、右各一路 HC-SR04，轮流触发（间隔 40 ms），取最近的一路作为当前障碍。</p>
+<p>阈值按人的步速反推，不是拍脑袋定的：</p>
+<table>
+  <tr><th style="width:22%">距离</th><th style="width:22%">剩余反应时间</th><th>含义</th></tr>
+  <tr><td>150 cm</td><td>约 1.5 秒</td><td>提前告知，正常走不用慌</td></tr>
+  <tr><td>80 cm</td><td>约 0.8 秒</td><td>一步之内，该绕了</td></tr>
+  <tr><td>40 cm</td><td>约 0.4 秒</td><td>快贴上去了，必须停</td></tr>
+</table>
+<p class="note">按盲人握杖行走 0.8–1.0 m/s 折算。上一版阈值是 80/40/25 cm，最远处只留 0.8 秒，等于撞上才提醒。</p>
+
+<h3>3.2 反馈：触觉节奏编码</h3>
+<p>盲人在嘈杂街道听不清语音，也看不见灯。手掌是唯一可靠的接收端。所以：<strong>方位用节奏形状，距离用组间间隔</strong>。</p>
+
+<table>
+  <tr><th style="width:24%">障碍位置</th><th style="width:34%">节奏</th><th>手上感觉</th></tr>
+  <tr><td>左侧</td><td>通 90 / 断 90 / 通 90 ms</td><td>哒-哒</td></tr>
+  <tr><td>右侧</td><td>通 260 ms</td><td>哒——</td></tr>
+  <tr><td>正前方</td><td>通断交替 70 ms × 3</td><td>哒-哒-哒</td></tr>
+</table>
+
+<table>
+  <tr><th style="width:24%">距离</th><th style="width:34%">组间静默</th><th>一秒内几组</th></tr>
+  <tr><td>80–150 cm</td><td>1200 ms</td><td>约 1 组</td></tr>
+  <tr><td>40–80 cm</td><td>600 ms</td><td>约 1.5 组</td></tr>
+  <tr><td>&lt; 40 cm</td><td>250 ms</td><td>约 3 组，同时蜂鸣</td></tr>
+</table>
+
+<div class="warn">
+  <strong>为什么不直接「左边振左边」：</strong>弯钩握把的横段内腔只有 24 mm 宽，两个马达塞进去中心距只有 11.5 mm，
+  而手掌对振动的空间分辨约 20–30 mm——<strong>差一半，物理上分不出哪一侧</strong>。
+  沿横段轴线分能做到 89 mm，但对应的方向是「指尖侧/掌根侧」，不是左右。
+  这是量过之后改的方案，不是没试过。
+</div>
+
+<h3>3.3 摔倒检测</h3>
+<table>
+  <tr><th style="width:24%">环节</th><th>逻辑</th></tr>
+  <tr><td>触发</td><td>合成加速度 &gt; 2.5 g，且 1.5 秒内角速度 &gt; 250 °/s</td></tr>
+  <tr><td>确认</td><td>看握持信号是否消失——手离开握把说明人可能真摔了</td></tr>
+  <tr><td>反悔</td><td>手已离开 → 8 秒倒计时；手还握着 → 12 秒（可能只是敲到硬物）</td></tr>
+  <tr><td>取消</td><td>拍打拐杖 3 下。报警阶段也能取消（判据抬到 3.0 g，避开马达自身振动）</td></tr>
+  <tr><td>报警</td><td>持续强振 + 蜂鸣，与避障的任何节奏都不同，不会混淆</td></tr>
+</table>
+<p class="note">为什么不是 3 秒：人摔了会懵，3 秒内拍三下不现实。为什么不是 15 秒：急救拖不起。8–12 秒是折中。</p>
+
+<h3>3.4 握持检测（不是测心率）</h3>
+<p>同一颗 MAX30102，换一个更靠谱的用法：<strong>不测心率，只判断手还在不在握把上</strong>。</p>
+<table>
+  <tr><th style="width:30%">状态</th><th style="width:30%">红外直流分量</th><th>判定</th></tr>
+  <tr><td>手掌覆盖传感器</td><td>数万</td><td>手在握把上，正常使用</td></tr>
+  <tr><td>手离开</td><td>回落到几百</td><td>松手了</td></tr>
+</table>
+<p>只读原始值，不做峰值检测、不做滤波、不做滑动窗口。三个用途：摔倒二次确认、防丢提醒、没人握时降频省电。</p>
+<p class="note">心率测量要求停下来、手指按住、保持不动 10 秒——盲人走路时不会这么做，场景不存在。换成握持检测后，代码少 80%，RAM 省 296 字节，可靠性反而更高。</p>
+
+<h3>3.5 可靠性措施</h3>
+<ul>
+  <li><strong>全非阻塞调度</strong>：任何一路报警都不让其他传感器停摆</li>
+  <li><strong>2 秒看门狗</strong>：程序跑飞自动复位，不会静默死机</li>
+  <li><strong>传感器自愈</strong>：MAX30102 被马达电流冲击复位后，连续空读 3 次自动重新初始化</li>
+  <li><strong>断链降级</strong>：断蓝牙、断手机后，避障 + 触觉 + 摔倒初判 + 握持检测照常工作</li>
+</ul>
+
+<h2 class="pb">四、功能说明</h2>
+
+<h3>4.1 已实现</h3>
+<table>
+  <tr><th style="width:26%">功能</th><th style="width:14%">状态</th><th>说明</th></tr>
+  <tr><td>三方向避障</td><td><span class="tag ok">已实现</span></td><td>前 / 左 / 右，1.5 米起预警，触觉节奏编码</td></tr>
+  <tr><td>触觉语言</td><td><span class="tag ok">已实现</span></td><td>三种节奏区分方位，组间间隔区分距离</td></tr>
+  <tr><td>摔倒检测</td><td><span class="tag ok">已实现</span></td><td>双重条件触发，8–12 秒可取消，报警阶段也可取消</td></tr>
+  <tr><td>握持检测</td><td><span class="tag ok">已实现</span></td><td>判断手在不在握把上，用于摔倒确认与省电</td></tr>
+  <tr><td>夜间警示</td><td><span class="tag ok">已实现</span></td><td>天黑自动亮灯，给司机和路人看</td></tr>
+  <tr><td>看门狗</td><td><span class="tag ok">已实现</span></td><td>2 秒无响应自动复位</td></tr>
+</table>
+
+<h3>4.2 规划中（未实现）</h3>
+<table>
+  <tr><th style="width:26%">功能</th><th style="width:14%">状态</th><th>说明</th></tr>
+  <tr><td>语音播报</td><td><span class="tag no">未实现</span></td><td>DFPlayer Mini + 喇叭已采购，代码未写</td></tr>
+  <tr><td>AI 视觉</td><td><span class="tag no">未实现</span></td><td>红绿灯 / 斑马线 / 门牌识别，方案已设计，未部署</td></tr>
+  <tr><td>语音问答</td><td><span class="tag no">未实现</span></td><td>手机端，能回答「这是几路车」</td></tr>
+  <tr><td>防丢提醒</td><td><span class="tag mid">部分</span></td><td>握持信号已采集，提醒逻辑未接</td></tr>
+</table>
+
+<h3>4.3 使用流程</h3>
+<ol>
+  <li><strong>开机</strong>：长按电源键，两声短鸣表示自检通过</li>
+  <li><strong>握持</strong>：手掌罩在弯钩横段上，腕带套在手腕</li>
+  <li><strong>行走</strong>：左右画弧扫地面，手杖靠手腕摆动带动</li>
+  <li><strong>感知</strong>：手掌感到振动 → 判断哪边、多急 → 调整方向</li>
+  <li><strong>摔倒</strong>：自动进入倒计时 → 拍打 3 下取消，不拍则持续报警</li>
+</ol>
+
+<h2>五、进度与成本</h2>
+
+<h3>5.1 当前进度</h3>
+<table>
+  <tr><th style="width:26%">项目</th><th style="width:18%">状态</th><th>说明</th></tr>
+  <tr><td>硬件选型与采购</td><td><span class="tag ok">完成</span></td><td>10 类模块，全部到货</td></tr>
+  <tr><td>电路搭建与验证</td><td><span class="tag ok">完成</span></td><td>每个模块单独验证通过</td></tr>
+  <tr><td>固件开发</td><td><span class="tag ok">完成</span></td><td>v8.1，12730 B / 39%，RAM 862 B / 42%</td></tr>
+  <tr><td>触觉可辨识度实测</td><td><span class="tag mid">待做</span></td><td>5 人 × 30 组，目标正确率 ≥ 90%</td></tr>
+  <tr><td>结构装配</td><td><span class="tag mid">进行中</span></td><td>目前为 PVC 管临时结构</td></tr>
+  <tr><td>续航实测</td><td><span class="tag no">未做</span></td><td>4–5 小时为估算值</td></tr>
+  <tr><td>真人测试</td><td><span class="tag no">未做</span></td><td>仅蒙眼同学测试，样本不足</td></tr>
+</table>
+
+<h3>5.2 物料成本</h3>
+<table>
+  <tr><th style="width:36%">部件</th><th style="width:14%">数量</th><th style="width:18%">单价</th><th>小计</th></tr>
+  <tr><td>Arduino Uno R3</td><td>1</td><td>25 元</td><td>25 元</td></tr>
+  <tr><td>HC-SR04 超声波</td><td>3</td><td>8 元</td><td>24 元</td></tr>
+  <tr><td>MPU6050</td><td>1</td><td>12 元</td><td>12 元</td></tr>
+  <tr><td>MAX30102</td><td>1</td><td>12 元</td><td>12 元</td></tr>
+  <tr><td>振动马达模块</td><td>2</td><td>31 元</td><td>62 元</td></tr>
+  <tr><td>RGB LED</td><td>1</td><td>3 元</td><td>3 元</td></tr>
+  <tr><td>蜂鸣器</td><td>1</td><td>2 元</td><td>2 元</td></tr>
+  <tr><td>光敏电阻</td><td>1</td><td>1 元</td><td>1 元</td></tr>
+  <tr><td>电池盒（18650 × 2）</td><td>1</td><td>68 元</td><td>68 元</td></tr>
+  <tr><td>PVC 管与辅料</td><td>—</td><td>—</td><td>15 元</td></tr>
+  <tr><th colspan="3">合计</th><th>约 340 元</th></tr>
+</table>
+<p class="note">已采购口径 395 元，含未启用的 DFPlayer、喇叭与 ESP32-CAM（约 109 元）。</p>
+
+<h2 class="pb">六、待补材料</h2>
+
+<div class="warn">
+  <strong>目前缺的是「实物照片」</strong>——所有图片都是矢量示意图。老师如果要看真实搭建状态，需要补拍。
+</div>
+
+<h3>需要拍的照片（按优先级）</h3>
+<table>
+  <tr><th style="width:8%">#</th><th style="width:32%">拍什么</th><th>要点</th></tr>
+  <tr><td>1</td><td><strong>整机全景</strong></td><td>竖构图，杖立起来，能看全整根。背景干净（白墙或桌面）</td></tr>
+  <tr><td>2</td><td><strong>握把与手</strong></td><td>手真实握着的样子，能看到腕带。这张最能说明「怎么拿」</td></tr>
+  <tr><td>3</td><td><strong>面包板俯拍</strong></td><td>正上方垂直拍，所有模块和线都清楚。用于替代接线图</td></tr>
+  <tr><td>4</td><td><strong>三路超声波特写</strong></td><td>能看到安装角度（前 0°、左右 45°）</td></tr>
+  <tr><td>5</td><td><strong>电源部分</strong></td><td>电池盒 + 接线，说明怎么供电</td></tr>
+  <tr><td>6</td><td><strong>使用场景</strong></td><td>人拿着杖走在路上，自然光，不要摆拍感</td></tr>
+</table>
+
+<h3>拍摄建议</h3>
+<ul>
+  <li>手机横屏、关闪光灯，靠窗自然光拍</li>
+  <li>面包板俯拍用「文档模式」，能自动纠正透视</li>
+  <li>每张至少拍 3 次，挑最清楚的</li>
+  <li>原图直接发，不要压缩</li>
+</ul>
+
+<h3>已有的其他材料</h3>
+<table>
+  <tr><th style="width:40%">文件</th><th>内容</th></tr>
+  <tr><td>docs/项目功能介绍.md</td><td>完整功能说明，含每个功能的实现细节</td></tr>
+  <tr><td>docs/产品方案v2.md</td><td>完整设计方案：结构 / 通信 / 竞品 / AI / 软件 / 商业化</td></tr>
+  <tr><td>docs/完整接线图.html</td><td>交互式接线图，鼠标悬停看每个模块的接法</td></tr>
+  <tr><td>docs/小白接线步骤指南.md</td><td>保姆级接线步骤，从零开始</td></tr>
+  <tr><td>docs/上板调试清单.md</td><td>烧录后的验收流程</td></tr>
+  <tr><td>docs/项目审查报告.md</td><td>已知问题清单与结论</td></tr>
+  <tr><td>docs/品牌信息库.md</td><td>愿景 / 使命 / Slogan / 关键词</td></tr>
+  <tr><td>code/</td><td>15 个 Arduino 程序（主程序 + 各模块单测）</td></tr>
+</table>
+
+<footer>
+  知途 AI 引路杖 · 项目材料 · 2026 年 10 月<br>
+  本项目为课程作品，非医疗器械，避障与摔倒报警均为辅助功能。
+</footer>
+
+</body>
+</html>

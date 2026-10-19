@@ -1,25 +1,35 @@
 /*
- * 知途AI引路杖 - 主程序 v7
+ * 知途AI引路杖 - 主程序 v8
  *
- * v6 的问题，这一版改掉：
+ * v7 的问题，这一版改掉：
+ *   弯钩握把的横段内腔只有 24mm 宽，两个马达塞进去中心距只有 11.5mm，
+ *   而手掌对振动的空间分辨约 20-30mm——"哪侧振 = 障碍在哪"在物理上不成立。
+ *   所以方位改用"节奏形状"，两个马达同步驱动，只负责振感强度。
+ *
+ * v7 保留的：
  *   1. 盲人看不见灯。RGB LED 只在夜间常亮，让别人看见使用者，不参与避障反馈。
- *   2. 避障信息全部用触觉编码：位置=哪边，节奏=多远，蜂鸣=多急。
- *   3. 左右对称：前方 / 左侧 / 右侧三路，没有盲区。
- *   4. 全非阻塞：任何一路报警都不让其他传感器停摆（v6 用 delay 会卡住）。
- *   5. 摔倒有触觉倒计时，不只靠声音——街上根本听不见。
+ *   2. 全非阻塞：任何一路报警都不让其他传感器停摆。
+ *   3. 摔倒有触觉倒计时，不只靠声音——街上根本听不见。
  *
- * 触觉语言：
- *   距离       节奏        哪边振       蜂鸣
- *   80-150cm   1 次/秒     障碍所在侧    不响
- *   40-80cm    3 次/秒     障碍所在侧    不响
- *   <40cm      8 次/秒     障碍所在侧    同步响
+ * 触觉语言（方位 → 节奏形状，距离 → 组间间隔）：
+ *   障碍位置   节奏                触感
+ *   左侧       90 通 / 90 断 / 90 通      哒-哒
+ *   右侧       260 通                     哒——
+ *   正前方     70 通断交替 ×3             哒-哒-哒
+ *
+ *   距离       组间静默            一秒几组
+ *   80-150cm   1200ms             约 1 组
+ *   40-80cm    600ms              约 1.5 组
+ *   <40cm      250ms              约 3 组 + 蜂鸣
+ *
+ *   摔倒       1Hz 长振倒计时 → 持续强振报警（与避障节奏完全不同）
  *
  * 引脚：
  *   D2/D3   前方超声波 (Trig/Echo)
  *   D4/D7   左侧超声波
  *   D8/D9   右侧超声波
- *   D5      右马达
- *   D12     左马达
+ *   D5      马达 A
+ *   D12     马达 B（与 A 同步驱动）
  *   D6/D10/D11  RGB LED (R/G/B)
  *   D13     蜂鸣器
  *   A0      光敏电阻
@@ -66,7 +76,7 @@
 #define IMPACT_G        2.5
 #define GYRO_DPS        250.0
 #define FALL_CONFIRM_MS 1500
-#define FALL_COUNTDOWN  3000
+#define FALL_COUNTDOWN  8000
 #define FALL_ALARM_MS   10000
 #define SHAKE_G         2.0
 #define SHAKE_GAP_MS    150
@@ -83,13 +93,27 @@ int sonarFront = 999, sonarLeft = 999, sonarRight = 999;
 int lightLevel = 0;
 
 // 触觉输出
-uint8_t hapPattern = 0;      // 0=停 1=慢 2=中 3=急
-bool hapLeft = false;
-bool hapRight = false;
-bool hapBeep = false;
+// 弯钩握把的横段内腔只有 24mm 宽，两个马达塞进去中心距 11.5mm，
+// 小于手掌对振动的空间分辨（20-30mm）——左右位置编码在物理上不成立。
+// 所以方位改用"节奏形状"，两个马达同步驱动，只负责振感强度。
+static const uint16_t PAT_LEFT[]  = { 90, 90, 90 };           // 哒-哒
+static const uint16_t PAT_RIGHT[] = { 260 };                  // 哒——
+static const uint16_t PAT_FRONT[] = { 70, 70, 70, 70, 70 };   // 哒-哒-哒
+static const uint16_t PAT_FALL_COUNT[] = { 200, 800 };        // 摔倒倒计时，1Hz
+static const uint16_t PAT_FALL_ALARM[] = { 4000 };            // 摔倒报警，持续
+
+uint8_t hapDir   = 0;        // 0=无 1=左 2=右 3=前
+uint8_t hapLevel = 0;        // 0=无 1=远 2=中 3=近
+bool    hapBeep  = false;
+
+static const uint16_t *curPat = NULL;
+static uint8_t  curPatLen = 0;
+static uint16_t curGroupMs = 0;
+static uint16_t curGapMs = 0;
 
 // 摔倒
 bool fallDetected = false;
+uint8_t fallPhase = 0;       // 0=无 1=倒计时 2=报警
 unsigned long fallTimer = 0;
 bool impactFlag = false;
 unsigned long impactTime = 0;
@@ -101,14 +125,14 @@ unsigned long lastImu = 0, lastSonar = 0, lastDecide = 0;
 unsigned long lastHR = 0, lastPrint = 0, lastLed = 0;
 uint8_t sonarStep = 0;
 
-int heartRate = 0;
-
-// 心率缓冲
+// 握持检测（用 MAX30102，不测心率）
+// IR 直流分量反映传感器前方有没有组织：手掌覆盖是数万，手离开回落到环境光水平。
+// 不做峰值检测、不做滤波、不做窗口——代码比心率算法少 80%，可靠得多。
 #define MAX30102_ADDR 0x57
-#define HR_WIN 150
-uint16_t irWin[HR_WIN];
-uint8_t hrPos = 0;
-uint16_t hrCount = 0;
+#define HOLD_THRESHOLD 20000   // 需实测校准：手掌覆盖时应远高于此值
+
+bool handOnCane = false;
+uint32_t irDc = 0;
 
 void setup() {
   Serial.begin(115200);
@@ -129,7 +153,7 @@ void setup() {
   digitalWrite(BUZZER_PIN, LOW);
   setColor(0, 0, 0);
 
-  Serial.println("\n=== 知途AI引路杖 v7 启动 ===");
+  Serial.println("\n=== 知途AI引路杖 v8 启动 ===");
 
   mpuReady = mpuInit();
   Serial.println(mpuReady ? "MPU6050: OK" : "MPU6050: 失败");
@@ -159,7 +183,7 @@ void loop() {
 
   if (maxReady && now - lastHR >= 500) {
     lastHR = now;
-    readHeartRate();
+    readHold();
   }
 
   if (now - lastDecide >= 50) {
@@ -181,8 +205,10 @@ void loop() {
     Serial.print(" 左:"); Serial.print(sonarLeft);
     Serial.print(" 右:"); Serial.print(sonarRight);
     Serial.print(" 光:"); Serial.print(lightLevel);
-    Serial.print(" 心率:"); Serial.print(heartRate);
-    Serial.print(" 模式:"); Serial.println(hapPattern);
+    Serial.print(" 握持:"); Serial.print(handOnCane ? 1 : 0);
+    Serial.print(" IR:"); Serial.print(irDc);
+    Serial.print(" 方位:"); Serial.print(hapDir);
+    Serial.print(" 档位:"); Serial.println(hapLevel);
   }
 }
 
@@ -200,11 +226,19 @@ int readUltrasonic(int trigPin, int echoPin) {
   return duration * 0.034 / 2;
 }
 
-// ========== 决策：哪边、多远 ==========
-void decideHaptic() {
-  if (fallDetected) return;   // 摔倒期间由 checkFall 控制
+// ========== 触觉节奏设置 ==========
+void setRawPattern(const uint16_t *p, uint8_t n, uint16_t gap) {
+  curPat = p;
+  curPatLen = n;
+  curGroupMs = 0;
+  for (uint8_t i = 0; i < n; i++) curGroupMs += p[i];
+  curGapMs = gap;
+}
 
-  // 找最近的一路
+// ========== 决策：方位 → 节奏形状，距离 → 组间间隔 ==========
+void decideHaptic() {
+  if (fallDetected) return;   // 摔倒期间由 checkFall 接管
+
   int minD = 9999;
   uint8_t dir = 0;   // 1=左 2=右 3=前
 
@@ -212,39 +246,45 @@ void decideHaptic() {
   if (sonarLeft  > 0 && sonarLeft  < minD) { minD = sonarLeft;  dir = 1; }
   if (sonarRight > 0 && sonarRight < minD) { minD = sonarRight; dir = 2; }
 
-  if (dir == 0 || minD >= DIST_FAR) {
-    hapPattern = 0;
-    hapLeft = hapRight = false;
-    hapBeep = false;
-    return;
-  }
+  uint8_t level = 0;
+  if (dir != 0 && minD < DIST_FAR)
+    level = (minD < DIST_NEAR) ? 3 : (minD < DIST_MID ? 2 : 1);
 
-  hapLeft  = (dir == 1 || dir == 3);
-  hapRight = (dir == 2 || dir == 3);
+  if (dir == hapDir && level == hapLevel) return;   // 没变化就不重设，避免相位跳变
 
-  if (minD < DIST_NEAR)      { hapPattern = 3; hapBeep = true;  }
-  else if (minD < DIST_MID)  { hapPattern = 2; hapBeep = false; }
-  else                       { hapPattern = 1; hapBeep = false; }
+  hapDir   = dir;
+  hapLevel = level;
+  hapBeep  = (level == 3);
+
+  if (level == 0) { setRawPattern(NULL, 0, 0); return; }
+
+  uint16_t gap = (level == 1) ? 1200 : (level == 2 ? 600 : 250);
+  if (dir == 1)      setRawPattern(PAT_LEFT,  3, gap);
+  else if (dir == 2) setRawPattern(PAT_RIGHT, 1, gap);
+  else               setRawPattern(PAT_FRONT, 5, gap);
 }
 
 // ========== 触觉输出（非阻塞）==========
 void updateHaptic() {
-  if (hapPattern == 0) {
+  if (curPat == NULL) {
     digitalWrite(MOTOR_L, LOW);
     digitalWrite(MOTOR_R, LOW);
     digitalWrite(BUZZER_PIN, LOW);
     return;
   }
 
-  unsigned long period, onTime;
-  if (hapPattern == 1)      { period = 1000; onTime = 120; }   // 1 次/秒
-  else if (hapPattern == 2) { period = 330;  onTime = 120; }   // 3 次/秒
-  else                      { period = 130;  onTime = 70;  }   // 8 次/秒
+  uint16_t t = (uint16_t)(millis() % (uint32_t)(curGroupMs + curGapMs));
 
-  bool on = (millis() % period) < onTime;
+  bool on = false;
+  uint16_t acc = 0;
+  for (uint8_t i = 0; i < curPatLen; i++) {
+    acc += curPat[i];
+    if (t < acc) { on = (i % 2 == 0); break; }
+  }
 
-  digitalWrite(MOTOR_L, (on && hapLeft) ? HIGH : LOW);
-  digitalWrite(MOTOR_R, (on && hapRight) ? HIGH : LOW);
+  // 两个马达同步：不做左右位置编码，同步振感最强且无歧义
+  digitalWrite(MOTOR_L, on ? HIGH : LOW);
+  digitalWrite(MOTOR_R, on ? HIGH : LOW);
   digitalWrite(BUZZER_PIN, (on && hapBeep) ? HIGH : LOW);
 }
 
@@ -290,19 +330,22 @@ void checkFall() {
 
   unsigned long elapsed = now - fallTimer;
 
-  // 倒计时：双马达 1 次/秒 + 蜂鸣同步，盲人能数出还剩几秒
+  // 倒计时：1Hz 长振 + 蜂鸣，盲人能数出还剩几秒
   if (elapsed < FALL_COUNTDOWN) {
-    hapPattern = 1;
-    hapLeft = hapRight = true;
-    hapBeep = true;
+    if (fallPhase != 1) {
+      fallPhase = 1;
+      hapBeep = true;
+      setRawPattern(PAT_FALL_COUNT, 2, 0);
+    }
 
     if (elapsed > 400 && accG > SHAKE_G) {
       if (now - lastShake > SHAKE_GAP_MS) {
         lastShake = now;
         if (++shakeCount >= SHAKE_TIMES) {
           fallDetected = false;
-          hapPattern = 0;
-          hapBeep = false;
+          fallPhase = 0;
+          hapDir = 0; hapLevel = 0; hapBeep = false;
+          setRawPattern(NULL, 0, 0);
           setColor(0, 0, 0);
           Serial.println("已取消");
           return;
@@ -312,16 +355,19 @@ void checkFall() {
     return;
   }
 
-  // 报警：双马达 8 次/秒 + 蜂鸣
-  hapPattern = 3;
-  hapLeft = hapRight = true;
-  hapBeep = true;
+  // 报警：持续强振 + 蜂鸣，与避障的任何节奏都不同，不会混淆
+  if (fallPhase != 2) {
+    fallPhase = 2;
+    hapBeep = true;
+    setRawPattern(PAT_FALL_ALARM, 1, 0);
+  }
   setColor(255, 0, 0);
 
   if (elapsed > FALL_ALARM_MS) {
     fallDetected = false;
-    hapPattern = 0;
-    hapBeep = false;
+    fallPhase = 0;
+    hapDir = 0; hapLevel = 0; hapBeep = false;
+    setRawPattern(NULL, 0, 0);
     setColor(0, 0, 0);
     Serial.println("报警结束");
   }
@@ -417,7 +463,7 @@ bool initMAX30102() {
   return true;
 }
 
-void readHeartRate() {
+void readHold() {
   uint8_t wr = maxRead(0x04);
   uint8_t rd = maxRead(0x06);
   int n = (wr - rd + 32) % 32;
@@ -430,11 +476,12 @@ void readHeartRate() {
       maxReady = initMAX30102();
       if (maxReady) Serial.println("MAX30102 已重新初始化");
     }
-    detectHeartRate();
     return;
   }
   emptyCount = 0;
 
+  // 只取最后一个样本，不需要历史窗口
+  uint32_t irLast = 0;
   for (int s = 0; s < n; s++) {
     maxWire.beginTransmission(MAX30102_ADDR);
     maxWire.write(0x07);
@@ -445,63 +492,12 @@ void readHeartRate() {
     uint8_t buf[6];
     for (int i = 0; i < 6; i++) buf[i] = maxWire.read();
 
-    uint32_t ir = ((uint32_t)(buf[3] & 0x03) << 16) |
-                  ((uint32_t)buf[4] << 8) | buf[5];
-
-    irWin[hrPos] = (uint16_t)(ir >> 2);
-    hrPos = (hrPos + 1) % HR_WIN;
-    if (hrCount < HR_WIN) hrCount++;
+    irLast = ((uint32_t)(buf[3] & 0x03) << 16) |
+             ((uint32_t)buf[4] << 8) | buf[5];
   }
 
-  detectHeartRate();
-}
-
-void detectHeartRate() {
-  if (hrCount < HR_WIN) {
-    heartRate = 0;
-    return;
-  }
-
-  uint16_t mn = 0xFFFF, mx = 0;
-  for (int i = 0; i < HR_WIN; i++) {
-    if (irWin[i] < mn) mn = irWin[i];
-    if (irWin[i] > mx) mx = irWin[i];
-  }
-
-  if (mx - mn < 250) {
-    heartRate = 0;
-    return;
-  }
-
-  uint16_t th = mn + (uint16_t)((uint32_t)(mx - mn) * 3 / 5);
-  int lastPeak = -1, intervals = 0, sumInterval = 0;
-  bool above = false;
-
-  for (int k = 0; k < HR_WIN; k++) {
-    int i = (hrPos + k) % HR_WIN;
-    if (irWin[i] > th && !above) {
-      above = true;
-      if (lastPeak >= 0) {
-        int gap = k - lastPeak;
-        if (gap >= 20 && gap <= 75) {
-          sumInterval += gap;
-          intervals++;
-        }
-      }
-      lastPeak = k;
-    } else if (irWin[i] < th) {
-      above = false;
-    }
-  }
-
-  if (intervals >= 1) {
-    int bpm = 3000 / (sumInterval / intervals);
-    if (bpm >= 40 && bpm <= 180) {
-      heartRate = bpm;
-      return;
-    }
-  }
-  heartRate = 0;
+  irDc = irLast;
+  handOnCane = (irLast > HOLD_THRESHOLD);
 }
 
 // ========== 杂项 ==========

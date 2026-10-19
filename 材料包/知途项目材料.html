@@ -68,14 +68,15 @@
 <div class="fig avoid">
 <svg viewBox="0 0 680 600" width="100%" xmlns="http://www.w3.org/2000/svg">
   <title>知途引路杖外观示意</title>
-  <desc>横向握把，杖身自握把中部向下，前端装超声波模块，杖尖为红色</desc>
+  <desc>横向握把，杖身自握把中部向下，前端装摄像头与超声波模块，杖尖为红色</desc>
 
   <rect x="246" y="155" width="9" height="392" fill="#FAFAF8" stroke="#B4B2A9" stroke-width="0.8"/>
   <rect x="158" y="126" width="176" height="30" rx="15" fill="#F1EFE8" stroke="#888780" stroke-width="0.8"/>
   <rect x="84" y="121" width="78" height="40" rx="10" fill="#5F5E5A"/>
-  <circle cx="102" cy="141" r="4" fill="#2C2C2A"/>
-  <circle cx="117" cy="141" r="4" fill="#2C2C2A"/>
-  <circle cx="132" cy="141" r="4" fill="#2C2C2A"/>
+  <circle cx="101" cy="141" r="10" fill="#1A1A18"/>
+  <circle cx="101" cy="141" r="5" fill="#85B7EB"/>
+  <circle cx="130" cy="141" r="5" fill="#2C2C2A"/>
+  <circle cx="147" cy="141" r="5" fill="#2C2C2A"/>
   <rect x="202" y="159" width="26" height="26" rx="6" fill="#97C459" stroke="#3B6D11" stroke-width="0.8"/>
   <rect x="246" y="544" width="9" height="32" rx="3" fill="#E24B4A"/>
   <path d="M 158 156 C 150 198 158 234 180 250" fill="none" stroke="#888780" stroke-width="2.5" stroke-dasharray="5 4"/>
@@ -94,8 +95,8 @@
   <g font-size="11.5" fill="#444441">
     <circle cx="392" cy="88" r="10" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
     <text x="392" y="88" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">1</text>
-    <text x="412" y="84" dominant-baseline="central">前端传感器模块</text>
-    <text x="412" y="102" font-size="10.5" fill="#888780" dominant-baseline="central">超声波，朝向正前方</text>
+    <text x="412" y="84" dominant-baseline="central">前端模块</text>
+    <text x="412" y="102" font-size="10.5" fill="#888780" dominant-baseline="central">摄像头 + 超声波，朝向正前方</text>
 
     <circle cx="392" cy="162" r="10" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
     <text x="392" y="162" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">2</text>
@@ -118,7 +119,7 @@
     <text x="412" y="398" font-size="10.5" fill="#888780" dominant-baseline="central">红色高可视，耐磨橡胶</text>
   </g>
 </svg>
-<div class="cap">图 1　外观正视图（总长 850–1150 mm 可调；实物当前为 PVC 管临时结构）</div>
+<div class="cap">图 1　外观正视图（总长 850–1150 mm 可调。设计目标形态；实物当前为 PVC 管临时结构，摄像头与 AI 视觉尚未部署）</div>
 </div>
 
 <h3>尺寸与材料</h3>
@@ -259,7 +260,17 @@
 <p>只读原始值，不做峰值检测、不做滤波、不做滑动窗口。三个用途：摔倒二次确认、防丢提醒、没人握时降频省电。</p>
 <p class="note">心率测量要求停下来、手指按住、保持不动 10 秒——行走过程中不具备该操作条件，使用场景不成立。换成握持检测后，代码少 80%，RAM 省 296 字节，可靠性反而更高。</p>
 
-<h3>3.5 可靠性措施</h3>
+<h3>3.5 视觉模块（规划中）</h3>
+<p>摄像头安装在握把前端，与超声波模块同向朝前。这个位置有两个好处：</p>
+<ul>
+  <li><strong>高度合适</strong>：约 1.0 m，接近成人胸前视角，比装在杖头（约 0.2 m）更接近人眼所见</li>
+  <li><strong>姿态稳定</strong>：握把随身体移动，抖动幅度小于杖尖</li>
+</ul>
+<p>当前方案采用 ESP32-CAM 独立采集，尚未与主控联调。Uno 的 D2–D13 与 A0–A5 已全部占用，没有空闲串口，
+因此摄像头需独立供电、独立联网；下一代若改用单芯片方案（ESP32-S3），可将视觉与主控合并。</p>
+<p class="note">本材料中「AI 视觉」列为规划功能，未声称已实现。</p>
+
+<h3>3.6 可靠性措施</h3>
 <ul>
   <li><strong>全非阻塞调度</strong>：任何一路报警都不让其他传感器停摆</li>
   <li><strong>2 秒看门狗</strong>：程序跑飞自动复位，不会静默死机</li>
@@ -284,7 +295,7 @@
 <table>
   <tr><th style="width:26%">功能</th><th style="width:14%">状态</th><th>说明</th></tr>
   <tr><td>语音播报</td><td><span class="tag no">未实现</span></td><td>DFPlayer Mini + 喇叭已采购，代码未写</td></tr>
-  <tr><td>AI 视觉</td><td><span class="tag no">未实现</span></td><td>红绿灯 / 斑马线 / 门牌识别，方案已设计，未部署</td></tr>
+  <tr><td>AI 视觉</td><td><span class="tag no">未实现</span></td><td>红绿灯 / 斑马线 / 门牌识别。摄像头位于握把前端，方案已设计，未部署</td></tr>
   <tr><td>语音问答</td><td><span class="tag no">未实现</span></td><td>手机端，能回答「这是几路车」</td></tr>
   <tr><td>防丢提醒</td><td><span class="tag mid">部分</span></td><td>握持信号已采集，提醒逻辑未接</td></tr>
 </table>

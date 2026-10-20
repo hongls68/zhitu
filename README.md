@@ -28,6 +28,7 @@
 | 准备答辩 | [`docs/PPT演讲稿.md`](docs/PPT演讲稿.md)、[`docs/PPT大纲.md`](docs/PPT大纲.md) |
 | 填品牌作业（愿景 / 使命 / Slogan） | [`docs/品牌信息库.md`](docs/品牌信息库.md) |
 | 看技术选型的调研依据 | [`docs/技术调研.md`](docs/技术调研.md) |
+| 换主板买什么型号 | [`docs/主板选型.md`](docs/主板选型.md) |
 | 看这个项目踩过哪些坑、哪些还没定 | [`docs/项目审查报告.md`](docs/项目审查报告.md) |
 | 把飞书文档改到与代码一致 | [`docs/飞书文档修改说明.md`](docs/飞书文档修改说明.md) |
 | 做产品效果图 | [`docs/产品图提示词.md`](docs/产品图提示词.md) |

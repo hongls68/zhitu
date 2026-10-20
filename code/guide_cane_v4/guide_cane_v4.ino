@@ -139,6 +139,43 @@ unsigned long lastImu = 0, lastSonar = 0, lastDecide = 0;
 unsigned long lastHR = 0, lastPrint = 0, lastLed = 0;
 uint8_t sonarStep = 0;
 
+// ========== 接近速度跟踪 ==========
+// 不再按"当前距离"分档，而是按"还有几秒撞上"（TTC）分档。
+// 走得快的人更早收到警报，走得慢的人不被打扰——固定距离阈值做不到这件事。
+struct Track {
+  int lastD;              // 上次距离（cm）
+  unsigned long lastT;    // 上次采样时刻
+  float speed;            // 接近速度（cm/s，正数=在靠近）
+};
+
+Track trackF = { -1, 0, 0 };
+Track trackL = { -1, 0, 0 };
+Track trackR = { -1, 0, 0 };
+
+// TTC 分档（秒）
+#define TTC_SLOW  1.5
+#define TTC_MID   0.8
+
+void updateTrack(Track &t, int d, unsigned long now) {
+  if (d <= 0) return;                    // 无效读数不更新
+  if (t.lastD > 0 && now > t.lastT) {
+    float dt = (now - t.lastT) / 1000.0;
+    if (dt > 0.05) {
+      float v = (t.lastD - d) / dt;      // 正数 = 距离在缩小 = 在靠近
+      if (v < 0) v = 0;                  // 远离不计
+      t.speed = 0.7 * t.speed + 0.3 * v; // 平滑，抑制测距噪声
+    }
+  }
+  t.lastD = d;
+  t.lastT = now;
+}
+
+// 剩余碰撞时间（秒）。速度太小视为静止，返回一个大值
+float timeToCollision(Track &t, int d) {
+  if (t.speed < 8.0) return 99.0;
+  return d / t.speed;
+}
+
 // 握持检测（用 MAX30102，不测心率）
 // IR 直流分量反映传感器前方有没有组织：手掌覆盖是数万，手离开回落到环境光水平。
 // 不做峰值检测、不做滤波、不做窗口——代码比心率算法少 80%，可靠得多。
@@ -194,9 +231,16 @@ void loop() {
   // 30ms 间隔时占空比 73%，会把触觉节奏拖变形。40ms 降到 50%。
   if (now - lastSonar >= 40) {
     lastSonar = now;
-    if (sonarStep == 0)      sonarFront = readUltrasonic(TRIG_FRONT, ECHO_FRONT);
-    else if (sonarStep == 1) sonarLeft  = readUltrasonic(TRIG_LEFT, ECHO_LEFT);
-    else                     sonarRight = readUltrasonic(TRIG_RIGHT, ECHO_RIGHT);
+    if (sonarStep == 0) {
+      sonarFront = readUltrasonic(TRIG_FRONT, ECHO_FRONT);
+      updateTrack(trackF, sonarFront, now);
+    } else if (sonarStep == 1) {
+      sonarLeft = readUltrasonic(TRIG_LEFT, ECHO_LEFT);
+      updateTrack(trackL, sonarLeft, now);
+    } else {
+      sonarRight = readUltrasonic(TRIG_RIGHT, ECHO_RIGHT);
+      updateTrack(trackR, sonarRight, now);
+    }
     sonarStep = (sonarStep + 1) % 3;
   }
 
@@ -227,7 +271,9 @@ void loop() {
     Serial.print(" 握持:"); Serial.print(handOnCane ? 1 : 0);
     Serial.print(" IR:"); Serial.print(irDc);
     Serial.print(" 方位:"); Serial.print(hapDir);
-    Serial.print(" 档位:"); Serial.println(hapLevel);
+    Serial.print(" 档位:"); Serial.print(hapLevel);
+    Serial.print(" 前速:"); Serial.print(trackF.speed, 1);
+    Serial.print(" TTC:"); Serial.println(timeToCollision(trackF, sonarFront), 1);
   }
 }
 
@@ -254,20 +300,32 @@ void setRawPattern(const uint16_t *p, uint8_t n, uint16_t gap) {
   curGapMs = gap;
 }
 
-// ========== 决策：方位 → 节奏形状，距离 → 组间间隔 ==========
+// 单路紧急度：取「按距离」和「按剩余时间」两者中更急的那个
+uint8_t computeLevel(int d, Track &t) {
+  if (d <= 0) return 0;
+
+  float ttc = timeToCollision(t, d);
+  uint8_t byTTC = (ttc > TTC_SLOW) ? 0 : (ttc > TTC_MID ? 2 : 3);
+
+  if (d >= DIST_FAR) return byTTC;   // 距离还远，但正在快速接近
+
+  uint8_t byDist = (d < DIST_NEAR) ? 3 : (d < DIST_MID ? 2 : 1);
+  return (byTTC > byDist) ? byTTC : byDist;
+}
+
+// ========== 决策：按紧急度选方向，按剩余时间定档位 ==========
 void decideHaptic() {
   if (fallDetected) return;   // 摔倒期间由 checkFall 接管
 
-  int minD = 9999;
-  uint8_t dir = 0;   // 1=左 2=右 3=前
+  uint8_t levelF = computeLevel(sonarFront, trackF);
+  uint8_t levelL = computeLevel(sonarLeft,  trackL);
+  uint8_t levelR = computeLevel(sonarRight, trackR);
 
-  if (sonarFront > 0 && sonarFront < minD) { minD = sonarFront; dir = 3; }
-  if (sonarLeft  > 0 && sonarLeft  < minD) { minD = sonarLeft;  dir = 1; }
-  if (sonarRight > 0 && sonarRight < minD) { minD = sonarRight; dir = 2; }
-
-  uint8_t level = 0;
-  if (dir != 0 && minD < DIST_FAR)
-    level = (minD < DIST_NEAR) ? 3 : (minD < DIST_MID ? 2 : 1);
+  // 谁最急就报谁；同档时前方优先
+  uint8_t dir = 0, level = 0;
+  if (levelF > level) { level = levelF; dir = 3; }
+  if (levelL > level) { level = levelL; dir = 1; }
+  if (levelR > level) { level = levelR; dir = 2; }
 
   if (dir == hapDir && level == hapLevel) return;   // 没变化就不重设，避免相位跳变
 

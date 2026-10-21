@@ -52,10 +52,27 @@ scp server/main.py ubuntu@10.1.88.112:~/
 ## 三、启动
 
 ```bash
-source ~/zhitu-env/bin/activate
-cd ~
-python3 main.py
+cd ~ && ~/zhitu-env/bin/python3 main.py
 ```
+
+**必须用绝对路径 `~/zhitu-env/bin/python3`，不要用 `source activate && python3`。**
+
+后台启动时（setsid）环境变量会丢，`python3` 会指向系统 Python，
+报 `ModuleNotFoundError: No module named 'cv2'`。
+
+后台跑：
+
+```bash
+cd ~ && (setsid ~/zhitu-env/bin/python3 main.py > ~/server.log 2>&1 < /dev/null &)
+```
+
+停止：
+
+```bash
+PID=$(ps -eo pid,cmd | grep "[p]ython3 main.py" | awk '{print $1}' | head -1); kill -9 $PID
+```
+
+**注意**：不要用 `pkill -f main.py`，会把你自己那条 SSH 命令也杀掉。
 
 第一次启动会自动下载 `yolov8n.pt`（约 6 MB）。
 

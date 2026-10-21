@@ -63,15 +63,21 @@ python3 main.py
 
 ```
 [模型] YOLOv8n (COCO) 已加载
-INFO:     Uvicorn running on http://0.0.0.0:8000
+INFO:     Uvicorn running on http://0.0.0.0:8001
 ```
 
 ---
 
-## 四、开防火墙
+## 四、端口说明
+
+**服务器上 8000 已被 nginx 占用**，所以本服务用 **8001**。
+
+想换端口：改  最后一行，同时改防火墙和 ESP32-CAM 里的地址。
+
+## 五、开防火墙
 
 ```bash
-sudo ufw allow 8000/tcp
+sudo ufw allow 8001/tcp
 ```
 
 **不开的话 ESP32-CAM 连不上。**
@@ -84,7 +90,7 @@ sudo ufw allow 8000/tcp
 
 ```bash
 # 看网页能不能打开
-curl -s http://localhost:8000/latest
+curl -s http://localhost:8001/latest
 ```
 
 应该返回一段 JSON。
@@ -92,7 +98,7 @@ curl -s http://localhost:8000/latest
 ### 在浏览器里看
 
 ```
-http://10.1.88.112:8000
+http://10.1.88.112:8001
 ```
 
 会显示一个大字：当前识别到人 / 车 / 灯。
@@ -103,7 +109,7 @@ http://10.1.88.112:8000
 # 随便找张有人的照片
 curl -X POST --data-binary @test.jpg \
      -H "Content-Type: application/octet-stream" \
-     http://10.1.88.112:8000/see
+     http://10.1.88.112:8001/see
 ```
 
 返回：
@@ -121,7 +127,7 @@ curl -X POST --data-binary @test.jpg \
 ```c
 const char* WIFI_SSID = "你的WiFi名称";
 const char* WIFI_PASS = "你的WiFi密码";
-const char* SERVER_URL = "http://10.1.88.112:8000/see";
+const char* SERVER_URL = "http://10.1.88.112:8001/see";
 ```
 
 **WiFi 要和服务器在同一个网络**，否则 `10.1.88.112` 访问不到。
@@ -149,10 +155,10 @@ wget https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt
 ### 端口被占
 
 ```bash
-sudo lsof -i:8000     # 看谁占着
+sudo lsof -i:8001     # 看谁占着
 ```
 
-改 `main.py` 最后一行的 `port=8000` 为别的端口。
+改 `main.py` 最后一行的 `port=8001` 为别的端口。
 
 ### 浏览器打不开，但 curl 能通
 

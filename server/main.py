@@ -12,6 +12,7 @@
 """
 
 import io
+import os
 import time
 from datetime import datetime
 
@@ -25,13 +26,19 @@ app = FastAPI(title="知途识别服务")
 # ---------- 模型（可选） ----------
 MODEL = None
 MODEL_NAME = "未加载"
-try:
-    from ultralytics import YOLO
-    MODEL = YOLO("yolov8n.pt")   # 首次运行会自动下载，约 6 MB
-    MODEL_NAME = "YOLOv8n (COCO)"
-    print(f"[模型] {MODEL_NAME} 已加载")
-except Exception as e:
-    print(f"[模型] 加载失败，进入假数据模式：{e}")
+
+# 只在本机已有模型文件时才加载，避免启动时联网下载卡住
+if os.path.exists("yolov8n.pt"):
+    try:
+        from ultralytics import YOLO
+        MODEL = YOLO("yolov8n.pt")
+        MODEL_NAME = "YOLOv8n (COCO)"
+        print(f"[模型] {MODEL_NAME} 已加载")
+    except Exception as e:
+        print(f"[模型] 加载失败，进入假数据模式：{e}")
+else:
+    print("[模型] 未找到 yolov8n.pt，进入假数据模式（链路可测，不真识别）")
+    print("[模型] 补模型：把 yolov8n.pt 放到本目录，重启即可")
 
 # ---------- 最新结果 ----------
 latest = {
@@ -169,4 +176,4 @@ setInterval(poll, 800);
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=8001)

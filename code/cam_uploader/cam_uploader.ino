@@ -21,7 +21,7 @@
 // ==================== 要改这里 ====================
 const char* WIFI_SSID = "你的WiFi名称";
 const char* WIFI_PASS = "你的WiFi密码";
-const char* SERVER_URL = "http://10.1.88.112:8000/see";
+const char* SERVER_URL = "http://10.1.88.112:8001/see";
 
 #define DBG 0          // 1 = 打印日志（会干扰 Uno，调试时才开）
 #define SEND_INTERVAL 1500   // 每隔多久拍一次（毫秒）

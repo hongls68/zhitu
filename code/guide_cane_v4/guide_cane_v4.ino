@@ -40,6 +40,22 @@
  *       MPU6050 不用 Adafruit 库，直接读寄存器（国产 0x70 会被库拒绝）
  */
 
+struct Track {
+  int lastD;              // 上次距离（cm）
+  unsigned long lastT;    // 上次采样时刻
+  float speed;            // 接近速度（cm/s，正数=在靠近）
+};
+
+// ========== 摄像头回传（软串口，单向）==========
+// 1 = 启用：占用 D8/D9，右超声失效（变两路）
+// 0 = 关闭：保留三路超声，摄像头结果只上网页
+#define USE_CAM_LINK 1
+
+#if USE_CAM_LINK
+  #include <SoftwareSerial.h>
+  SoftwareSerial cam(8, 9);   // RX=D8, TX=D9（TX 不用，单向即可）
+#endif
+
 #include <Wire.h>
 #include <SoftwareWire.h>
 #include <avr/wdt.h>
@@ -139,14 +155,31 @@ unsigned long lastImu = 0, lastSonar = 0, lastDecide = 0;
 unsigned long lastHR = 0, lastPrint = 0, lastLed = 0;
 uint8_t sonarStep = 0;
 
+// ========== 摄像头识别结果 ==========
+// 协议：单字符。P=人  D=门  W=墙（墙不播，超声波会报）
+#define CAM_NONE   0
+#define CAM_PERSON 1
+#define CAM_DOOR   2
+
+uint8_t camCode = CAM_NONE;
+unsigned long camTime = 0;
+bool camPending = false;
+#define CAM_HOLD_MS 3000
+
+// 摄像头蜂鸣（与避障蜂鸣共用蜂鸣器，避障优先）
+uint8_t  camBeepStep = 0;
+unsigned long camBeepTime = 0;
+uint16_t camBeepDur = 0;
+
+void startCamBeep(uint16_t dur) {
+  camBeepStep = 1;
+  camBeepTime = millis();
+  camBeepDur = dur;
+}
+
 // ========== 接近速度跟踪 ==========
 // 不再按"当前距离"分档，而是按"还有几秒撞上"（TTC）分档。
 // 走得快的人更早收到警报，走得慢的人不被打扰——固定距离阈值做不到这件事。
-struct Track {
-  int lastD;              // 上次距离（cm）
-  unsigned long lastT;    // 上次采样时刻
-  float speed;            // 接近速度（cm/s，正数=在靠近）
-};
 
 Track trackF = { -1, 0, 0 };
 Track trackL = { -1, 0, 0 };
@@ -191,7 +224,11 @@ void setup() {
 
   pinMode(TRIG_FRONT, OUTPUT); pinMode(ECHO_FRONT, INPUT);
   pinMode(TRIG_LEFT, OUTPUT);  pinMode(ECHO_LEFT, INPUT);
+#if USE_CAM_LINK
+  cam.begin(9600);            // D8/D9 让给摄像头，右超声停用
+#else
   pinMode(TRIG_RIGHT, OUTPUT); pinMode(ECHO_RIGHT, INPUT);
+#endif
   pinMode(MOTOR_L, OUTPUT);
   pinMode(MOTOR_R, OUTPUT);
   pinMode(BUZZER_PIN, OUTPUT);
@@ -238,8 +275,12 @@ void loop() {
       sonarLeft = readUltrasonic(TRIG_LEFT, ECHO_LEFT);
       updateTrack(trackL, sonarLeft, now);
     } else {
+#if USE_CAM_LINK
+      sonarRight = -1;        // 右超声停用，D8/D9 给软串口
+#else
       sonarRight = readUltrasonic(TRIG_RIGHT, ECHO_RIGHT);
       updateTrack(trackR, sonarRight, now);
+#endif
     }
     sonarStep = (sonarStep + 1) % 3;
   }
@@ -253,6 +294,30 @@ void loop() {
     lastDecide = now;
     decideHaptic();
   }
+
+#if USE_CAM_LINK
+  // 调试：串口监视器输入 P / D 模拟摄像头，不用真接 ESP32-CAM
+  if (Serial.available()) {
+    char d = Serial.read();
+    if (d == 'P')      { camCode = CAM_PERSON; camTime = now; camPending = true; }
+    else if (d == 'D') { camCode = CAM_DOOR;   camTime = now; camPending = true; }
+  }
+
+  // 摄像头结果：单字符协议
+  while (cam.available()) {
+    char c = cam.read();
+    if (c == 'P')      { camCode = CAM_PERSON; camTime = now; camPending = true; }
+    else if (c == 'D') { camCode = CAM_DOOR;   camTime = now; camPending = true; }
+    // 'W' 墙不播：超声波已经在管
+  }
+  if (camPending && now - camTime > CAM_HOLD_MS) camPending = false;
+
+  // 只在没有避障报警时播，避免两种信息撞车
+  if (camPending && !fallDetected && hapLevel == 0) {
+    startCamBeep(camCode == CAM_PERSON ? 80 : 240);
+    camPending = false;
+  }
+#endif
 
   updateHaptic();   // 每轮都跑，节奏才准
 
@@ -362,7 +427,13 @@ void updateHaptic() {
   // 两个马达同步：不做左右位置编码，同步振感最强且无歧义
   digitalWrite(MOTOR_L, on ? HIGH : LOW);
   digitalWrite(MOTOR_R, on ? HIGH : LOW);
-  digitalWrite(BUZZER_PIN, (on && hapBeep) ? HIGH : LOW);
+
+  bool camBuzz = false;
+  if (camBeepStep == 1) {
+    if (millis() - camBeepTime < camBeepDur) camBuzz = true;
+    else camBeepStep = 0;
+  }
+  digitalWrite(BUZZER_PIN, ((on && hapBeep) || camBuzz) ? HIGH : LOW);
 }
 
 // ========== LED：只做夜间警示 ==========

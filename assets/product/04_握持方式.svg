@@ -1,17 +1,17 @@
 <svg viewBox="0 0 680 470" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>7 字形横向握把的正确握持方式</title>
-<desc>侧视图：手掌横向握住圆柱握把，拇指在近侧、四指绕过远侧，杖身自握把中部斜向下，腕带从后端垂下</desc>
+<desc>侧视图：手掌横向握住圆柱握把，拇指在近侧、四指绕过远侧，杖身自握把右端斜向左下，腕带从后端垂下</desc>
 
-<g transform="rotate(12 226 170)">
-  <rect x="222" y="170" width="9" height="252" fill="#FAFAF8" stroke="#B4B2A9" stroke-width="0.8"/>
+<g transform="rotate(-12 334 170)">
+  <rect x="330" y="170" width="9" height="252" fill="#FAFAF8" stroke="#B4B2A9" stroke-width="0.8"/>
 </g>
 <rect x="118" y="146" width="222" height="30" rx="15" fill="#F1EFE8" stroke="#888780" stroke-width="0.8"/>
-<rect x="340" y="141" width="74" height="40" rx="10" fill="#5F5E5A"/>
-<circle cx="356" cy="161" r="9" fill="#1A1A18"/>
-<circle cx="356" cy="161" r="4.5" fill="#85B7EB"/>
-<circle cx="380" cy="161" r="4.5" fill="#2C2C2A"/>
-<circle cx="396" cy="161" r="4.5" fill="#2C2C2A"/>
-<path d="M 118 168 C 110 212 120 248 142 264" fill="none" stroke="#888780" stroke-width="2.5" stroke-dasharray="6 5"/>
+<rect x="96" y="141" width="74" height="40" rx="10" fill="#5F5E5A"/>
+<circle cx="112" cy="161" r="9" fill="#1A1A18"/>
+<circle cx="112" cy="161" r="4.5" fill="#85B7EB"/>
+<circle cx="136" cy="161" r="4.5" fill="#2C2C2A"/>
+<circle cx="152" cy="161" r="4.5" fill="#2C2C2A"/>
+<path d="M 340 168 C 348 212 338 248 316 264" fill="none" stroke="#888780" stroke-width="2.5" stroke-dasharray="6 5"/>
 
 <g transform="rotate(-4 236 148)">
   <rect x="174" y="104" width="130" height="84" rx="32" fill="#D85A30" fill-opacity="0.12" stroke="#D85A30" stroke-width="1.5"/>
@@ -23,12 +23,12 @@
 <text x="236" y="88" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">1</text>
 <circle cx="308" cy="248" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
 <text x="308" y="248" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">2</text>
-<circle cx="258" cy="340" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
-<text x="258" y="340" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">3</text>
-<circle cx="126" cy="232" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
-<text x="126" y="232" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">4</text>
-<circle cx="376" cy="112" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
-<text x="376" y="112" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">5</text>
+<circle cx="300" cy="330" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="300" y="330" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">3</text>
+<circle cx="348" cy="232" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="348" y="232" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">4</text>
+<circle cx="132" cy="112" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="132" y="112" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">5</text>
 
 <g font-size="12.5" fill="#444441">
   <circle cx="436" cy="98" r="10" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
@@ -43,8 +43,8 @@
 
   <circle cx="436" cy="246" r="10" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
   <text x="436" y="246" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">3</text>
-  <text x="456" y="242" dominant-baseline="central">杖身自中部斜向下</text>
-  <text x="456" y="260" font-size="11.5" fill="#888780" dominant-baseline="central">与握把夹角约 78°，形成 7 字形</text>
+  <text x="456" y="242" dominant-baseline="central">杖身自右端斜向左下</text>
+  <text x="456" y="260" font-size="11.5" fill="#888780" dominant-baseline="central">与握把夹角约 78°，整体呈 7 字形</text>
 
   <circle cx="436" cy="320" r="10" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
   <text x="436" y="320" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#2C2C2A">4</text>

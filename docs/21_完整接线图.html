@@ -374,12 +374,13 @@
       <tr><td>D8</td><td>右侧超声波</td><td>Trig触发</td><td>—</td></tr>
       <tr><td>D9</td><td>右侧超声波</td><td>Echo回波</td><td>蜂鸣器已挪到 D13</td></tr>
       <tr><td>D10</td><td>RGB LED</td><td>绿色通道</td><td>PWM</td></tr>
-      <tr><td>D11</td><td>RGB LED</td><td>蓝色通道</td><td>PWM</td></tr>
+      <tr><td>D11</td><td>软串口 TX</td><td>摄像头回传占位，<strong>不接线</strong></td><td>RGB 蓝色停用</td></tr>
       <tr><td>D12</td><td>左侧振动马达</td><td>开关控制</td><td>非 PWM，只能开关</td></tr>
       <tr><td>D13</td><td>蜂鸣器</td><td>报警控制</td><td>HIGH响</td></tr>
       <tr><td>A0</td><td>光敏电阻</td><td>光线检测</td><td>模拟输入</td></tr><tr><td>A4</td><td>MPU6050</td><td>SDA数据线</td><td>硬件I2C</td></tr><tr><td>A5</td><td>MPU6050</td><td>SCL时钟线</td><td>硬件I2C</td></tr>
       <tr><td>A1</td><td>MAX30102</td><td>SDA数据线</td><td>软件I2C（不共用）</td></tr>
       <tr><td>A2</td><td>MAX30102</td><td>SCL时钟线</td><td>软件I2C（不共用）</td></tr>
+      <tr><td>A3</td><td>摄像头回传</td><td>接 ESP32-CAM GPIO1 (TX)</td><td>软串口 RX，单向，共地</td></tr>
       <tr><td>3.3V轨</td><td>ESP32-CAM</td><td>WiFi摄像头供电</td><td>接模块 <strong>3.3V 脚</strong>，不是 5V 脚</td></tr>
     </table>
   </div>
@@ -417,7 +418,7 @@ const infoData = {
   },
   'rgb-led': {
     title: '💡 RGB LED 模块',
-    content: '<p>三色LED，可混合出任意颜色。</p><ul><li><span class="pin-tag">R</span> → Arduino <strong>D6</strong> (PWM)</li><li><span class="pin-tag">G</span> → Arduino <strong>D10</strong> (PWM)</li><li><span class="pin-tag">B</span> → Arduino <strong>D11</strong> (PWM)</li><li><span class="pin-tag">GND</span> → GND</li></ul><p style="color:#555;">共阴极：HIGH=亮。PWM值0-255控制亮度。</p>'
+    content: '<p>三色LED，可混合出任意颜色。</p><ul><li><span class="pin-tag">R</span> → Arduino <strong>D6</strong> (PWM)</li><li><span class="pin-tag">G</span> → Arduino <strong>D10</strong> (PWM)</li><li><span class="pin-tag">B</span> → <strong>不接</strong>（D11 让给摄像头回传，蓝色停用）</li><li><span class="pin-tag">GND</span> → GND</li></ul><p style="color:#555;">共阴极：HIGH=亮。PWM值0-255控制亮度。</p>'
   },
   buzzer: {
     title: '🔔 蜂鸣器（有源）',

@@ -47,13 +47,17 @@ struct Track {
 };
 
 // ========== 摄像头回传（软串口，单向）==========
-// 1 = 启用：占用 D8/D9，右超声失效（变两路）
-// 0 = 关闭：保留三路超声，摄像头结果只上网页
+// 1 = 启用：A3 收摄像头数据，D11 作占位（RGB 蓝色停用）
+// 0 = 关闭：全部引脚还给传感器，摄像头结果只上网页
 #define USE_CAM_LINK 1
 
 #if USE_CAM_LINK
   #include <SoftwareSerial.h>
-  SoftwareSerial cam(8, 9);   // RX=D8, TX=D9（TX 不用，单向即可）
+  // A3 收，D11 只是占位（SoftwareSerial 必须给两个脚，实际不发送）
+  // 代价：RGB 蓝色停用，夜间灯只能红 / 黄
+  #define CAM_RX A3
+  #define CAM_TX 11
+  SoftwareSerial cam(CAM_RX, CAM_TX);
 #endif
 
 #include <Wire.h>
@@ -225,10 +229,9 @@ void setup() {
   pinMode(TRIG_FRONT, OUTPUT); pinMode(ECHO_FRONT, INPUT);
   pinMode(TRIG_LEFT, OUTPUT);  pinMode(ECHO_LEFT, INPUT);
 #if USE_CAM_LINK
-  cam.begin(9600);            // D8/D9 让给摄像头，右超声停用
-#else
-  pinMode(TRIG_RIGHT, OUTPUT); pinMode(ECHO_RIGHT, INPUT);
+  cam.begin(9600);            // A3 收摄像头数据
 #endif
+  pinMode(TRIG_RIGHT, OUTPUT); pinMode(ECHO_RIGHT, INPUT);
   pinMode(MOTOR_L, OUTPUT);
   pinMode(MOTOR_R, OUTPUT);
   pinMode(BUZZER_PIN, OUTPUT);
@@ -275,12 +278,8 @@ void loop() {
       sonarLeft = readUltrasonic(TRIG_LEFT, ECHO_LEFT);
       updateTrack(trackL, sonarLeft, now);
     } else {
-#if USE_CAM_LINK
-      sonarRight = -1;        // 右超声停用，D8/D9 给软串口
-#else
       sonarRight = readUltrasonic(TRIG_RIGHT, ECHO_RIGHT);
       updateTrack(trackR, sonarRight, now);
-#endif
     }
     sonarStep = (sonarStep + 1) % 3;
   }
@@ -677,7 +676,8 @@ void readHold() {
 void setColor(int r, int g, int b) {
   analogWrite(PIN_R, r);
   analogWrite(PIN_G, g);
-  analogWrite(PIN_B, b);
+  // PIN_B(D11) 已让给软串口，蓝色固定为 0，夜间灯呈红 / 黄
+  (void)b;
 }
 
 void startupBeep() {

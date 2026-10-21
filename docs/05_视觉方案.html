@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>知途 · 产品视觉方案</title>
+<style>
+  @page { margin: 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #2C2C2A; line-height: 1.7; font-size: 11pt;
+    max-width: 820px; margin: 0 auto; padding: 32px 24px 64px; background: #fff;
+  }
+  h1 { font-size: 22pt; font-weight: 600; margin: 0 0 6px; letter-spacing: 1px; }
+  h2 { font-size: 14pt; font-weight: 600; margin: 40px 0 14px; padding-bottom: 6px; border-bottom: 2px solid #2C2C2A; }
+  h3 { font-size: 11.5pt; font-weight: 600; margin: 22px 0 8px; color: #444441; }
+  p { margin: 8px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 10pt; }
+  th, td { border: 1px solid #D3D1C7; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #F1EFE8; font-weight: 600; }
+  ul { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  .cover { text-align: center; padding: 40px 0 28px; border-bottom: 1px solid #D3D1C7; }
+  .cover .sub { font-size: 12pt; color: #5F5E5A; margin-top: 8px; }
+  .fig { margin: 18px 0 8px; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .cap { font-size: 9.5pt; color: #888780; text-align: center; margin-top: 6px; }
+  .note { font-size: 9.5pt; color: #5F5E5A; background: #F1EFE8; padding: 10px 14px; border-radius: 4px; margin: 12px 0; }
+  .warn { font-size: 10pt; background: #FAEEDA; border-left: 4px solid #EF9F27; padding: 10px 14px; margin: 12px 0; }
+  .pb { page-break-before: always; }
+  .avoid { page-break-inside: avoid; }
+  .swatch { display: inline-block; width: 34px; height: 34px; border-radius: 6px; border: 1px solid #D3D1C7; vertical-align: middle; margin-right: 8px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>知途 AI 引路杖</h1>
+  <div class="sub">产品视觉方案 · 外观 / 形态 / 软件界面</div>
+</div>
+
+<h2>一、外观形态</h2>
+
+<div class="fig avoid">
+<svg viewBox="0 0 680 600" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <title>外观正视图</title>
+  <desc>7 字形结构，横向圆柱握把，前端摄像头与超声波，红色杖尖</desc>
+
+  <g transform="rotate(12 250 155)"><rect x="246" y="155" width="9" height="392" fill="#FAFAF8" stroke="#B4B2A9" stroke-width="0.8"/></g>
+  <rect x="158" y="126" width="176" height="30" rx="15" fill="#F1EFE8" stroke="#888780" stroke-width="0.8"/>
+  <rect x="84" y="121" width="78" height="40" rx="10" fill="#5F5E5A"/>
+  <circle cx="101" cy="141" r="10" fill="#1A1A18"/>
+  <circle cx="101" cy="141" r="5" fill="#85B7EB"/>
+  <circle cx="130" cy="141" r="5" fill="#2C2C2A"/>
+  <circle cx="147" cy="141" r="5" fill="#2C2C2A"/>
+  <rect x="202" y="159" width="26" height="26" rx="6" fill="#97C459" stroke="#3B6D11" stroke-width="0.8"/>
+  <g transform="rotate(12 250 155)"><rect x="246" y="544" width="9" height="32" rx="3" fill="#E24B4A"/></g>
+  <path d="M 158 156 C 150 198 158 234 180 250" fill="none" stroke="#888780" stroke-width="2.5" stroke-dasharray="5 4"/>
+
+  <circle cx="123" cy="98" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+  <text x="123" y="98" text-anchor="middle" dominant-baseline="central" font-size="11">1</text>
+  <circle cx="300" cy="106" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+  <text x="300" y="106" text-anchor="middle" dominant-baseline="central" font-size="11">2</text>
+  <circle cx="188" cy="210" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+  <text x="188" y="210" text-anchor="middle" dominant-baseline="central" font-size="11">3</text>
+  <circle cx="250" cy="410" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+  <text x="250" y="410" text-anchor="middle" dominant-baseline="central" font-size="11">4</text>
+  <circle cx="250" cy="560" r="11" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+  <text x="250" y="560" text-anchor="middle" dominant-baseline="central" font-size="11">5</text>
+
+  <g font-size="11.5" fill="#444441">
+    <circle cx="392" cy="88" r="10" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+    <text x="392" y="88" text-anchor="middle" dominant-baseline="central" font-size="11">1</text>
+    <text x="412" y="84" dominant-baseline="central">前端模块</text>
+    <text x="412" y="102" font-size="10.5" fill="#888780" dominant-baseline="central">摄像头 + 双超声，朝正前方</text>
+
+    <circle cx="392" cy="162" r="10" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+    <text x="392" y="162" text-anchor="middle" dominant-baseline="central" font-size="11">2</text>
+    <text x="412" y="158" dominant-baseline="central">横向握把</text>
+    <text x="412" y="176" font-size="10.5" fill="#888780" dominant-baseline="central">φ30 圆柱，内装双振动马达</text>
+
+    <circle cx="392" cy="236" r="10" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+    <text x="392" y="236" text-anchor="middle" dominant-baseline="central" font-size="11">3</text>
+    <text x="412" y="232" dominant-baseline="central">辅助传感器</text>
+    <text x="412" y="250" font-size="10.5" fill="#888780" dominant-baseline="central">侧向补盲区</text>
+
+    <circle cx="392" cy="310" r="10" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+    <text x="392" y="310" text-anchor="middle" dominant-baseline="central" font-size="11">4</text>
+    <text x="412" y="306" dominant-baseline="central">杖身</text>
+    <text x="412" y="324" font-size="10.5" fill="#888780" dominant-baseline="central">白色铝合金，五档可调</text>
+
+    <circle cx="392" cy="384" r="10" fill="#fff" stroke="#5F5E5A" stroke-width="0.8"/>
+    <text x="392" y="384" text-anchor="middle" dominant-baseline="central" font-size="11">5</text>
+    <text x="412" y="380" dominant-baseline="central">杖尖</text>
+    <text x="412" y="398" font-size="10.5" fill="#888780" dominant-baseline="central">红色高可视，耐磨橡胶</text>
+  </g>
+</svg>
+<div class="cap">图 1　外观正视图（总长 850–1150 mm，杖身与握把夹角约 78°）</div>
+</div>
+
+<h3>形态要点</h3>
+
+<table>
+  <tr><th style="width:22%">部位</th><th style="width:30%">形态</th><th>为什么</th></tr>
+  <tr><td>握把</td><td>横向圆柱，φ30 × 140 mm</td><td>轴线垂直于杖身，与扫杖时腕关节旋转轴一致，左右转腕即画弧</td></tr>
+  <tr><td>杖身</td><td>φ20，与握把夹角 78°</td><td>整体呈「7」字，杖身自然指向前下方地面</td></tr>
+  <tr><td>前端模块</td><td>φ36 × 74 mm 圆柱</td><td>摄像头与双超声同向朝前，横向握把才装得下</td></tr>
+  <tr><td>杖尖</td><td>红色橡胶，φ18</td><td>红色是国际盲杖惯例，提高被识别性</td></tr>
+  <tr><td>腕带</td><td>从握把后端垂下</td><td>松手时挂在腕上，防脱手</td></tr>
+</table>
+
+<h2 class="pb">二、配色与材质</h2>
+
+<table>
+  <tr><th style="width:14%">色</th><th style="width:22%">色值</th><th style="width:22%">用在哪</th><th>为什么</th></tr>
+  <tr>
+    <td><span class="swatch" style="background:#FAFAF8"></span>白</td>
+    <td>#FAFAF8</td><td>杖身</td>
+    <td>国际盲杖标准色，司机和路人一眼认出「这是盲杖」</td>
+  </tr>
+  <tr>
+    <td><span class="swatch" style="background:#5F5E5A"></span>深灰</td>
+    <td>#5F5E5A</td><td>握把、前端模块</td>
+    <td>耐脏，和白色杖身形成对比，不显廉价</td>
+  </tr>
+  <tr>
+    <td><span class="swatch" style="background:#EF9F27"></span>琥珀橙</td>
+    <td>#EF9F27</td><td>灯带、点缀环</td>
+    <td>夜间穿透力强，且与红色杖尖区分开</td>
+  </tr>
+  <tr>
+    <td><span class="swatch" style="background:#E24B4A"></span>红</td>
+    <td>#E24B4A</td><td>杖尖</td>
+    <td>盲杖惯例，也是「前端」的视觉提示</td>
+  </tr>
+</table>
+
+<h3>材质</h3>
+
+<table>
+  <tr><th style="width:22%">部位</th><th style="width:28%">材质</th><th>手感要求</th></tr>
+  <tr><td>杖身</td><td>6061 铝合金，阳极氧化</td><td>轻、刚性好，敲击有清脆反馈</td></tr>
+  <tr><td>握把</td><td>硅胶包覆（硬度 50A）</td><td>防滑、吸汗，不能太软（会吸收振动）</td></tr>
+  <tr><td>杖尖</td><td>耐磨橡胶 + 钢芯</td><td>耐磨，敲地有清晰回声</td></tr>
+</table>
+
+<div class="note">
+  <strong>一个容易被忽略的点：</strong>握把的硅胶不能太软。太软会吸收马达振动，手上的感觉就没了。
+  硬度 50A 是折中——既能防滑，又能传振。
+</div>
+
+<h2 class="pb">三、软件界面</h2>
+
+<p>三个角色三套界面，共用一套蓝牙协议。盲人端全语音，监护人端看地图，开发者端看数据流。</p>
+
+<div class="fig avoid">
+<svg viewBox="0 0 680 470" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <title>三个界面线框</title>
+  <desc>盲人端、监护人端、开发者端的界面布局</desc>
+
+  <!-- 盲人端 -->
+  <rect x="30" y="40" width="180" height="360" rx="22" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+  <rect x="30" y="40" width="180" height="52" rx="22" fill="#F1EFE8"/>
+  <rect x="30" y="70" width="180" height="22" fill="#F1EFE8"/>
+  <text x="120" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#2C2C2A">知途</text>
+  <rect x="46" y="108" width="148" height="42" rx="8" fill="#E1F5EE" stroke="#1D9E75"/>
+  <text x="120" y="126" text-anchor="middle" font-size="10.5" fill="#085041">已连接 · 电量 82%</text>
+  <text x="120" y="141" text-anchor="middle" font-size="9.5" fill="#0F6E56">前方 120cm，安全</text>
+  <rect x="46" y="164" width="148" height="52" rx="10" fill="#1D9E75"/>
+  <text x="120" y="186" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">扫描设备</text>
+  <text x="120" y="202" text-anchor="middle" font-size="9" fill="#E1F5EE">双击执行</text>
+  <rect x="46" y="226" width="148" height="52" rx="10" fill="#F1EFE8" stroke="#888780"/>
+  <text x="120" y="248" text-anchor="middle" font-size="12" font-weight="600" fill="#2C2C2A">紧急求助</text>
+  <text x="120" y="264" text-anchor="middle" font-size="9" fill="#888780">带位置发送</text>
+  <rect x="46" y="288" width="148" height="52" rx="10" fill="#F1EFE8" stroke="#888780"/>
+  <text x="120" y="310" text-anchor="middle" font-size="12" font-weight="600" fill="#2C2C2A">设置</text>
+  <text x="120" y="326" text-anchor="middle" font-size="9" fill="#888780">预警距离 / 语速</text>
+  <text x="120" y="372" text-anchor="middle" font-size="9" fill="#888780">全程读屏可操作</text>
+  <text x="120" y="424" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2C2C2A">盲人端</text>
+  <text x="120" y="441" text-anchor="middle" font-size="10" fill="#888780">全语音 · 3 个大按钮</text>
+
+  <!-- 监护人端 -->
+  <rect x="250" y="40" width="180" height="360" rx="22" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+  <rect x="250" y="40" width="180" height="52" rx="22" fill="#F1EFE8"/>
+  <rect x="250" y="70" width="180" height="22" fill="#F1EFE8"/>
+  <text x="340" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#2C2C2A">守护</text>
+  <rect x="266" y="104" width="148" height="130" rx="8" fill="#EAF3DE" stroke="#3B6D11"/>
+  <text x="340" y="172" text-anchor="middle" font-size="10.5" fill="#3B6D11">地图</text>
+  <circle cx="340" cy="160" r="6" fill="#E24B4A"/>
+  <rect x="266" y="244" width="148" height="34" rx="6" fill="#FCEBEB" stroke="#E24B4A"/>
+  <text x="340" y="265" text-anchor="middle" font-size="10" fill="#A32D2D">14:32 跌倒告警</text>
+  <rect x="266" y="284" width="148" height="34" rx="6" fill="#FAEEDA" stroke="#EF9F27"/>
+  <text x="340" y="305" text-anchor="middle" font-size="10" fill="#854F0B">13:05 低电量</text>
+  <rect x="266" y="324" width="148" height="34" rx="6" fill="#F1EFE8" stroke="#888780"/>
+  <text x="340" y="345" text-anchor="middle" font-size="10" fill="#444441">09:20 已连接</text>
+  <text x="340" y="424" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2C2C2A">监护人端</text>
+  <text x="340" y="441" text-anchor="middle" font-size="10" fill="#888780">地图 + 告警流</text>
+
+  <!-- 开发者端 -->
+  <rect x="470" y="40" width="180" height="360" rx="22" fill="#fff" stroke="#888780" stroke-width="1.2"/>
+  <rect x="470" y="40" width="180" height="52" rx="22" fill="#F1EFE8"/>
+  <rect x="470" y="70" width="180" height="22" fill="#F1EFE8"/>
+  <text x="560" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#2C2C2A">调试</text>
+  <g font-family="Consolas, monospace" font-size="9.5" fill="#2C2C2A">
+    <text x="486" y="112">前:120 左:999 右:88</text>
+    <text x="486" y="130">光:45 握持:1 IR:68432</text>
+    <text x="486" y="148">方位:3 档位:2</text>
+    <text x="486" y="166">前速:38.5 TTC:3.1</text>
+    <text x="486" y="184" fill="#888780">────────────</text>
+    <text x="486" y="202">PWM: A=0 B=0</text>
+    <text x="486" y="220">LED: R=255 G=0 B=0</text>
+    <text x="486" y="238">BEEP: 0</text>
+    <text x="486" y="256" fill="#888780">────────────</text>
+    <text x="486" y="274">丢包: 0 / 1240</text>
+    <text x="486" y="292">延迟: 42ms</text>
+  </g>
+  <rect x="486" y="316" width="148" height="30" rx="6" fill="#F1EFE8" stroke="#888780"/>
+  <text x="560" y="335" text-anchor="middle" font-size="10" fill="#444441">导出日志</text>
+  <text x="560" y="424" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2C2C2A">开发者端</text>
+  <text x="560" y="441" text-anchor="middle" font-size="10" fill="#888780">数据流 · 默认隐藏</text>
+</svg>
+<div class="cap">图 2　三个角色的界面线框（不是最终视觉稿，是布局与信息层级）</div>
+</div>
+
+<h3>盲人端的三条硬规矩</h3>
+
+<table>
+  <tr><th style="width:30%">规矩</th><th>为什么</th></tr>
+  <tr><td>只用 3 个大按钮</td><td>读屏滑动找按钮，控件越少越快</td></tr>
+  <tr><td>告警自动朗读，不用滑动</td><td>Live Region，紧急信息不能等用户找</td></tr>
+  <tr><td>不用颜色传递信息</td><td>读屏读不出颜色，状态必须同时有文字</td></tr>
+</table>
+
+<h2 class="pb">四、本地存储：SD 卡怎么用</h2>
+
+<p>ESP32-CAM 板载 microSD 卡槽，已插 32 GB 卡。</p>
+
+<div class="warn">
+  <strong>一个硬件限制：</strong>ESP32-CAM 的 SD 卡和摄像头共用 SPI 总线，<strong>不能同时读写</strong>。
+  要么在拍照，要么在写卡，必须分时。
+</div>
+
+<table>
+  <tr><th style="width:26%">用途</th><th style="width:22%">数据量</th><th>怎么用</th></tr>
+  <tr><td>拍照存证</td><td>约 100 KB / 张</td><td>32 GB 可存约 30 万张。检测到障碍时抓拍，事后可回看</td></tr>
+  <tr><td>识别结果日志</td><td>约 50 B / 条</td><td>记录「几点几分，识别到什么」，用于算准确率</td></tr>
+  <tr><td>语音提示音</td><td>几十 KB / 条</td><td>预存提示音，不依赖网络</td></tr>
+  <tr><td>固件备份</td><td>约 1 MB</td><td>OTA 失败可回滚</td></tr>
+</table>
+
+<h3>为什么这个卡有用</h3>
+
+<ul>
+  <li><strong>断网也能留证据</strong>。AI 识别在本地跑，结果存卡里，不需要联网</li>
+  <li><strong>能算准确率</strong>。答辩被问「识别准确率多少」，有日志就能算，不用估</li>
+  <li><strong>调试方便</strong>。现场出问题，拔卡插电脑就能看发生了什么</li>
+</ul>
+
+<div class="note">
+  <strong>但要注意：</strong>SD 卡写入会拉低电压，可能干扰摄像头。
+  建议拍照时先存到 PSRAM，拍完再批量写卡，不要边拍边写。
+</div>
+
+</body>
+</html>

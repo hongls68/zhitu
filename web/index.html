@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="2FRNE6yL21kvznToKPv18q">
+<head data-page-node-id="isCmK9vnSAVJP269xZwmxf">
+<meta charset="UTF-8" data-page-node-id="snHRhrDQt0HCt6HHsssRHu">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-page-node-id="JdsZUlGfa3d0dSDFrq1RNZ">
+<meta name="theme-color" content="#070B0C" data-page-node-id="xI8qedmp28Qryli4DgDd2T">
+<title>知途 ZHI TU — 智能引路杖三端系统</title>
+<link rel="stylesheet" href="assets/css/base.css" data-page-node-id="HOYB56F4f6axvy95LT5sDj">
+<link rel="stylesheet" href="assets/css/landing.css" data-page-node-id="ks4zNHhtey9vcAvJPA7CNx">
+</head>
+<body class="landing" data-page-node-id="EJs07SiM8BwdZu4Bzt7Sgv">
+
+<header class="nav" data-page-node-id="U7t2yX5oAXDvR6T0EQZ1wi">
+  <div class="nav-in" data-page-node-id="vcx0GrZFi5aWz9m1v87HIR">
+    <a class="brand" href="index.html" data-page-node-id="Fvehan2c5Ny9CwzvXXffmf">
+      <span class="brand-mark" data-page-node-id="Bp9zygg2GtTQtmdxBG9JRw">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" data-page-node-id="4Z9GM3vyPt5WCUDwAG3yAf">
+          <path d="M11 3.5a1.6 1.6 0 1 1 3.2 0v1.2h.8a1.6 1.6 0 0 1 1.6 1.6v1.2h-7.2V6.3A1.6 1.6 0 0 1 11 4.7z"
+                fill="currentColor" opacity=".95" data-page-node-id="fAK8QbXX2cGyoy6sLhk7ds"/>
+          <path d="M12.6 8.6v11.2a1.4 1.4 0 0 1-2.8 0V8.6" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" data-page-node-id="b1YbY8jGv3DbMWbqubhKRw"/>
+          <circle cx="11.2" cy="21.2" r="1.9" fill="currentColor" opacity=".5" data-page-node-id="t7suSM88Hz0TSMa822cLHA"/>
+        </svg>
+      </span>
+      <span class="brand-txt" data-page-node-id="kTkGax8FCY4Xo48ULbLuqy">知途<em data-page-node-id="DEQw1jS9FTCGBVUHDJWxYX">ZHI TU</em></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航" data-page-node-id="uEpYTZRAqtGYytTtrfkIMA">
+      <a href="#duo" data-page-node-id="8lCLrH5CePl3RlG6UFWGLT">三个端</a>
+      <a href="#trust" data-page-node-id="l2P7SNl8ldI0b7Kb2FF88b">安全与隐私</a>
+      <a href="#hardware" data-page-node-id="b56MTPslTAB86Myc3nf840">硬件规格</a>
+      <a href="connect.html" data-page-node-id="FXFXENdUk3cF9DCcFNprq1">接入硬件</a>
+      <a href="ai.html">AI 识别</a>
+    </nav>
+    <div class="nav-cta" data-page-node-id="I5rOVkIn5IMQ2werwj8bmL">
+      <a class="btn btn-ghost" href="guardian.html" data-page-node-id="xxd6Eu6ZYVrhFaFjkErxpm">家属端</a>
+
+      <a class="duo-card guardian" href="ai.html">
+        <div class="duo-top">
+          <span class="duo-badge">AI 识别</span>
+          <span class="duo-sub">YOLOv8n · 服务器端推理</span>
+        </div>
+        <h3>看得见的前方</h3>
+        <p class="duo-desc">
+          ESP32-CAM 每 1.5 秒拍一张，传到服务器由 YOLOv8n 识别。
+          结果同时走两条路：一条发给拐杖（蜂鸣提示），一条显示在这个页面。
+        </p>
+        <ul class="duo-list">
+          <li><span class="tick"></span>识别三类：人 / 车 / 红绿灯</li>
+          <li><span class="tick"></span>端到端 0.5–1 秒，<b>不参与避障决策</b></li>
+          <li><span class="tick"></span>断网自动停止，本地避障不受影响</li>
+        </ul>
+        <div class="duo-foot">
+          <span>查看识别结果</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+      <a class="btn btn-ghost" href="dev.html" data-page-node-id="u4pAhjlckts76Kts3UNH3Q">开发者端</a>
+      <a class="btn btn-amber" href="user.html" data-page-node-id="i03e5st8YegFP2pdpvdumQ">进入用户端</a>
+    </div>
+  </div>
+</header>
+
+<main data-page-node-id="S7szsaiwRJaIZFh3ER0vh9">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" data-page-node-id="zVl7t6IhmtwwejF3FOSw8l">
+    <div class="hero-bg" aria-hidden="true" data-page-node-id="smXKxbuAatuJURmwUwLLIi">
+      <div class="glow glow-a" data-page-node-id="OG95s8qjKDE0w2qRA4ExBK"></div>
+      <div class="glow glow-b" data-page-node-id="ZE4u5qeFYyht04DA14Ro6I"></div>
+      <div class="grid-lines" data-page-node-id="b4nrci9btUgIsd5XAlIDDs"></div>
+    </div>
+
+    <div class="hero-in" data-page-node-id="surlG5evt0VgluxkgZHH4G">
+      <div class="hero-copy" data-page-node-id="0HbEl1QmCsFBPkxon4ieQm">
+        <div class="eyebrow" data-page-node-id="cKJcYIagqvTgDASGsLHI3P">
+          <span class="live-dot" data-page-node-id="5fkynwMG6kBuNkP0Ux53IS"></span>
+          Arduino Uno · ESP32-CAM · Edge Impulse CNN
+        </div>
+        <h1 data-page-node-id="b4W2QyIPdebQ4Ao7yq1GOT">一根会思考的<br data-page-node-id="2RiZHJ6ybsGK5O42pBwzqA"><em data-page-node-id="H7EZsMuxV0FxobDSy2T2Gs">引路杖</em></h1>
+        <p class="lede" data-page-node-id="Rv2TrFMJHKf5pInZG7moAb">
+          三路超声波、六轴陀螺仪与端侧视觉推理，为视障人士提供类导盲犬的出行辅助。
+          而现在，它有了<span class="hl" data-page-node-id="KUcNJqjPxEEmx49r8GCcot">两端</span>：一端给用杖的人和他的家人，一端给造杖的人。
+        </p>
+        <div class="hero-actions" data-page-node-id="bbGS0fpZdNR3IlJC9DihcB">
+          <a class="btn btn-amber btn-lg" href="user.html" data-page-node-id="M9JBtlzzdjwl0TaBa0DtJc">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" data-page-node-id="te7ZnwOH5ZYfuei7oIswbU">
+              <path d="M12 21s-7-4.6-7-10a7 7 0 1 1 14 0c0 5.4-7 10-7 10z" data-page-node-id="Dq8WBX9XPdMdHP0cBxNrJ9"/><circle cx="12" cy="11" r="2.6" data-page-node-id="cEyAxIYTm7v5CAAQyIqXeR"/>
+            </svg>
+            用户端 · 使用者与家人
+          </a>
+          <a class="btn btn-line btn-lg" href="dev.html" data-page-node-id="1mv6TbsCuVIX5lKp4Uube9">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" data-page-node-id="25Mbm0uBrYxWBSrsiADq5C">
+              <rect x="3.5" y="13" width="3" height="7" rx="1" data-page-node-id="GmdYdKwn3lDzlqy9FVOhZE"/>
+              <rect x="10.5" y="8" width="3" height="12" rx="1" data-page-node-id="AGvFVYtlgtXndagIBHEzRk"/>
+              <rect x="17.5" y="4" width="3" height="16" rx="1" data-page-node-id="orXNLAf3Vtmzz9IvjMAtrC"/>
+            </svg>
+            开发者端 · 遥测与诊断
+          </a>
+        </div>
+        <dl class="hero-stats" data-page-node-id="JyX7z58pyqog6u5nvWKSHo">
+          <div data-page-node-id="5RsCGeGlMxXKDERXDVuYdz"><dt data-page-node-id="d5PSZvQHn39MwP0oFGjjBd">¥260</dt><dd data-page-node-id="QeoYs89PsNp1Xn8WuZ2B9w">BOM 成本</dd></div>
+          <div data-page-node-id="C3QGQVFKISFm9yC3Ovr9sE"><dt data-page-node-id="DQpPssSXEHQqQu3zbWWkf9">300<span data-page-node-id="pLAYxB24yFE4UVArNlPBDB">ms</span></dt><dd data-page-node-id="tEkMmb372tqEglmEUMSjNe">避障响应</dd></div>
+          <div data-page-node-id="4Fw4DJSWeC9yQjLFNbXRvh"><dt data-page-node-id="GuOdlu2rrDgC0ITBgNLwRb">4<span data-page-node-id="2Vj3rKpbG1fWLHYyT0VGbz">类</span></dt><dd data-page-node-id="wguI9RBWekS4jbt9LNQ3vg">场景识别</dd></div>
+          <div data-page-node-id="Lf3KW8n5PdGcTWQT8DQGH1"><dt data-page-node-id="6uzVZLu0AYHkSaTg86VGKu">3<span data-page-node-id="GD6pfYwdC8fMpMVVKx4DMH">路</span></dt><dd data-page-node-id="z9Qpd9XHTTAfPRabma9LiX">超声波融合</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-vis" aria-hidden="true" data-page-node-id="Sz920jUXdvHMit4zOfzp0Z">
+        <div class="radar" data-page-node-id="nLrr9uhA2qFUahoE1pEY7h">
+          <div class="radar-ring r1" data-page-node-id="mkSkiO9kuwEJPwcxV24snV"></div>
+          <div class="radar-ring r2" data-page-node-id="biIVTYnLDoIUf6dwWM9tt2"></div>
+          <div class="radar-ring r3" data-page-node-id="vZLnIbIF4g2fRnQPLvtVXv"></div>
+          <div class="radar-sweep" data-page-node-id="yfdZyKKrh1xszE9KWoeFT6"></div>
+          <div class="radar-blip b1" data-page-node-id="R2j0woVpHY0SYDofqJYM9f"></div>
+          <div class="radar-blip b2" data-page-node-id="qtqe5eHsaZ8VctsPb0gMeH"></div>
+          <div class="radar-blip b3" data-page-node-id="OwOEqskFd7I5PhRLwgGWNX"></div>
+        </div>
+
+        <svg class="cane" viewBox="0 0 160 470" fill="none" data-page-node-id="1EB1sLtS8NBzWxASsqDBHH">
+          <defs data-page-node-id="WffNPaNuUYFqFCnKvhL8oE">
+            <linearGradient id="polG" x1="72" y1="0" x2="88" y2="0" gradientUnits="userSpaceOnUse" data-page-node-id="vIAaMXa0FZOIUHTm9t1uNv">
+              <stop offset="0" stop-color="#FFFFFF" data-page-node-id="PyKnzUrD1F8KCaipjEJ6kK"/>
+              <stop offset=".14" stop-color="#FEFDFC" data-page-node-id="mWg1ESDsruZl8cO8JHHbYl"/>
+              <stop offset=".52" stop-color="#EFEBE4" data-page-node-id="r1ulAZdabW9aCcW9TMKqUL"/>
+              <stop offset=".80" stop-color="#CFC8BC" data-page-node-id="i7PRZ417pY7gqjrhaRb9De"/>
+              <stop offset="1" stop-color="#AFA79A" data-page-node-id="tjPdQNMpFpFiMJC1G9Z4So"/>
+            </linearGradient>
+            <linearGradient id="capG" x1="54" y1="0" x2="106" y2="0" gradientUnits="userSpaceOnUse" data-page-node-id="OKyhGW9bEI5bbY8uGCDMBU">
+              <stop offset="0" stop-color="#FFFFFF" data-page-node-id="Cwg8Egn5XNEDvN5xku9VqG"/>
+              <stop offset=".50" stop-color="#FBFAF7" data-page-node-id="Yyk2YeZStfPEr8gONF0Rbg"/>
+              <stop offset="1" stop-color="#E2DCD1" data-page-node-id="MxmoRZh0ItyZiaTm9frmZ5"/>
+            </linearGradient>
+            <linearGradient id="gripG" x1="36" y1="0" x2="82" y2="0" gradientUnits="userSpaceOnUse" data-page-node-id="a7hiUg49CDDBM7h9x7oCuF">
+              <stop offset="0" stop-color="#2A2925" data-page-node-id="yhuIwADwnKPAA69bcEPdwk"/>
+              <stop offset=".55" stop-color="#16150F" data-page-node-id="X0WTDzExkE0OmRnupwk7FG"/>
+              <stop offset="1" stop-color="#0C0B08" data-page-node-id="rMiVGUSVtbF8jcEvY4fCVY"/>
+            </linearGradient>
+            <radialGradient id="lensG" cx=".34" cy=".28" r=".85" data-page-node-id="TbPCY4i4THN3pSHVkriO0g">
+              <stop offset="0" stop-color="#59564C" data-page-node-id="ABv5N2FL2OHbAM2k42FEz3"/>
+              <stop offset=".45" stop-color="#24231D" data-page-node-id="EAfMAF5bGjCPTEIDJo4gDj"/>
+              <stop offset="1" stop-color="#0B0A07" data-page-node-id="1NXf1jzOJzLrS3mc4hyBZu"/>
+            </radialGradient>
+            <radialGradient id="gndG" cx=".5" cy=".5" r=".5" data-page-node-id="XeIvw72vLCCI8J50DyB6NJ">
+              <stop offset="0" stop-color="#14130F" stop-opacity=".13" data-page-node-id="yuQPyKsYAQ1j2bu0wrfuyH"/>
+              <stop offset=".65" stop-color="#14130F" stop-opacity=".05" data-page-node-id="65W2JNSYkMVA7TsdtaGfDw"/>
+              <stop offset="1" stop-color="#14130F" stop-opacity="0" data-page-node-id="V1Zf0Osyu9kU0IGUEiM9lY"/>
+            </radialGradient>
+          </defs>
+
+          <!-- ===== 弯把手柄 ===== -->
+          <path d="M80 112 V72 C80 48 68 34 49 37 C40 38.4 35.5 45 35.5 54.5"
+                stroke="url(#gripG)" stroke-width="9" stroke-linecap="round" data-page-node-id="JHXbwRSHh4QXSTA62QwpeW"/>
+          <path d="M35.5 54.5 v7" stroke="url(#gripG)" stroke-width="10.5" stroke-linecap="round" data-page-node-id="ZhZPC8fIcFsZdOQcbFlTAy"/>
+          <!-- 手柄高光 -->
+          <path d="M80 104 V74 C80 53 70 40 52.5 42"
+                stroke="#FFFFFF" stroke-opacity=".22" stroke-width="2.2" stroke-linecap="round" data-page-node-id="qY7BfkPv6AcaCNyqHE3gko"/>
+
+          <!-- ===== 主控仓 ===== -->
+          <rect x="53" y="100" width="54" height="98" rx="15"
+                fill="url(#capG)" stroke="#C6BFB2" stroke-width="1" data-page-node-id="bFfLP8YmiB0Zd4iT9hrdqi"/>
+          <!-- 顶部接缝 -->
+          <path d="M65 101.4h30" stroke="#E3DED6" stroke-width="1" data-page-node-id="otu2S94IA1SGqG5JajkqdQ"/>
+
+          <!-- 状态指示灯 -->
+          <circle cx="80" cy="116" r="5.4" fill="#F3F0EA" data-page-node-id="173HQTjkcfFaO2epoNUviD"/>
+          <circle cx="80" cy="116" r="2.5" fill="#2C7452" data-page-node-id="shSbpC26ChBUviU7DmMcEn"/>
+
+          <!-- 摄像头模组 -->
+          <circle cx="80" cy="152" r="17" fill="#FAF8F4" data-page-node-id="8lRcwwuKErE920DxHHWZbd"/>
+          <circle cx="80" cy="152" r="17" stroke="#DDD7CC" stroke-width="1" data-page-node-id="Em2FQXZMFlRSS5I4WKNMz2"/>
+          <circle cx="80" cy="152" r="11.5" fill="#16150F" data-page-node-id="8q4akAtzGOcp1uz7FMnhUf"/>
+          <circle cx="80" cy="152" r="9" fill="url(#lensG)" data-page-node-id="bFaIJlx4IHPdrOwEwSzrXW"/>
+          <circle cx="76.6" cy="148.4" r="2.6" fill="#FFFFFF" fill-opacity=".62" data-page-node-id="4AbtMSjHgW04dWRG3515fO"/>
+          <circle cx="84" cy="156" r="1.2" fill="#FFFFFF" fill-opacity=".22" data-page-node-id="9QP0o3o1GyVwF3Zny7iPdf"/>
+
+          <!-- 扬声器格栅 -->
+          <rect x="68" y="178" width="24" height="2.2" rx="1.1" fill="#E6E1D8" data-page-node-id="jiG5hoz4ujCyFc8So9Xn5E"/>
+          <rect x="68" y="184" width="15" height="2.2" rx="1.1" fill="#E6E1D8" data-page-node-id="3UGM5W2vcuz8r8Bd7oXeiB"/>
+
+          <!-- ===== 杖身 ===== -->
+          <rect x="72.5" y="196" width="15" height="212" rx="7.5"
+                fill="url(#polG)" stroke="#C6BFB2" stroke-width=".9" data-page-node-id="TBbD3a4RFfsgijkqd0dgzn"/>
+          <!-- 杖身高光条 -->
+          <rect x="75.4" y="204" width="2.2" height="190" rx="1.1" fill="#FFFFFF" fill-opacity=".95" data-page-node-id="ilWtHFEjWbRFUB8rRx8RPK"/>
+          <!-- 杆身右缘暗边 -->
+          <rect x="84.4" y="202" width="1.6" height="194" rx=".8" fill="#8E8676" fill-opacity=".22" data-page-node-id="l0exVFNRYm70CgrQnHqwlA"/>
+
+          <!-- ===== 侧向超声波 ===== -->
+          <rect x="63.5" y="232" width="9" height="17" rx="3"
+                fill="#FFFFFF" stroke="#D5CFC4" stroke-width=".9" data-page-node-id="N94C07QfRGBP9liH7nzuCn"/>
+          <circle cx="68" cy="240.5" r="2.2" fill="#EFEBE4" data-page-node-id="wm2HmkcUGZkcJ4E4y3QgTH"/>
+          <rect x="87.5" y="232" width="9" height="17" rx="3"
+                fill="#FFFFFF" stroke="#D5CFC4" stroke-width=".9" data-page-node-id="DKHixcU5x9Nj5VETtvNysd"/>
+          <circle cx="92" cy="240.5" r="2.2" fill="#EFEBE4" data-page-node-id="k5NThVtV7BMPtGUKq9Ekgn"/>
+
+          <!-- ===== LED 警示环 ===== -->
+          <rect x="69.5" y="272" width="21" height="4.4" rx="2.2" fill="#B4562E" data-page-node-id="dK6G0MpFY2xeTWgUbIfIPO"/>
+          <rect x="69.5" y="272" width="21" height="4.4" rx="2.2" fill="#E8855C" fill-opacity=".55" data-page-node-id="RyrTs0DLRyq74Yssz8hQ0X">
+            <animate attributeName="opacity" values=".15;.85;.15" dur="3s" repeatCount="indefinite" data-page-node-id="R2Ks8uIGA8tKN28RFbVhln"/>
+          </rect>
+
+          <!-- ===== 杖尖 ===== -->
+          <rect x="71" y="406" width="18" height="10" rx="3" fill="#FCFBF8" stroke="#C6BFB2" stroke-width=".9" data-page-node-id="1L7QFH6DVyMb6YS7wvB8TT"/>
+          <rect x="70" y="414" width="20" height="16" rx="7" fill="#1C1B16" data-page-node-id="JE2CH5ciRxXPXnUpdo1y6L"/>
+          <rect x="73" y="416" width="8" height="3" rx="1.5" fill="#FFFFFF" fill-opacity=".16" data-page-node-id="ZdbHEEuWA6WLPMTqgtDVIY"/>
+
+          <!-- 地面接触阴影 -->
+          <ellipse cx="80" cy="448" rx="34" ry="6" fill="url(#gndG)" data-page-node-id="zKhNLiuzfA6T9Y2jWxFuPm"/>
+
+        </svg>
+
+        <div class="float-tag t1" data-page-node-id="d1AuhP0P0vJbwmFu0O7QO1"><i class="d amber" data-page-node-id="lNmbR4DmYEu9KoGn2SxPGP"></i>前方 165cm</div>
+        <div class="float-tag t2" data-page-node-id="SZ0jeY51hsBYCUDb8NI3f1"><i class="d teal" data-page-node-id="9w6boEgx6B2h0ZRA85x3B8"></i>右侧 130cm</div>
+        <div class="float-tag t3" data-page-node-id="sTLEWzvDpnUA8b4BVQi5jh"><i class="d green" data-page-node-id="oj4sdfvZ8lcgSu71Gy4PyA"></i>BLE 已连接</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 三个端 ================= -->
+  <section class="duo" id="duo" data-page-node-id="F9FuDKoE5AkOZuGp51pMav">
+    <div class="sec-head" data-page-node-id="62JTbmavm7i22CLdKlZ1ZS">
+      <span class="sec-idx" data-page-node-id="BtnLeA8jakKd5ENes71JQo">01</span>
+      <h2 data-page-node-id="7v2aJSTcNS9BC2GmWbAye8">同一根杖，三个视角</h2>
+      <p data-page-node-id="MyLJ2A9VopJ0acyAEUPaJW">使用者要的是"我安全吗"；家属要的是"他现在在哪、还好吗"；工程师要的是"每一帧数据都清楚"。
+         所以不是一个 App 加几个开关，而是三套完全不同的信息架构。</p>
+    </div>
+
+    <div class="duo-grid" data-page-node-id="hJZF0JEHsaM9WRiQJ2hLSB">
+      <a class="duo-card user" href="user.html" data-page-node-id="CouAAq7bpM2BjhbfVKYYWG">
+        <div class="duo-top" data-page-node-id="qAJhDk2E2ChwKfcXZcIxwF">
+          <span class="duo-badge" data-page-node-id="vBRlehlxemCAbYit3fFky5">用户端</span>
+          <span class="duo-sub" data-page-node-id="twqZDn5gjOznPsWHUK3GVm">视障使用者 · 家属与照护人</span>
+        </div>
+        <h3 data-page-node-id="DUW7APsbp1fhQrNs52HRkr">听得懂的安全感</h3>
+        <p class="duo-desc" data-page-node-id="3cGEs26vfpvJbrzhHzYDFE">
+          大字号、高对比、语音优先。三个大按钮覆盖日常：我安全吗、我要出门、我需要帮助。
+          所有操作都是普通按钮，只用系统读屏的滑动和双击，不设自定义手势。
+        </p>
+        <ul class="duo-list" data-page-node-id="Ac5tH8ij5y2APeGwm78Nlx">
+          <li data-page-node-id="FPBZCiakTfrof9fwAX60XE"><span class="tick" data-page-node-id="mTfNiLe1nlkI9MBveb5mpQ"></span>实时避障状态 + 语音播报</li>
+          <li data-page-node-id="QEcpYh92pncnt3IBExjUV2"><span class="tick" data-page-node-id="jLTRvLwqOLCN1xiSaffFVA"></span>摔倒 3 秒倒计时 / 一键 SOS</li>
+          <li data-page-node-id="cH5e0bMrZtmNAFSiE2b6sW"><span class="tick" data-page-node-id="Qj9EMEGCqWd667RC11nQMf"></span>家人守护：分级授权、事件通知</li>
+          <li data-page-node-id="K0fmCr18BHUUjhnzggrMF7"><span class="tick" data-page-node-id="KDOiJLDd0Bpy9LG3XJIXZe"></span>无障碍：字号 / 对比度 / 震动强度</li>
+        </ul>
+        <div class="duo-foot" data-page-node-id="PUQp4xyKQF3dUzlylNcs73">
+          <span data-page-node-id="nhSKVZjUJ14reg1FW5U9ew">进入用户端</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="M54hu9NnBqbt4jtDp639Is">
+            <path d="M5 12h13M13 6l6 6-6 6" data-page-node-id="vDoQHSzr95GehWFXZ4VlGm"/></svg>
+        </div>
+      </a>
+
+      <a class="duo-card dev" href="dev.html" data-page-node-id="6EONl7hN49YeyJCVsGzEPa">
+        <div class="duo-top" data-page-node-id="HcHur8TCsC1jR5mmgBXXto">
+          <span class="duo-badge" data-page-node-id="8EpVGE53OpViAzajNIxf0i">开发者端</span>
+          <span class="duo-sub" data-page-node-id="qWQr1QOmGYXUhREFU9pYlS">硬件调试 · 算法标定 · 安全审计</span>
+        </div>
+        <h3 data-page-node-id="D4DgxuhLpA3I8uGFFtA8t2">看得见的每一帧</h3>
+        <p class="duo-desc" data-page-node-id="vTJRuOwP1cSfMVIiGzCtnu">
+          滚动波形看三路超声波的回波噪声，混淆矩阵看 CNN 到底把台阶认成了什么，
+          阈值滑块改完直接下发到固件。故障可以主动注入，问题在实验室里就暴露。
+        </p>
+        <ul class="duo-list" data-page-node-id="VALmSEJSLcLboc4KhX5cn4">
+          <li data-page-node-id="9NiYfM1viVD53xS0VGJ6sH"><span class="tick" data-page-node-id="e81TndLQrKIoJlrDF9jDNo"></span>10Hz 遥测流 · 波形 / 姿态 / 照度</li>
+          <li data-page-node-id="lSSBcg5s1mXsaesAh7Wtyn"><span class="tick" data-page-node-id="oOzX8m2ZpFLNL9pT9iECHF"></span>传感器健康度与标定偏差</li>
+          <li data-page-node-id="CdXlYR0ZZpVaFCN5wHHZkq"><span class="tick" data-page-node-id="TlEcnhj3bbHnM1aEzHtArG"></span>阈值调参 → 一键下发设备</li>
+          <li data-page-node-id="5K7m2tCe2YcPZvawUeicEB"><span class="tick" data-page-node-id="RyYPutoPserotOTx1X9ws8"></span>AI 置信度 · 混淆矩阵 · 推理耗时</li>
+        </ul>
+        <div class="duo-foot" data-page-node-id="QiimnjUBwXiMquzxbgofHj">
+          <span data-page-node-id="ApY5S0L9XDaT4QXv0pC8j8">进入开发者端</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="RqerwGgxO56HLlhz4Lx4Yy">
+            <path d="M5 12h13M13 6l6 6-6 6" data-page-node-id="NzP6CUyHB4nNhF6tulW0pD"/></svg>
+        </div>
+      </a>
+
+      <a class="duo-card guardian" href="guardian.html" data-page-node-id="D6i3mpVhyMrBIveI7gELRI">
+        <div class="duo-top" data-page-node-id="TWgU0yVn0zuPAkL1xrRcQa">
+          <span class="duo-badge" data-page-node-id="Wm3xJvQJdUOZbcHcqCVX9p">家属端</span>
+          <span class="duo-sub" data-page-node-id="K9FpBUFx5g0QQfRWrOQx2e">家属 / 照护人 · 远程查看</span>
+        </div>
+        <h3 data-page-node-id="kK7m1dqLRSkQ4gTQvWxk7L">只要一句"他没事"</h3>
+        <p class="duo-desc" data-page-node-id="Rk4LKpxbXJnT40OLaMKZbL">
+          打开就看到位置、在线状态、血氧心率。有事推一条通知，没事就安静待着。
+          家属端不需要仪表盘，只需要放心——所以它只有"看"，没有"控"。
+        </p>
+        <ul class="duo-list" data-page-node-id="MOwm4wEEkg1mIu3cbxjrUy">
+          <li data-page-node-id="aZqe7Rhc8fYpQ7SOPGZI4N"><span class="tick" data-page-node-id="SoTwf0WjbHlT2WpJOgcZQB"></span>实时位置与在线状态</li>
+          <li data-page-node-id="h3cKMJf6Fw5Cz3dkZBbTJH"><span class="tick" data-page-node-id="GjH4lXmYSVfw8GYfAUN5EM"></span>血氧 / 心率 / 今日活动</li>
+          <li data-page-node-id="gVrjUxLkn4AS4TyNIa0S4e"><span class="tick" data-page-node-id="nyNDq5FdXFRAtWlp8XrK2y"></span>跌倒与求助事件推送</li>
+          <li data-page-node-id="BpqUtg0aXsjEz3VzEKUXyX"><span class="tick" data-page-node-id="KQfpD6FmPzbmXKwcYuI0pJ"></span>只读：不能控制拐杖硬件</li>
+        </ul>
+        <div class="duo-foot" data-page-node-id="PHnNBdgkRXp1ob3B6NugmM">
+          <span data-page-node-id="pT0AxQUbQdccQhNDNIEJew">打开家属端</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" data-page-node-id="B2SWgR8NZpX7wPt7rvxqMb">
+            <path d="M5 12h13M13 6l6 6-6 6" data-page-node-id="PvD1zXm2UEYcxzkLOfTR4a"/></svg>
+        </div>
+      </a>
+    </div>
+</section>
+
+  <!-- ================= 安全 ================= -->
+  <section class="trust" id="trust" data-page-node-id="0GL4qfbLNtuROIQOJXoyzj">
+    <div class="sec-head" data-page-node-id="TkU6HWJFkAeOrB9a7aVcVW">
+      <span class="sec-idx" data-page-node-id="IxoqscqFEMccz3zMvLGPhn">02</span>
+      <h2 data-page-node-id="3hfEhKjNDlrN9KaEHWHpaz">安全不是一个勾选项</h2>
+      <p data-page-node-id="uaXoEhbvlLcQMkWFojlDvn">引路杖知道使用者什么时候出门、走在哪、有没有摔倒——这是极其敏感的数据。
+         下列机制全部在本地真实运行，不是文案。</p>
+    </div>
+
+    <div class="trust-grid" data-page-node-id="oiZK408DejE9pT5u0o4xQi">
+      <article class="trust-card" data-page-node-id="jdw7lGwOrpJ3DtbztZaOvD">
+        <div class="tc-ico" style="--c:#3DD9C0" data-page-node-id="WxtEnnxlC6FnEZxIzpzs6D">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" data-page-node-id="NCeIvr7ODZBLuxAFEK0mgf">
+            <rect x="4" y="9" width="16" height="11" rx="2.5" data-page-node-id="9C8stLOlKA4HeCQe8B988G"/><path d="M8 9V6.5a4 4 0 0 1 8 0V9" data-page-node-id="popKtAiFG8DnhMl9lJ4osg"/>
+            <circle cx="12" cy="14.5" r="1.4" fill="currentColor" stroke="none" data-page-node-id="v4jHTiNUd5svKcxhAudcjh"/>
+          </svg>
+        </div>
+        <h4 data-page-node-id="sDCbnkDZLQ2hUGCJk7WVUA">端侧推理，画面不出设备</h4>
+        <p data-page-node-id="iFNI7u9AF1PgHrNgJCeSdf">CNN 在 ESP32-CAM 内完成 160×120 推理，只上送"人 / 墙 / 台阶 / 门"的类别与置信度。
+           摄像头帧不缓存、不上传、不落盘。</p>
+      </article>
+
+      <article class="trust-card" data-page-node-id="DFfLtHP5sXIfrzKhKT0axr">
+        <div class="tc-ico" style="--c:#F5A524" data-page-node-id="BhLcqd0vVPItcf5UF3Dhcf">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" data-page-node-id="xtd50cBSEuwjNuF4MqVDld">
+            <path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6z" data-page-node-id="eAu0S24OisBQHLWMvCMudr"/>
+            <path d="M9.2 12.2l2 2 3.6-4" data-page-node-id="2v6sEQCDTp46IO1iwhztce"/>
+          </svg>
+        </div>
+        <h4 data-page-node-id="AOoNvsN6YhwA8tfa3sfcOi">敏感数据本地加密</h4>
+        <p data-page-node-id="NAJ6LO7qdcCnxqH9MyWeMC">位置、授权关系、健康事件写入前用 AES-256-GCM 加密，密钥由账号口令经
+           PBKDF2（12 万次迭代）现场派生，只存在内存中。</p>
+      </article>
+
+      <article class="trust-card" data-page-node-id="STCnkpG3oK8dGqLf1m5Aaz">
+        <div class="tc-ico" style="--c:#5AA9F5" data-page-node-id="Bd0H45PCZB8DXhJEJQoAsC">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" data-page-node-id="fAoOirzD0iVEg3bEXMV7Fg">
+            <circle cx="9" cy="8" r="3.2" data-page-node-id="puGZEQUo1JRg5hGwY0JzIl"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0" data-page-node-id="H98AlnH7cbdGMFnaBwEpig"/>
+            <path d="M16 8h5M16 12h5M16 16h3" data-page-node-id="KrZ7OoJnTEFuUtjCqlk9QG"/>
+          </svg>
+        </div>
+        <h4 data-page-node-id="UpRX1pNnqTiL3JGNfQUykF">分级授权，最小可见</h4>
+        <p data-page-node-id="aD2nPzXj8X5RwxOlqcyxWC">家属默认只能看到"在线 / 安全状态 / 紧急事件"。位置共享、历史轨迹、健康数据
+           三项独立授权，随时可撤回，撤回即刻生效。</p>
+      </article>
+
+      <article class="trust-card" data-page-node-id="PWBzZVE9p5REbgFXexAHeg">
+        <div class="tc-ico" style="--c:#A78BFA" data-page-node-id="zWLgyeGOsMN2rNSvnw9pCB">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" data-page-node-id="NZjSJKpkA4f6zkIzJmgzpF">
+            <path d="M5 5h14v14H5z" data-page-node-id="Au7J6Cs9gZr5uva9lCZUEz"/><path d="M8 9h5M8 13h8M8 17h3" data-page-node-id="APLwF3WILlWk9dHpfyk25l"/><circle cx="17.5" cy="9" r="1.2" fill="currentColor" stroke="none" data-page-node-id="BIhJOXZ1dHZNordwrKWG57"/>
+          </svg>
+        </div>
+        <h4 data-page-node-id="dPytoBN5OGHsH9HayQ1xsS">审计链防篡改</h4>
+        <p data-page-node-id="gItiv1GcYnSnLh0rJHZRvO">登录、授权变更、数据访问逐条上链，每条记录携带前一条的哈希。任何人改动历史，
+           校验会立刻指出断在第几条。</p>
+      </article>
+    </div>
+
+    <div class="trust-bar" data-page-node-id="Hb7krMrh6HmDiA2ldxbD0H">
+      <div data-page-node-id="APXxnJY9YEOz1CYcVOYohN"><b data-page-node-id="v9JJ0CdCBDRDSdE8skw4N0">0<em data-page-node-id="YwEqY8fymfo0OHoCSBR0SV">张</em></b><span data-page-node-id="OLgQmzYxnFEsHHTVmgHFWG">摄像头画面上传</span></div>
+      <div data-page-node-id="3X0yyMfcgQA4qQoy0etBDA"><b data-page-node-id="RyOEXRPLdpmKCKlwMQQVxG">AES-256</b><span data-page-node-id="UpbRDSgKWYXpKEX6jcgxPp">GCM 加密算法</span></div>
+      <div data-page-node-id="JBf592RFq0SuzBfgIhmr5W"><b data-page-node-id="Dt6q3Bc2pOgS2SpAiPtXuj">PBKDF2</b><span data-page-node-id="iNU5o92kp4idvwAV68YHvU">12 万次密钥派生</span></div>
+      <div data-page-node-id="mgBD2GrIQdABV2l1Lquo9C"><b data-page-node-id="tcOp07PZIYeZyX4knLBFX0">链式哈希</b><span data-page-node-id="H9NTbL4Wv1MY3Ioib7aYsW">审计不可篡改</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 硬件 ================= -->
+  <section class="hardware" id="hardware" data-page-node-id="NegRAx1HrSvjMjJBt4aJoV">
+    <div class="sec-head" data-page-node-id="2OxiHd4TCDu1BgVgT9SjSz">
+      <span class="sec-idx" data-page-node-id="tGM8deAMq2xT4JfMtCVqo6">03</span>
+      <h2 data-page-node-id="8e4lzV0Zp9wrvW8k1kqF7Z">它凭什么判断</h2>
+      <p data-page-node-id="CqNQdrULRBjbOMJkb4spXJ">三个方向、两套感知、一条决策链。超声波负责"有没有"，视觉负责"是什么"。</p>
+    </div>
+    <div class="hw-grid" data-page-node-id="RmZXCP7WKnBptjbHy9LIjB">
+      <div class="hw-item" data-page-node-id="XXE69Iw5yC8Gs4MDoDJVFR"><span class="hw-k" data-page-node-id="zqAhTVEyPmYJdxZQmCxtz2">感知</span><h5 data-page-node-id="glv9FXKpjaYmzhdCaODNck">HC-SR04 ×3</h5><p data-page-node-id="0M6qUG2JKopRWFVeovhzFI">前方 / 左侧 / 朝下，20–450cm，用于避障与台阶坑洞判定</p></div>
+      <div class="hw-item" data-page-node-id="zDgG3yMBte9T8BOszNfp8I"><span class="hw-k" data-page-node-id="acinEfnbgujtxaCBqfVscn">姿态</span><h5 data-page-node-id="Tl2KVCcdl4b3MminnCqFv5">MPU6050</h5><p data-page-node-id="EpQsZrwQlK0zCvLA1dqHGI">六轴，加速度突变 + 倾角翻转判定摔倒，3 秒可取消</p></div>
+      <div class="hw-item" data-page-node-id="axp5x2Cn2iLl3mDSAFxxBW"><span class="hw-k" data-page-node-id="ZCJkJSp5nFiJA6jYhgLUvO">视觉</span><h5 data-page-node-id="uQsnQWfBdJYyHAax9AGQAK">ESP32-CAM</h5><p data-page-node-id="3kS71IzuxdAUDaT7LnYCBX">160×120 采集，MobileNetV2 轻量 CNN，约 200ms 推理</p></div>
+      <div class="hw-item" data-page-node-id="77DueGSmuS6xXJyrPXp1fl"><span class="hw-k" data-page-node-id="sWpX5zaxh3jahENiHIIBhs">反馈</span><h5 data-page-node-id="cUE1rZSeYcEns8DgwaAyQD">马达 ×2 / 喇叭</h5><p data-page-node-id="EmnU5FFZZkFBvnnp1F9KBH">单侧振动引导转向，DFPlayer 播放预录语音</p></div>
+      <div class="hw-item" data-page-node-id="4fkCDDZ6sM2YWt1rnrWCwC"><span class="hw-k" data-page-node-id="bbY6KaXCqkSKlcBvslkWGy">环境</span><h5 data-page-node-id="S6SSuEubXrApB2NSL4EqEK">光敏 + LED</h5><p data-page-node-id="H9wCAMTrvF426bvgckKJCE">照度低于阈值自动点亮警示灯，让来车"看见"使用者</p></div>
+      <div class="hw-item" data-page-node-id="h6VFEhDmClCBqsUoqpDgvG"><span class="hw-k" data-page-node-id="i5MvawIRNLYtpSOuIWHqGf">供电</span><h5 data-page-node-id="woAfzvJxRBFuMbUzCA1RNP">18650 ×2</h5><p data-page-node-id="Mfn6HFdH1ECoDXHrrfoSRe">LM2596 降压至 5V 稳压，续航按 6 小时设计</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-page-node-id="ouxGMuUD9qvNSC6Eo7yqkA">
+  <div class="foot-in" data-page-node-id="XdQu811scQ4YPLr4DOnMIr">
+    <div class="foot-brand" data-page-node-id="43BtvinscJvoUO3amC8neA">
+      <span class="brand-txt" data-page-node-id="WsqYkMXG14gmuW1Wu2dOZg">知途<em data-page-node-id="YIKMIaq4FL11l0onz8cFSp">ZHI TU</em></span>
+      <p data-page-node-id="Bu1OHsEuEz8ZVxgrO08R2M">用 ¥260 的元件，换千千万万视障人士多一份独立与安全。</p>
+    </div>
+    <div class="foot-links" data-page-node-id="ji48ps9dCJmbsgbKeotm7b">
+      <a href="user.html" data-page-node-id="rOnuB7CkV07EfJedgoQACT">用户端</a>
+      <a href="guardian.html" data-page-node-id="XMxs9C2wXj1wn8RV1Gx3Ba">家属端</a>
+      <a href="dev.html" data-page-node-id="Jk8UFzuBlFYhg6su1stPlP">开发者端</a>
+      <a href="connect.html" data-page-node-id="5O7xr9MDI1CJreK2LwHOhp">接入硬件</a>
+      <a href="index.html#trust" data-page-node-id="iiYTGUFLMFLlrtbQ0aGjur">安全与隐私</a>
+    </div>
+    <p class="foot-copy" data-page-node-id="d7nT7wWNlFgVg5im2GJ4eV">大学生创新创业训练计划 · 人工智能 · v1.0 演示构建</p>
+  </div>
+</footer>
+
+</body>
+</html>

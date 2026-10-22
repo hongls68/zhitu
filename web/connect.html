@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="BdFJMvofVsIUE5kzmgKxeL">
+<head data-page-node-id="eqIrdQ6vtBSVHVFGFTfhnS">
+<meta charset="UTF-8" data-page-node-id="0CHAM36DiVslKQfxicsf8u">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="noVfPn09VOeDXkfQszSf12">
+<meta name="theme-color" content="#F7F6F3" data-page-node-id="dk4hERRRWLsu1o8AoMXV7d">
+<title>知途 · 硬件接入向导</title>
+<link rel="stylesheet" href="assets/css/base.css" data-page-node-id="CaZVYPkxnajFVhpFgH2AVd">
+<link rel="stylesheet" href="assets/css/connect.css" data-page-node-id="2QaveMEiEmdumDv4JGzzcu">
+</head>
+<body data-page-node-id="vxdLDJdbsCrrzhqSO36Rcm">
+
+<header class="cn-top" data-page-node-id="AayvOMKpc52H4cmkP7ZU3e">
+  <a class="cn-back" href="index.html" title="返回首页" aria-label="返回首页" data-page-node-id="bfUkPhd91RMcDFjxK8jvDa">←</a>
+  <div class="cn-title" data-page-node-id="Bi6jZBhBZOkwyEhDIvvrQN">硬件接入向导<em data-page-node-id="URJ6mONTSp4oIahesee3Ow">HARDWARE LINK</em></div>
+  <div class="spacer" data-page-node-id="xo9Pu66oNZaQ8aOFp6nTWt"></div>
+  <div class="cn-linkbar" id="linkBar" data-s="idle" data-page-node-id="RKkdi0G3MS0aEGECOHkOtm">
+    <i class="dot" data-page-node-id="NPBNEpfbjlcZLITY0vYr9j"></i><span id="linkTxt" data-page-node-id="CPrlAUdk924TCX2JetpqDM">模拟数据源</span><b id="linkFps" data-page-node-id="74t7oz1jYZ6UydX8OOMh5w"></b>
+  </div>
+</header>
+
+<main class="cn-wrap" data-page-node-id="VrArAMWqyXg0aLDDSXeDhZ">
+
+  <!-- ================= Hero ================= -->
+  <section class="cn-hero" data-page-node-id="cGahPEasY7uxwBe6V50YzZ">
+    <div class="kicker" data-page-node-id="aGgQ13jACeD5PSX0YkSV2A">STEP BY STEP</div>
+    <h1 data-page-node-id="QSwS6fXi3y1qKBej1plx0t">把你的引路杖<br data-page-node-id="4tlYD0EtzXcnKKk8GqKyAr"><span data-page-node-id="JWpHuORbeDeSwhdzVXDTTi">接到这块屏幕上</span></h1>
+    <p data-page-node-id="8lHv4yvCiYlnyQXVDTYizO">
+      你的硬件是 <b data-page-node-id="9gPJB2RwFfJ7qCSkcDv48s">Arduino Uno + ESP32-CAM</b>。有一点必须先说清楚：
+      <b data-page-node-id="URbcQykQCJ6ADzuhxiWfnI">Uno 本身没有蓝牙，也没有 WiFi</b>——它只有一根 USB 转串口的线。
+      所以「网页怎么拿到数据」这件事，本质上是在选一条<b data-page-node-id="LvAoHD1NnIb6RVybllhNB7">从 Uno 到这页的物理通路</b>。
+      下面三条路都能跑通，按顺序试，第一条最快。
+    </p>
+
+    <div class="cn-steps" data-page-node-id="Jn9VLxoufthOteIYyiCPtX">
+      <div class="cn-step" data-page-node-id="HyNQ2CHlCVUS8Zeq5Rvwbj">
+        <div class="n" data-page-node-id="9eE1xLrtbvJqPcb0jNGeKG">01</div>
+        <h4 data-page-node-id="Tuyz1ZtSYh3dHdLtmd9SBo">让 Uno 开口说话</h4>
+        <p data-page-node-id="ujgG8Zml5VknKWYsf2yjO6">在 <code data-page-node-id="dc5IxL6Vt1VEflOSxJdQAc">loop()</code> 里每 100ms 打一行串口数据。这一步不涉及任何网络技术。</p>
+      </div>
+      <div class="cn-step" data-page-node-id="XblivEIVB9DGF9wjjNIVi5">
+        <div class="n" data-page-node-id="FDoDpudRGl9XPan1mq3HQ8">02</div>
+        <h4 data-page-node-id="YYln9QOMxznZCH1BzbuBRU">选一条通路</h4>
+        <p data-page-node-id="E90QYkZ6dSetmLK4cZwFof">USB 线直连电脑最快；要拿着走就上 WiFi；要手机随身才需要加 BLE 模块。</p>
+      </div>
+      <div class="cn-step" data-page-node-id="8xN2m9TDCft7qN7T3ue7Pf">
+        <div class="n" data-page-node-id="4AIHkD7hELHWfwdHxDWmMm">03</div>
+        <h4 data-page-node-id="NHWV3NgnuRMeFxjqCCL0WI">点下面的按钮</h4>
+        <p data-page-node-id="mxUzwp8Jpf2AhLKWCakIyj">浏览器直接连硬件，不装驱动、不装 APP、不上云。数据只在你本机流通。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 三条通路 ================= -->
+  <div class="cn-sec-h" data-page-node-id="ynuYuftxiNI2QIlQ89DJ0m">
+    <h2 data-page-node-id="UCmDx6gSntqyxxWpzmV0Qc">三条通路</h2><span data-page-node-id="R0a9CFejAbcRZXiAN0d1n6">THREE PATHS</span><div class="line" data-page-node-id="FLlPI5s5pe6A5sns1MnJ0Y"></div>
+  </div>
+
+  <section class="cn-paths" data-page-node-id="LUGIHOYJSCE0OTxHSIQVDy">
+
+    <!-- A. USB 串口 -->
+    <article class="cn-path" data-rec="1" data-page-node-id="gP4HGsUHS2kF4DjT0dmpvt">
+      <div class="cn-p-head" data-page-node-id="vzCfmYvLeBFO7mpgefwQWt">
+        <div class="cn-p-icon" data-page-node-id="T2jgoQa5GKiZPOgQF8Mwus">
+          <svg viewBox="0 0 24 24" data-page-node-id="74i29H0o4wFOAAbCfZXis8"><path d="M12 21V7M12 7a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" data-page-node-id="odNAOggAJXauHRUi1q8Pmy"/><path d="M7 12l5-5 5 5" data-page-node-id="04WwNWDB1xrw82BSgkzGK3"/><path d="M5 16h4M15 16h4" data-page-node-id="gUjFNjLgrYdUK1haiGjzfZ"/></svg>
+        </div>
+        <div class="cn-p-t" data-page-node-id="WHgMAQJCgEfzz5G1VZlr1H">
+          <h3 data-page-node-id="p8zIqM5mOg9IiwHZQUEwLh">USB 串口直连</h3>
+          <em data-page-node-id="Sz7T96Cj2bM23AR9Q46lE2">WEB SERIAL · 今天就能跑</em>
+        </div>
+      </div>
+      <p class="cn-p-desc" data-page-node-id="BgsZGv13H7Fpl1V1G2TIYx">
+        一根 USB 线插电脑，浏览器直接读串口。不用改硬件、不用买模块、不用配网络。
+        延迟 10ms 以内，答辩现场最稳。
+      </p>
+      <dl class="cn-p-spec" data-page-node-id="kwXGSelECnDPkZEjDinlsE">
+        <dt data-page-node-id="LBXBWVef77LgytNRrigFOF">额外成本</dt><dd data-page-node-id="koorGrvelCus31LPGqoniE">¥0</dd>
+        <dt data-page-node-id="sHHbZCLteF7O91hT5tDqBW">需要改固件</dt><dd data-page-node-id="uHEKl84reo22CJ0fnWXsER">加 2 行</dd>
+        <dt data-page-node-id="vwyMQmXrqmmqWqjrMMKRYw">能拿着走</dt><dd data-page-node-id="8cv3CoeHKi1RDQToEfMrby">不能（线连着）</dd>
+        <dt data-page-node-id="DyVeHFt86sRFlmCgevHCB4">浏览器</dt><dd class="mono" data-page-node-id="AoYhHCFVo51udZ5GvE8ddf">Chrome / Edge</dd>
+      </dl>
+      <button class="cn-btn primary" id="btnSerial" data-page-node-id="RwUzuhIGF2OQAOu0WEuurh">连接 USB 串口</button>
+      <p class="cn-p-note" data-page-node-id="pAGfCTD7ehCWg5MA4oBoTA">首次连接会弹出串口选择框，选 <code data-page-node-id="Pyr2XTN4Py3xhijpTiYK4c">COM3</code> 之类的 CH340 那一项。</p>
+    </article>
+
+    <!-- B. WiFi -->
+    <article class="cn-path" data-page-node-id="Mqsy0RrH0ZENixsf68excd">
+      <div class="cn-p-head" data-page-node-id="DAWs7WnOXUDaIliTt6tp0Z">
+        <div class="cn-p-icon" data-page-node-id="LCCusp9X9TCezqSCmC3mrA">
+          <svg viewBox="0 0 24 24" data-page-node-id="zWEKYIBexbo1g3HKDDg4dQ"><path d="M3 9a15 15 0 0118 0M6.5 12.5a10 10 0 0111 0M10 16a5 5 0 014 0" data-page-node-id="3wGzazDfdj0BorOASfO4BC"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none" data-page-node-id="uS1W6CblnlV0lAQeOR5nmB"/></svg>
+        </div>
+        <div class="cn-p-t" data-page-node-id="uF0cKDrhcLEQQxNIJeSIDV">
+          <h3 data-page-node-id="PA9SPBuZ5FH8A36m2HukCM">ESP32-CAM 走 WiFi</h3>
+          <em data-page-node-id="zIgODDfQ0H22SQ2JHK4UaO">WEBSOCKET · 可以拿着走</em>
+        </div>
+      </div>
+      <p class="cn-p-desc" data-page-node-id="KqoQbeC8ECwFQiwqn63D0Z">
+        Uno 把串口数据转给 ESP32-CAM，ESP32 开 WebSocket 推到浏览器。
+        手机和电脑都能看，场地内自由走动。
+      </p>
+      <dl class="cn-p-spec" data-page-node-id="NA11uodpNT27DPu9sq0s3l">
+        <dt data-page-node-id="iuqbG4nvglLjpvh7Dajxkx">额外成本</dt><dd data-page-node-id="t7ixafQnYvWCXHVtVjn47o">¥0（已有 CAM）</dd>
+        <dt data-page-node-id="gtGlNA7ia1FpmOb1NC7fzJ">需要改固件</dt><dd data-page-node-id="GJVCu4BEnODQb7PdPOb8tr">要写桥接</dd>
+        <dt data-page-node-id="HoyThLdGL5WkpGe1Qcqj6P">能拿着走</dt><dd data-page-node-id="GmGsnicAtwjl4V9nmQQJNt">同网段内可以</dd>
+        <dt data-page-node-id="s05W6uyLHvMPEBb49SKJMH">注意</dt><dd data-page-node-id="wT1Xfr97gumr4sCOONG5GB">CNN 推理时别开</dd>
+      </dl>
+      <button class="cn-btn" id="btnWs" data-page-node-id="V4uv5fX5F0FN0ng8WqraFR">连接 WiFi 设备</button>
+      <p class="cn-p-note" data-page-node-id="LqKzTUqOFNq7lEK7sEItNy">地址默认 <code data-page-node-id="8VNVY3tnu0Y0zfvFJwncLk">ws://192.168.4.1:81/</code>，可在固件里改成路由器网段。</p>
+    </article>
+
+    <!-- C. BLE -->
+    <article class="cn-path" data-off="1" data-page-node-id="VJZimzKNrCANE6utos0C7L">
+      <div class="cn-p-head" data-page-node-id="f9lWRQXR9LRyo4YH27Rrbu">
+        <div class="cn-p-icon" data-page-node-id="4OFfDwiIl5z8Y2jUQz0Ccu">
+          <svg viewBox="0 0 24 24" data-page-node-id="WP84RJmEZyJ1qVshGVlP4A"><path d="M7 7l10 10-5 4V3l5 4L7 17" data-page-node-id="UVlar4eFB3pQq0IWI98oN9"/></svg>
+        </div>
+        <div class="cn-p-t" data-page-node-id="8hhv35iIZWmGGUFVekrYlV">
+          <h3 data-page-node-id="LDLw5wewcr7gvsrPQ5A2In">蓝牙 BLE</h3>
+          <em data-page-node-id="2GA3EERZ0kODGsWJkWHFsw">WEB BLUETOOTH · 产品化路线</em>
+        </div>
+      </div>
+      <p class="cn-p-desc" data-page-node-id="rscZCgqKihwyXXBAVCafL9">
+        真正的「手机随身」方案。但 Uno 没有 BLE，必须加一块 ESP32-C3 / ESP32-S3
+        当透传桥（约 ¥15），或者直接把主控换成 ESP32-S3。
+      </p>
+      <dl class="cn-p-spec" data-page-node-id="vsaGcryzCZgEdHHWuNi0Pt">
+        <dt data-page-node-id="vyXPOo1N4htjP66Gg6ubz2">额外成本</dt><dd data-page-node-id="gyup6loniUAyn1EzxzQusQ">¥12 ~ 18</dd>
+        <dt data-page-node-id="Sh6748e3GKH7DlojODrd0y">需要改硬件</dt><dd data-page-node-id="NrtgJ6fk6DWxCgjaEEylXd">加一块板</dd>
+        <dt data-page-node-id="Wh66BLNS1ffSrylBsRnmxh">能拿着走</dt><dd data-page-node-id="x2fpJmWpWSNKQkMaIvo1KP">可以</dd>
+        <dt data-page-node-id="nz3KOrrvNFkj0swDS6Ndzy">浏览器</dt><dd class="mono" data-page-node-id="Mfs4KxiDYZBlyaEMHMNMwU">Chrome / Edge</dd>
+      </dl>
+      <button class="cn-btn" id="btnBle" disabled data-page-node-id="y7vLt6xpF4l3BmYHl85Kpq">暂未接 BLE 桥</button>
+      <p class="cn-p-note" data-page-node-id="ZFByJy4QC8uGP4yGk6u50q">电路图见下方「加装 BLE 桥」一节。烧好固件后这个按钮才会亮。</p>
+    </article>
+
+  </section>
+
+  <!-- ================= 接线 + 监视器 ================= -->
+  <div class="cn-sec-h" data-page-node-id="QePZdfBJmK5KCpZQ9yLZ5a">
+    <h2 data-page-node-id="Wy3Lt1Qi3KGnvMGNXqBDEN">接线与实测</h2><span data-page-node-id="HdSfx4HzhrEB2OtCgo6gOT">WIRING &amp; LIVE FRAMES</span><div class="line" data-page-node-id="NP1aWMMiL4vgWsBlmBhOqB"></div>
+  </div>
+
+  <section class="cn-duo" data-page-node-id="TywpoBOEz3bjCthCDOo182">
+
+    <!-- 接线表 -->
+    <div class="cn-panel" data-page-node-id="bJy7Fs12PMSGfY3shcsI64">
+      <div class="cn-ph" data-page-node-id="kgx8gmOAeMoZgWTQi8UrQW">
+        <h3 data-page-node-id="xsF1lkKB0gs7EwOYfBYc4r">Uno 引脚分配</h3><em data-page-node-id="zqBoc4npRsoAlFrn1jYtmC">PINOUT</em>
+        <div class="right" data-page-node-id="2vwbavq8EbSRkRDF9gcuze"><span class="chip chip--off" data-page-node-id="Aroc4C9rDB9iCyisFT1Mf1">共 14 个占用</span></div>
+      </div>
+      <div class="cn-pb" data-page-node-id="y9PpAvfJRexKEM02zfC4HU">
+        <table class="wire" data-page-node-id="D2by8DfaW7gG7Mzb9ufm4v">
+          <thead data-page-node-id="pcPomqm7sdUPAQYLAgb5zN">
+            <tr data-page-node-id="MCEqEoJUyCXA0aGtotAvb5"><th data-page-node-id="hyqpvSRV8VY20p5VgOgqAf">器件</th><th data-page-node-id="nJUIvGa4yiilMnoBA85otg">信号</th><th data-page-node-id="CKAidYvlswaXs7kAOr09Jg">Uno 引脚</th></tr>
+          </thead>
+          <tbody data-page-node-id="2wI58iO1j4CLH7naTGjmbX">
+            <tr data-page-node-id="dhDOkEaHFHDhtlgYOvJX2j"><td data-page-node-id="lnEOVovlAS7ZiiCcaqNoEt">超声 · 前</td><td data-page-node-id="0ZBJKKM0CIDBtOCSK0hMc5">TRIG / ECHO</td><td class="pin" data-page-node-id="ATW82zfuIbMDsCIUKKwc8v">D2 / D3</td></tr>
+            <tr data-page-node-id="v3u2SrAEXw289gJMbwWbCF"><td data-page-node-id="73IyA1kryBX8TAN7sJFEVg">超声 · 左</td><td data-page-node-id="JkDWFmA5EjssL5ElDX56Cx">TRIG / ECHO</td><td class="pin" data-page-node-id="zgmIzBHGn3nlVHatuzOFax">D4 / D7</td></tr>
+            <tr data-page-node-id="UWZNdBmbIdZ7XTSF2J1bD5"><td data-page-node-id="NwJqbgLARBU76FF0mXtA4I">超声 · 右（未装）</td><td data-page-node-id="nh6xaAJpFaDfllKkhOZVH3">预留，装了就发 RN=1</td><td class="pin" data-page-node-id="OmW8ScqjmrU3TDglW93Pns">D8 / D9</td></tr>
+            <tr data-page-node-id="aXBCG4letH6llCFo7w8HxS"><td data-page-node-id="G2j1fOZJ7YdVI1d685TpVC">振动马达 · 左</td><td data-page-node-id="dWEbyI3Yz4yVfSzitmcyhg">PWM</td><td class="pin" data-page-node-id="IHCbAuJrWJVTjbDePPOQAy">D5</td></tr>
+            <tr data-page-node-id="oGMAZk2bWv7oJDMTIHnvOU"><td data-page-node-id="Crw7puTgwywJBAU32Bodxy">振动马达 · 右</td><td data-page-node-id="dFEkOeb1Jwpu7cub6z0Gec">只有开关，无 PWM</td><td class="pin" data-page-node-id="cVVOm01p2pZa5OeDCR45aD">D12</td></tr>
+            <tr data-page-node-id="IfDQzOuJIAAcCGH7y4J7D5"><td data-page-node-id="PAxNsblwlujSETVBAsGxiJ">蜂鸣器</td><td data-page-node-id="VmAyIA4sS6Xv7mdEH6q402">数字</td><td class="pin" data-page-node-id="UUAsZgmyRh4hvk3ZDabb5k">D13</td></tr>
+            <tr data-page-node-id="ILEUrrB699IUqovOHN9vmR"><td data-page-node-id="yMgrMZdAwpkB6DMu4Y7Utx">RGB 灯</td><td data-page-node-id="qQc6TVyHvXL8GJND9moGBC">红 / 绿 / 蓝</td><td class="pin" data-page-node-id="7xjVcjsaFCdKAi40RB3L9U">D6 / D10 / D11</td></tr>
+            <tr data-page-node-id="3EoK5V3sbPxCEJoDD9G8i7"><td data-page-node-id="Ppxo9pSZ0IYeMqUfmDUD0p">MPU6050</td><td data-page-node-id="4HsUHiI4WIsWzpF3N7GSVx">SDA / SCL</td><td class="pin" data-page-node-id="SzynxdmoYOEgvFQcjJmDFH">A4 / A5</td></tr>
+            <tr data-page-node-id="FT5WIeVaPWc8aeJxwcqO12"><td data-page-node-id="AiuONZ1UYlNbY4Yqo0BHHy">光敏电阻</td><td data-page-node-id="EeEO2a9QOq0BBN1PpUX8eg">模拟</td><td class="pin" data-page-node-id="M7cRwg0vMLIsLbWs400NpM">A0</td></tr>
+            <tr data-page-node-id="9YioDtlTEW8bsBP3QeXxu2"><td data-page-node-id="WZKKVsH8tue8UqiFcemcYq">电池分压</td><td data-page-node-id="0eO02yg3NSnWBgFq0yyPmF">模拟（未接）</td><td class="pin" data-page-node-id="Mh41xkrVz1EF0n96eUiZm5">A3</td></tr>
+            <tr data-page-node-id="SSoxRqTeQSNLgLlNnmxqUN"><td data-page-node-id="CEg3VkK4WNIB41Z8ZjeVM5">MAX30102</td><td data-page-node-id="sJi3D9xusJtLmACYZnusnc">软 I²C · 只读 IR 判握持</td><td class="pin" data-page-node-id="FktuAKkeovF9p0OxCqgtWB">A1 / A2</td></tr>
+            <tr data-page-node-id="hGnJ7tne15ELe1BdYr3mQP"><td data-page-node-id="5BJEDeFcVpd0BkiHVPfJ9X">DFPlayer / ESP32</td><td data-page-node-id="h7nuZ0P8NwqINKyDpXJNK4">无空闲脚，暂不接</td><td class="pin" data-page-node-id="E6lmbh9KLidzoFeEEw2yJl">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 帧监视器 -->
+    <div class="cn-panel" data-page-node-id="HRuNgi3p0VQiGKPxy0r48z">
+      <div class="cn-ph" data-page-node-id="4DvzPXGcEl9rLOZgR2dDRV">
+        <h3 data-page-node-id="CSHDdUzZsAFswvXYE90Q2C">实时帧监视器</h3><em data-page-node-id="f2V5klxqiB45Z7DRvYQmIg">RX MONITOR</em>
+        <div class="right" data-page-node-id="u9VWJCiJDrDQd5FIPzGKJG">
+          <span class="chip chip--off" id="rxChip" data-page-node-id="8EpsiWqVVawgGX9iJmGDB8">0 帧</span>
+        </div>
+      </div>
+      <div class="cn-pb" data-page-node-id="OcR6urhmxIxSeGCNLKaSbH">
+        <div class="term" id="term" data-page-node-id="eOZl9zX3AtGLy6gEDcvVTE">
+          <div class="empty" data-page-node-id="4RkeMHENbUJkEmClFIaLUS">
+            等待数据……<br data-page-node-id="da7cSbsU50Hw00k1osghvj">
+            点上方「连接 USB 串口」后，这里会滚动显示<br data-page-node-id="WfNiUbtWWdL8NmW05EEJ4g">
+            从 Uno 收到的每一行原始报文。
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="cn-alert" data-page-node-id="P4FfUG5GQNsArLmGjBtBeZ">
+    <svg viewBox="0 0 24 24" data-page-node-id="Ip3oJ79k8PFkLcR9v0PC7w"><path d="M12 8v5M12 16.5v.5" data-page-node-id="dJjXCQe1H8j2AjHUO0S9Bq"/><circle cx="12" cy="12" r="9" data-page-node-id="WHv74MXRQAo6qmRgCBG03G"/></svg>
+    <div data-page-node-id="iiSJZCvDUuvWPsvYc5ju0z">
+      <b data-page-node-id="clEBhPsRnH92b6HKKHFH6m">D11 收 ESP32 的回传，D12 不用——DFPlayer 单独走 A2 / A3。</b>
+      软串口同一时刻只能监听一个引脚，而且它的 TX 引脚会被强制设成输出。
+      所以 DFPlayer（A3）和 ESP32 回传（D11）必须分成两组，否则会互相把对方拉低。
+      DFPlayer 只发不收，A2 空着就行。
+    </div>
+  </div>
+
+  <!-- ================= 固件 ================= -->
+  <div class="cn-sec-h" data-page-node-id="pHRqjq7D627vN0UAYcahbH">
+    <h2 data-page-node-id="4AN0fv3BQzSSqh7CRxazYX">固件要加的那几行</h2><span data-page-node-id="KQwpSJLfguYbK3ORySOgBW">FIRMWARE SNIPPET</span><div class="line" data-page-node-id="DrQqEYhiVBGue0McsOABG0"></div>
+  </div>
+
+  <section class="cn-panel" data-page-node-id="I3USHWynA5bTHjJLAUhEKu">
+    <div class="cn-code" data-page-node-id="BeUgNoWbx2wDJVfl8GJk6Z">
+      <div class="cn-code-h" data-page-node-id="gPEXP7YYXuUAK0yCgkOrKj">
+        <span data-page-node-id="F4Fn0RsfvyyizYlJsE4K1r">zhitu_uno.ino</span>
+        <button id="btnCopy" data-page-node-id="HIEbSFKhbCMOqKSD1p6nYF">复制</button>
+      </div>
+      <pre id="codeBlock" data-page-node-id="Bj4J5K2JxCvv6oBGm1OsWg"><span class="c" data-page-node-id="UYly37zuEabI156TFiGFsA">// 每 100ms 输出一帧，字段名可换，前端会自动认别名</span>
+<span class="k" data-page-node-id="pak0nNLIoOyGF9VF8RHFRl">void</span> emitFrame() {
+  <span class="k" data-page-node-id="T4ZzhO8l32jcsRlmf1rDXT">float</span> f = readUS(TRIG_F, ECHO_F);   <span class="c" data-page-node-id="cpsxpNKRPfWgLlY8iPwbOT">// 前，cm</span>
+  <span class="k" data-page-node-id="9rfEXmNn1N2SBeBcNOltaL">float</span> l = readUS(TRIG_L, ECHO_L);   <span class="c" data-page-node-id="hkZC9Q07tuawbMHMBTEBAR">// 左，cm</span>
+  <span class="k" data-page-node-id="qt9hWqKC8qJUFVuG0isBM8">float</span> r = readUS(TRIG_R, ECHO_R);   <span class="c" data-page-node-id="6xq6IqcKQ9WInHKEuxcpFx">// 右，cm（不要用 R，R 是横滚角）</span>
+  <span class="k" data-page-node-id="CK2cYESQEqerRPbPTvs66v">float</span> bat = analogRead(A1) * <span class="n" data-page-node-id="3fxEL2ldMMY1UHuKY2Wf2P">2.0</span> / <span class="n" data-page-node-id="qRJ9ejCEj189nCSyTSJCxU">1023.0</span> * <span class="n" data-page-node-id="dYpOFOp168n8XwqoDmU6P6">8.4</span> ... ; <span class="c" data-page-node-id="u0BiGqT6iWKmMNHhzH5EGv">// 分压还原</span>
+
+  Serial.print(<span class="s" data-page-node-id="MEUMib4nquBvmFFpArdK0g">"F="</span>);  Serial.print(f, 1);
+  Serial.print(<span class="s" data-page-node-id="YPYEil6phWkAZk41zSaiEp">",L="</span>); Serial.print(l, 1);
+  Serial.print(<span class="s" data-page-node-id="LWqu1NBTTpW5x5p6zDFCxa">",RT="</span>); Serial.print(r, 1);
+  Serial.print(<span class="s" data-page-node-id="f7CfRINiB8tdYHd0acAWLG">",AX="</span>); Serial.print(ax, 2);
+  Serial.print(<span class="s" data-page-node-id="9tt8wxH3CDmFiYwWpy2poo">",AY="</span>); Serial.print(ay, 2);
+  Serial.print(<span class="s" data-page-node-id="aSlyLUvvIqE0B92PHjMLna">",AZ="</span>); Serial.print(az, 2);
+  Serial.print(<span class="s" data-page-node-id="DURJamK1qYxhWdihRmzmTH">",P="</span>);  Serial.print(pitch, 1);
+  Serial.print(<span class="s" data-page-node-id="4radB1fHKAEiUBIKE36TF5">",R="</span>);  Serial.print(roll, 1);
+  Serial.print(<span class="s">",DN="</span>); Serial.print(hasDown ? <span class="n">1</span> : <span class="n">0</span>);  <span class="c">// 向下探头：没装就别冒充「平坦」</span>
+  Serial.print(<span class="s" data-page-node-id="QHo9mk9HefQg6JGePjBw7g">",LUX="</span>); Serial.print(analogRead(A0));
+  Serial.print(<span class="s" data-page-node-id="1kVwHxYYEt2ScVIO6qsVxy">",BAT="</span>); Serial.print(bat, 1);
+  Serial.print(<span class="s" data-page-node-id="oeVvnYMzrBz8UBaPwqcYI7">",SPO2="</span>); Serial.print(spo2, 1);   <span class="c" data-page-node-id="IMOjjOIhuWBPAnis7kbGHH">// MAX30102 血氧，%</span>
+  Serial.print(<span class="s" data-page-node-id="OC73kt67aU0ThVGHLqf0aa">",HR="</span>);   Serial.print(hr);          <span class="c" data-page-node-id="GFrzMOrPtD9xji0ZEiN3sl">// 心率，次/分</span>
+  Serial.print(<span class="s" data-page-node-id="EI6jxsLPlvZo3jBrCFuPxG">",FALT=0x"</span>); Serial.print(fault, HEX);  <span class="c" data-page-node-id="xcyGMSNoW4FyhnW9UYxDh8">// 故障位：1 超声 / 2 陀螺仪 / 4 血氧</span>
+  Serial.println();   <span class="c" data-page-node-id="ogo8CN795sx3NQZGhehcMa">// 必须换行，前端按行切帧</span>
+}
+
+<span class="k" data-page-node-id="dtf7DsHRhg4uKscBfsGBgy">void</span> loop() {
+  <span class="k" data-page-node-id="Jlb9MzVrDecDv5NCJUjn61">if</span> (millis() - lastEmit &gt;= <span class="n" data-page-node-id="9ar5E9cwIHcuvEwv660aSy">100</span>) {
+    lastEmit = millis();
+    emitFrame();
+  }
+  decide();   <span class="c" data-page-node-id="S33fzUEAEG5sDoET3AAB06">// 原有的避障 / 报警逻辑不动</span>
+}</pre>
+    </div>
+  </section>
+
+  <!-- ================= 排查 ================= -->
+  <div class="cn-sec-h" data-page-node-id="aVDZ4Esamp25pacChKw7sD">
+    <h2 data-page-node-id="XuvoCuFPc6KVvyoJCyTPv1">连不上时按这个查</h2><span data-page-node-id="0BzgGQSY9RjtHki5aecrMK">TROUBLESHOOTING</span><div class="line" data-page-node-id="sgWjHESkbYGXofhhV7CrS8"></div>
+  </div>
+
+  <section class="cn-panel" data-page-node-id="t3pbVIBK5EDGpFAGBnEfeJ">
+    <table class="fix" data-page-node-id="lvLiJnAG0rQ5wd8kyLaSCT">
+      <tbody data-page-node-id="yNr4Q2brvcJzB4Z4ndjYGv">
+        <tr data-page-node-id="xNnX2WldLd5zGyyZ3GZyGO">
+          <td data-page-node-id="8JY2ycAFbNADndmHmVoExn">点按钮没反应，或提示不支持</td>
+          <td data-page-node-id="WLhvBSCKURB5T8S5w9qYHA">浏览器不是 Chromium 内核。<code data-page-node-id="UbruozkUrjM5nDOfaRe9c4">file://</code> 双击打开可以用，但 Firefox / Safari 不行，换 Edge 或 Chrome。</td>
+        </tr>
+        <tr data-page-node-id="11EwCtaCYVGANOqgTcBj7e">
+          <td data-page-node-id="0Qiyl7PB00x8rDdAogH5yb">串口列表里找不到设备</td>
+          <td data-page-node-id="V2VcPhYPouA7OEtkCtxH59">装 CH340 驱动（多数国产 Uno 板用这颗芯片）。装完在设备管理器里能看到 <code data-page-node-id="sk8AukTxEH8DtUBxrJrhxz">USB-SERIAL CH340 (COMx)</code> 才对。</td>
+        </tr>
+        <tr data-page-node-id="KSFs0IzKt8OwippJAbtwfe">
+          <td data-page-node-id="H6uPBCnnqNGPdkE9JezAnU">连上了但一帧都没有</td>
+          <td data-page-node-id="9vozjtJyojTpktXFJGvlnV">Arduino IDE 的「串口监视器」还开着，占用了端口。关掉它再点连接。</td>
+        </tr>
+        <tr data-page-node-id="qhM2EjGV1jxC0UausCGfp8">
+          <td data-page-node-id="jIStirOJgoqTf3qihaxzNT">监视器里全是乱码</td>
+          <td data-page-node-id="B64IFl1HT46HgGpBAvoI5m">波特率不对。<code data-page-node-id="k5g8DyLS3EWwOiqKPDaHEv">Serial.begin(115200)</code> 必须和页面上选的一致；如果改过就点连接时选同一个。</td>
+        </tr>
+        <tr data-page-node-id="Awbk4ppLmHuTDEC2RQrhoh">
+          <td data-page-node-id="ibUowGEhfr5OAj1XUOMrWQ">能收到行，但读数全是 0</td>
+          <td data-page-node-id="EkNM1COESAJC8rrspQCxsk">字段名对不上。前端认 <code data-page-node-id="0tzf7aXou9jP8I8k937V4W">F/L/D/AX/AY/AZ/P/R/LUX/BAT/SPO2/HR/FALT</code>，也认 <code data-page-node-id="h0cUXH5K8eJ8fd55DRG84y">front/left/down</code>，检查拼写。</td>
+        </tr>
+        <tr data-page-node-id="MdYSvGgdoZwfDwEiDqopkc">
+          <td data-page-node-id="oAcv4522VzlnHFoy7AxXVE">接上后 Uno 像重启了</td>
+          <td data-page-node-id="EETTsBSio2bW6AeWGZlRzm">正常。打开串口会把 DTR 拉低触发复位，板子要跑 2 秒 bootloader。前端已屏蔽这段时间的乱码。</td>
+        </tr>
+        <tr data-page-node-id="WswQuVYRuCDGC0usCsKUc4">
+          <td data-page-node-id="OMxXBUBFr1w4WOcYfsbr3T">WiFi 连不上</td>
+          <td data-page-node-id="nFwscSdLjd1SoSiio26yc6">ESP32 默认热点模式 IP 是 <code data-page-node-id="ZaOgRPw9lwfYVi1YFylrqD">192.168.4.1</code>，电脑要先连上它的热点；路由器模式下换成它分到的内网 IP。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ================= 手机上用 ================= -->
+  <div class="cn-sec-h" data-page-node-id="ZyvLRLYd4AHCJA6FtPep0O">
+    <h2 data-page-node-id="Bl7Fygg9psg015xOl6T0qP">三个角色，三块界面</h2><span data-page-node-id="ZZHAsFF6BDL2tvpkXvKvfs">THREE ROLES</span><div class="line" data-page-node-id="Qo6kSCftMkc3BmdtgaieUK"></div>
+  </div>
+
+  <section class="cn-panel" data-page-node-id="7fUVXEWDrPAGfuoa3cM0So">
+    <table class="roles" data-page-node-id="160xAl94KFMaTonYlhNUy2">
+      <thead data-page-node-id="2CAGcqki650gr3zzVlpUfV"><tr data-page-node-id="aGTp5kIU0F6SuOtpAfqM0F"><th data-page-node-id="hWsyKVzHwSDWObQKHU916k">界面</th><th data-page-node-id="qFfdS0BBtejXCXFmBgHDOU">给谁用</th><th data-page-node-id="b45PzMbwJIGtYoSHmHNAIj">放什么</th><th data-page-node-id="1Tdq6fgJ4ZEzmXkKxvsBPn">入口</th></tr></thead>
+      <tbody data-page-node-id="1NGesz8RIBkMsVt7f91shK">
+        <tr data-page-node-id="MKbK2uPbBAMZTNjPvA7H7v">
+          <td data-page-node-id="TatjhPov5z5cYhiWaOc3Ql">用户端</td>
+          <td data-page-node-id="CDvWGTI4b9ajZQVMtRAOq3">视障使用者</td>
+          <td data-page-node-id="oJL5QwcHOZCWShvHC9M4TM">连接、状态播报、传感器读数、紧急求助、设置。全部是普通按钮，只用读屏的滑动与双击。</td>
+          <td data-page-node-id="TYCIuHhWjqzkGJ9oefb3gJ"><code data-page-node-id="QmosTUJ5gMwonZnJuBwdEI">user.html</code></td>
+        </tr>
+        <tr data-page-node-id="QfxM353sUHDrkKt4qSmJud">
+          <td data-page-node-id="YB7gFDboaJ4hBIuXxovxRr">家属端</td>
+          <td data-page-node-id="sxMfQaY7QR8ltXqp2zWe5w">家属 / 照护人</td>
+          <td data-page-node-id="tAUOxUgNy0NZsCIJqEIYfq">位置、在线状态、血氧心率、事件记录、推送开关。不能控制硬件，也看不到摄像头画面。</td>
+          <td data-page-node-id="aAbOXdCxC5MceEVFqgHp3P"><code data-page-node-id="jvcPZuEJKy4j2aOQgDaqAC">guardian.html</code></td>
+        </tr>
+        <tr data-page-node-id="aEGzRZpsQFljHPrEHJjlkc">
+          <td data-page-node-id="G4q9KwCqtfeKzMAkMjGdwW">开发者端</td>
+          <td data-page-node-id="glqJekV4IxiT0P4mbdTDCB">调试与维护</td>
+          <td data-page-node-id="HMqLCJDM9Q3MOx4ed090ij">原始帧流、传感器诊断、阈值下发、故障注入、日志导出。默认隐藏。</td>
+          <td data-page-node-id="sIAQ5TQTlBHirC0DLrtJQK"><code data-page-node-id="oJPqwU0YpEBQhNmJaR5MUY">dev.html</code> · 演示口令 <code data-page-node-id="Va1iaWw26owKxDWmPGCgdx">zhitu2026</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="cn-note" data-page-node-id="h569MthguxODtjWtxylnWs">
+      用户端和家属端是两个独立文件，不是同一个界面里的两个标签页。
+      原因是：家属模块的控件会明显拉长读屏遍历路径，把「紧急求助」推得更远。
+      开发者口令目前写在前端，只用于演示隔离；正式上线必须换成后端鉴权。
+    </p>
+  </section>
+
+  <div class="cn-sec-h" data-page-node-id="ODjZeBHxUmEELxhEfEAYRH">
+    <h2 data-page-node-id="YbkonEZh8SGV1vbgvV4wG7">手机上真正用起来</h2><span data-page-node-id="w2xX5ISpKvdvbJKK3GD45k">ON DEVICE</span><div class="line" data-page-node-id="ufk0HSk2cW4TEYhYQ8kNDm"></div>
+  </div>
+
+  <section class="cn-panel" data-page-node-id="pOyb850EBOTThpadsmh9Bw">
+    <table class="fix" data-page-node-id="td9chpiFH1rqTUe5RnqyHE">
+      <tbody data-page-node-id="WvHCeNbdSdjKX8HWJML4R9">
+        <tr data-page-node-id="YPjWa90WNIiDypbOdoo5Bp">
+          <td data-page-node-id="RhGUUalFGtXaB907iffHW9">把页面放到手机上</td>
+          <td data-page-node-id="lBQHK877VUoRooIbgWUHtF">
+            手机浏览器打不开电脑上的 <code data-page-node-id="CnnDSfJE1YlDgsAIIiKlI5">file://</code>。两种办法：
+            <br data-page-node-id="vglHAqPcDYPKIdPvY22y5N">① 同一 WiFi 下，在 <code data-page-node-id="70UEZS9JcfBi2xWzp6WfR4">zhitu/</code> 目录执行 <code data-page-node-id="ttcThbSfAQCiwnJVgCeFCs">python -m http.server 8000</code>，
+            手机访问 <code data-page-node-id="4OFBovzud3wXym6UXI5jrC">http://电脑局域网IP:8000/user.html</code>；
+            <br data-page-node-id="abEVsHB2xtgleoLDGc5IqF">② 直接发布成在线链接，扫二维码打开。
+          </td>
+        </tr>
+        <tr data-page-node-id="h0zuD5fk67PadwyqalVlzw">
+          <td data-page-node-id="tx02C3CZ0bXQCM3GSpHIox">像 App 一样用</td>
+          <td data-page-node-id="T3UzwkF19OuHbEii2en4K0">
+            手机浏览器菜单里选「添加到主屏幕」。之后从桌面图标进入，全屏无地址栏。
+            Android Chrome 还会按 PWA 方式缓存，断网也能打开。
+          </td>
+        </tr>
+        <tr data-page-node-id="mENeDHVKePxFw1RHjLOQ1V">
+          <td data-page-node-id="YUtKLVXUQ3eWd4zx3huDER">打开屏幕阅读器</td>
+          <td data-page-node-id="JFgRkAnZMKotVeUeNnVnIg">
+            Android：设置 → 无障碍 → TalkBack。<br data-page-node-id="lWWil8xQlNnESXsysyLyi3">
+            iPhone：设置 → 辅助功能 → 旁白（VoiceOver）。<br data-page-node-id="Td4PeelvUleULp3lfemYCD">
+            然后在页面「设置 → 语音与播报」里把<b data-page-node-id="V5FbGl8rjyJ7ChfITZjaNP">读屏模式</b>打开，避免同一句话被念两遍。
+          </td>
+        </tr>
+        <tr data-page-node-id="a6RWSgrXwRhGDBAd6TLD63">
+          <td data-page-node-id="a4Gq8SBQNGoZvg55IzECEh">第一下点了没声音</td>
+          <td data-page-node-id="UOfWSscr2d10qbk4Be2z4d">
+            手机浏览器规定语音必须在用户操作之后才能播放。点一下页面任意位置就能解锁，
+            之后的状态播报都会正常出声。
+          </td>
+        </tr>
+        <tr data-page-node-id="5c5JxcCbMPEI33zXpqBp7P">
+          <td data-page-node-id="xJL7CJeo8LqtE5tFLHW6ir">走路时想听当前状态</td>
+          <td data-page-node-id="690FeGD8YRmqoLPAwdUn3f">
+            状态卡片会随障碍自动播报，不需要操作。<br data-page-node-id="9uYrY3rHSrzTZTBaqbidl4">
+            想主动听一遍时，向下滑动找到「<b data-page-node-id="vFfsGm4PPpIK7iYJwGrQcZ">朗读当前状态</b>」按钮，双击即可。
+            这个按钮在状态页顶部，是页面里的第二个可聚焦元素，不需要记住任何手势。
+          </td>
+        </tr>
+        <tr data-page-node-id="w9Cx8ijl0SAu9Krwvl1GAU">
+          <td data-page-node-id="uKC4TWuBmiTdCSbbMDpM4j">紧急求助</td>
+          <td data-page-node-id="fCUbZvzUpEUdnFvcPAapO8">
+            屏幕下方的「<b data-page-node-id="kST5pfOQlmep39VUOJDc0r">紧急求助</b>」按一下就会发送，发送后有 <b data-page-node-id="EXcPMeKvciVEKZHlLsgTX6">10 秒撤销</b>窗口，按钮就在下方。
+            接外接键盘时，<code data-page-node-id="kKAXFf8l7qdlZj6Bkjf2gi">Alt + S</code> 可直接求助，<code data-page-node-id="MZO0nw0nt0RbDmR5H4jC3x">Alt + R</code> 朗读状态；手机用户不需要记这些。
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/ble.js"></script>
+<script src="assets/js/link.js"></script>
+<script src="assets/js/connect.js"></script>
+</body>
+</html>

@@ -19,9 +19,19 @@ from datetime import datetime
 import cv2
 import numpy as np
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI(title="知途识别服务")
+
+# 允许网页跨域访问（网页可能部署在别的端口或域名）
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # ---------- 模型（可选） ----------
 MODEL = None
@@ -173,6 +183,11 @@ setInterval(poll, 800);
 </html>
 """
 
+
+# 挂载网页目录（存在才挂，不存在不影响服务）
+if os.path.isdir("web"):
+    app.mount("/web", StaticFiles(directory="web", html=True), name="web")
+    print("[网页] 已挂载 http://0.0.0.0:8001/web/")
 
 if __name__ == "__main__":
     import uvicorn

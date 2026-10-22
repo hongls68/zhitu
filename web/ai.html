@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 视觉识别 — 知途</title>
+<style>
+  :root{
+    --bg:#141412; --card:#1e1e1b; --line:#2e2e2a;
+    --text:#f0efe8; --dim:#8a8880; --amber:#EF9F27;
+    --person:#EF9F27; --vehicle:#85B7EB; --light:#E24B4A; --none:#5F5E5A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text); min-height:100vh;
+    font-family:-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
+    display:flex; flex-direction:column; align-items:center;
+    padding:24px 20px 40px;
+  }
+  .top{width:100%;max-width:520px;display:flex;align-items:center;gap:12px;margin-bottom:32px}
+  .back{color:var(--dim);text-decoration:none;font-size:14px;display:flex;align-items:center;gap:6px}
+  .back:hover{color:var(--text)}
+  .title{font-size:15px;letter-spacing:2px;color:var(--dim);margin-left:auto}
+
+  .stage{width:100%;max-width:520px;text-align:center;padding:40px 0 32px}
+  .hint{font-size:13px;color:var(--dim);letter-spacing:3px;margin-bottom:20px}
+  .big{font-size:120px;font-weight:700;line-height:1;transition:color .2s}
+  .name{font-size:26px;margin-top:20px;color:#d3d1c7;min-height:34px}
+  .conf{margin-top:14px;font-size:15px;color:var(--dim)}
+
+  .stats{
+    width:100%;max-width:520px;display:grid;grid-template-columns:repeat(3,1fr);
+    gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;
+    overflow:hidden;margin-top:8px;
+  }
+  .stat{background:var(--card);padding:16px 12px;text-align:center}
+  .stat .k{font-size:11px;color:var(--dim);letter-spacing:1px;margin-bottom:6px}
+  .stat .v{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+
+  .status{
+    margin-top:28px;font-size:13px;color:var(--dim);
+    display:flex;align-items:center;gap:8px;justify-content:center;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:#5F5E5A}
+  .dot.on{background:#3B6D11;box-shadow:0 0 8px #3B6D11}
+  .dot.err{background:#E24B4A}
+
+  .note{
+    margin-top:32px;max-width:520px;font-size:12.5px;line-height:1.9;
+    color:var(--dim);border-top:1px solid var(--line);padding-top:20px;
+  }
+  .note b{color:#b8b6ad;font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="back" href="index.html">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M19 12H6M11 6l-6 6 6 6"/></svg>
+    返回
+  </a>
+  <span class="title">AI 视觉识别</span>
+</div>
+
+<div class="stage">
+  <div class="hint">服务器实时结果</div>
+  <div class="big" id="big" style="color:var(--none)">—</div>
+  <div class="name" id="name">等待数据</div>
+  <div class="conf" id="conf"></div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="k">置信度</div><div class="v" id="s-conf">—</div></div>
+  <div class="stat"><div class="k">推理耗时</div><div class="v" id="s-ms">—</div></div>
+  <div class="stat"><div class="k">累计张数</div><div class="v" id="s-count">—</div></div>
+</div>
+
+<div class="status">
+  <span class="dot" id="dot"></span>
+  <span id="status">连接中…</span>
+</div>
+
+<div class="note">
+  <b>说明</b>：ESP32-CAM 每 1.5 秒拍一张，上传到服务器由 YOLOv8n 识别，
+  结果同时通过软串口发给拐杖（蜂鸣提示）。
+  <br><br>
+  <b>识别延迟约 0.5–1 秒，不参与避障决策。</b>避障永远由拐杖本地的三路超声波负责，
+  断网也能用。
+  <br><br>
+  <b>能认什么</b>：人 / 车 / 红绿灯（COCO 预训练模型的类别）。
+  墙、门、台阶不在 COCO 里，认不了。
+</div>
+
+<script>
+// 服务器地址：网页和服务器同机时用相对路径，跨机时填完整地址
+const API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+  ? 'http://10.1.88.112:8001'
+  : (location.port === '8001' ? '' : 'http://10.1.88.112:8001');
+
+const ICON = { P: '人', V: '车', L: '灯', N: '—' };
+const COLOR = { P: 'var(--person)', V: 'var(--vehicle)', L: 'var(--light)', N: 'var(--none)' };
+
+let failCount = 0;
+
+async function poll() {
+  try {
+    const r = await fetch(API + '/latest', { cache: 'no-store' });
+    const d = await r.json();
+
+    const big = document.getElementById('big');
+    big.textContent = ICON[d.code] || '—';
+    big.style.color = COLOR[d.code] || 'var(--none)';
+
+    document.getElementById('name').textContent = d.label || '—';
+    document.getElementById('conf').textContent =
+      d.conf > 0 ? `置信度 ${(d.conf * 100).toFixed(0)}%` : '';
+
+    document.getElementById('s-conf').textContent =
+      d.conf > 0 ? (d.conf * 100).toFixed(0) + '%' : '—';
+    document.getElementById('s-ms').textContent = d.ms ? d.ms + 'ms' : '—';
+    document.getElementById('s-count').textContent = d.count ?? '—';
+
+    document.getElementById('dot').className = 'dot on';
+    document.getElementById('status').textContent =
+      `${d.model || '模型'} · 最后更新 ${d.time || '—'}`;
+    failCount = 0;
+  } catch (e) {
+    failCount++;
+    document.getElementById('dot').className = 'dot err';
+    document.getElementById('status').textContent =
+      failCount > 2 ? '连不上服务器 ' + API : '重试中…';
+  }
+}
+
+poll();
+setInterval(poll, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="YofEvK003AQQttyzDyTqiw">
+<head data-page-node-id="GxCm2CaHrwJ3ST6AzslQnN">
+<meta charset="UTF-8" data-page-node-id="bzhiQCiZZBPweOogMLMTit">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-page-node-id="BuhrsQ7FDkiJJ5Xm4ShnVE">
+<meta name="theme-color" content="#F7F6F3" data-page-node-id="Y0ZAFjxmIRCnQYzJzvpJ1U">
+<title>知途 · 用户端</title>
+<link rel="stylesheet" href="assets/css/base.css" data-page-node-id="MMPHqu2T04IjVfxqU1z0nb">
+<link rel="stylesheet" href="assets/css/user.css" data-page-node-id="fwks1h95VpvdRGgBJ7HVfR">
+</head>
+<body class="uapp" data-page-node-id="xGizk16Psuf7H67vrY9iCZ">
+
+<a class="skip" href="#uMain" data-page-node-id="4FFboGjP8EmE1qAqDUE3lx">跳到主要内容</a>
+
+<!-- 读屏播报通道：危险走 assertive，普通提示走 polite -->
+<div id="live-assertive" class="sr-only" aria-live="assertive" aria-atomic="true" role="alert" data-page-node-id="F9mU7DhRxzFgQWpfkp3rFa"></div>
+<div id="live-polite" class="sr-only" aria-live="polite" aria-atomic="true" role="status" data-page-node-id="dBEvQAtM2ixcqW9dt5TysL"></div>
+
+<div class="stage" data-page-node-id="tLUbp9zdpeaLpw46aeQBQ7">
+  <a class="back-link" href="index.html" data-page-node-id="a5CVZEAy30Hk4XIJ8rHfo9">← 返回</a>
+
+  <div class="phone" data-page-node-id="BbtKiDZK6oeD7WPzSn8EGA">
+    <div class="phone-notch" data-page-node-id="AgISaZBiC8gSo6OrDaa9HE"></div>
+    <div class="screen" id="screen" data-page-node-id="XhPUaWyG5EHDs6Orbg2xsI">
+
+      <!-- ============ 顶栏（纯信息，不可聚焦，不打断焦点顺序） ============ -->
+      <header class="u-top" data-page-node-id="zGBAwsNp3Bqup0onjQBOAM">
+        <div class="u-brand" data-page-node-id="a8VNqPz4bLxbjPltcD14Te">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" data-page-node-id="VY8GJEPoQZ95VEvIKS1hgJ">
+            <path d="M11 3.5a1.6 1.6 0 1 1 3.2 0v1.2h.8A1.6 1.6 0 0 1 16.6 6.3v1.2H9.4V6.3A1.6 1.6 0 0 1 11 4.7z" fill="currentColor" data-page-node-id="2sG1nQf7JdidN5HLQ8li79"/>
+            <path d="M12.6 8.6v11.2a1.4 1.4 0 0 1-2.8 0V8.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" data-page-node-id="79dqDCBcwwv8stknU3ndQY"/>
+          </svg>
+          <span data-page-node-id="5vtOcExLy6aztgEYRYS1vz">知途</span>
+        </div>
+        <div class="u-bat" role="img" aria-label="导盲杖电量" data-page-node-id="cWswy4zmNfLMB3DWgUNTT5">
+          <div class="bat-shell" data-page-node-id="CWeiNZzKxnwjdDCXsFzSjt"><i id="batFill" style="width:87%" data-page-node-id="SJAD9VkJtJu9xB9nMlcAeG"></i></div>
+          <span id="batTxt" data-page-node-id="ZWQBTso8j7PSz7QeqOdY46">87%</span>
+        </div>
+      </header>
+
+      <main class="u-main" id="uMain" tabindex="-1" data-page-node-id="AnAcbIbVDNF8pYAaOg4viT">
+        <h1 class="sr-only" data-page-node-id="Onh7csIsINs4NWXC1qugXN">知途导盲杖 用户端</h1>
+
+        <!-- ================= 状态 ================= -->
+        <section class="view is-active" data-view="guard" aria-label="状态" data-page-node-id="88CBLKHJWDmKLKnH8R0AHg">
+
+          <!-- 焦点顺序第一位：连接设备 -->
+          <button class="dev-card" id="deviceCard" data-mode="sim"
+                  aria-label="连接导盲杖，当前未连接" data-page-node-id="4qoL2URPFz5rvWnTW3Gub6">
+            <span class="dc-ico" aria-hidden="true" data-page-node-id="6qqqXbWpOPnmpGdruiCbOv">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" data-page-node-id="4y3Q0I5kWdVwD3q4KxFps0">
+                <path d="M8.5 3v5.2L4.8 15a3 3 0 0 0 2.7 4.3h9a3 3 0 0 0 2.7-4.3l-3.7-6.8V3" data-page-node-id="hpJzosgjAIgK7PHzhbjN4z"/>
+                <path d="M7 3h10" data-page-node-id="HLy0xOKDrKuvawQMrO4bls"/><path d="M9.6 13.4h4.8" data-page-node-id="rFATcy1ddNVvsJkf5FrwsO"/>
+              </svg>
+            </span>
+            <span class="dc-txt" data-page-node-id="8N11z1z5jSMY05DoHOkDdz">
+              <b id="devCardTitle" data-page-node-id="3bvTcsekSlcjtvlf9P5IHI">连接导盲杖</b>
+              <span id="devCardSub" aria-hidden="true" data-page-node-id="IX84zrzFHhECywcDkFuH0W">点按开始扫描</span>
+            </span>
+            <span class="dc-state" id="devCardState" aria-hidden="true" data-page-node-id="fJd5xlkdR6nSYGU15obSej">未连接</span>
+          </button>
+
+          <div class="status-hero" id="statusHero" data-state="safe" tabindex="0" role="group"
+               aria-label="当前状态" aria-describedby="shTitle shSub" data-page-node-id="fuVOTOA1idzCvDI2fr8GeI">
+            <div class="sh-in" data-page-node-id="5jf1V4Cifb0KGwGMsjgHzC">
+              <div class="sh-label" aria-hidden="true" data-page-node-id="NUe7KRquijTESBktrHySSJ">当前状态</div>
+              <div class="sh-title" id="shTitle" data-page-node-id="YNu0EX5w5gqIolPeHWGvtR">安全通行</div>
+              <div class="sh-sub" id="shSub" data-page-node-id="8Klvp6B4Eoom2G30rwyN3Y">正前方 1.6 米内没有障碍</div>
+            </div>
+          </div>
+
+          <button class="speak-btn" id="speakBtn" aria-keyshortcuts="Alt+R" data-page-node-id="juSrlRB0AQXRWRMosyLPLB">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" data-page-node-id="1AGD0aBzf6gXQD7mkYccTm">
+              <path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z" data-page-node-id="UcM7LrcXFPUAsOI4RULI7L"/><path d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8" data-page-node-id="MGrMsEsjwclwaIS9V0cBej"/>
+            </svg>
+            <span data-page-node-id="tCRyUdaDTLxv0oE3nrW3Y0">朗读当前状态</span>
+            <span class="eq" id="eq" hidden aria-hidden="true" data-page-node-id="5T4oKGImvBECFtmslg7Cqt"><i data-page-node-id="SOXdfFwJFL9jRFnhvIsgKE"></i><i data-page-node-id="bC3HVDafiXC5k59Gnn9hxf"></i><i data-page-node-id="gLzPKZbIzgwhXaA6lzqFZ4"></i><i data-page-node-id="xX3oENKzqxjcsBU21xcQux"></i></span>
+          </button>
+
+          <!-- 陪伴入口：与「朗读状态」同级，不打断 连接 → 状态 → 求助 的主线。
+               危险来临时这里会被强制让位，见 user.js 的 safetyYield() -->
+          <button class="talk-btn" id="talkBtn" data-st="off" aria-describedby="talkHint" data-page-node-id="xT9aLp2QwVr7nKd4mBsCgH">
+            <span class="tb-ico" aria-hidden="true" data-page-node-id="kR3dYq8VnTz5WbL1cXfUoA">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" data-page-node-id="pL6wZc4HnQm8YtV2sDgEjR">
+                <path d="M5 10v4a7 7 0 0 0 14 0v-4" data-page-node-id="bN2qXk7WmTz9YvL4cJrFhS"/>
+                <rect x="3" y="9.2" width="3" height="5.6" rx="1.5" data-page-node-id="dF5vBm3KnQw8ZtY1sLpCgX"/>
+                <rect x="18" y="9.2" width="3" height="5.6" rx="1.5" data-page-node-id="hJ7nCz2PqVx5WbM9kRtDoE"/>
+                <path d="M12 21v1.5" data-page-node-id="mK4sVg8XnQz3TyL6rWpFbC"/>
+              </svg>
+            </span>
+            <span class="tb-txt" data-page-node-id="tQ8mZr3VnKx7WbL2cJfAoP">
+              <b id="talkTitle" data-page-node-id="wY5nKp9QmTz2XvL7cRfBsD">和小杖说话</b>
+              <em id="talkSub" data-page-node-id="zX3rVq6NmKb8WtL1cJpFgA">按一下就能用</em>
+            </span>
+            <span class="tb-state" id="talkState" aria-hidden="true" data-page-node-id="nB9wCk4XmRz6VtL3cJfQpD">未开启</span>
+          </button>
+          <p class="talk-hint" id="talkHint" data-page-node-id="vC7mXq2NkTw9YbL5cRfJpA">危险提醒永远优先于聊天</p>
+
+          <!-- 读数：文字为主通道，条形图仅作视觉呈现 -->
+          <h2 class="sec-title" id="hRead" data-page-node-id="dJmQ0gohycJnPG89K31RoR">传感器读数</h2>
+          <ul class="read-list" aria-labelledby="hRead" data-page-node-id="CpJrdXewkxkc2JXGTvErHT">
+            <li data-page-node-id="FAZjWbemh3ebBMAi7R1yOP"><span data-page-node-id="1H3P3TeMh1WV7cbmgFhEa0">正前方</span><b id="rdFront" data-page-node-id="pkeEChVJJuwdALZbL3CRQj">1.6 米</b></li>
+            <li data-page-node-id="Dy7oliGZxb9u8qA0yFiyNI"><span data-page-node-id="bpSR5HFaiVG1GskWJE9IFO">左前方</span><b id="rdLeft" data-page-node-id="rhiIWFCh5PU2EAw0Nm8DFE">1.2 米</b></li>
+            <li data-page-node-id="Rb9kQx2NvTz7LmW4cHsJdA"><span data-page-node-id="8Yq3LxVbNfR2sKp6dWtZmC">右前方</span><b id="rdRight" data-page-node-id="5nJvPq7XtLw9MkR3bGzYhD">1.3 米</b></li>
+            <li data-page-node-id="Si7xQgOot1GrjRIE6aq67E"><span data-page-node-id="2xL5cuDMwb2jURFXcf4ZVw">地面</span><b id="rdDown" data-page-node-id="SlJFwuMxBVAdHJ8B0Om9KW">平坦</b></li>
+            <li data-page-node-id="mWUSHGWHPFBxcHMfy5YvJ9"><span data-page-node-id="1HLsb8g6AzEGdXT5XK4ewo">杖身倾斜</span><b id="rdTilt" data-page-node-id="q4dDIU0Alqw749bPOoUSrX">3 度</b></li>
+            <li data-page-node-id="msCjXbDz1XaYcTWrZq0sxy"><span data-page-node-id="6fVEA1roQXf6UTXnlgvR9a">血氧</span><b id="rdSpo2" data-page-node-id="BY6Bl8C6zU7F74OtH5No2n">97%</b></li>
+            <li data-page-node-id="U3gas8AG99XSJpqF0CpDbf"><span data-page-node-id="AvZ4avBntkeVlygU44whQh">心率</span><b id="rdHr" data-page-node-id="QWNLGXHvO4adUZ0Rtye1ni">74 次每分</b></li>
+            <li data-page-node-id="mhBziIELw1AAc5R7xOALC0"><span data-page-node-id="O1sYsITsLiKlYAPAMbff5f">环境光</span><b id="rdLux" data-page-node-id="sL8OnyE6kDQjvQx0cqp74u">明亮</b></li>
+            <li data-page-node-id="zKFP9Qybp6hsscttk7MMqR"><span data-page-node-id="c7dMTJk42ORJ2rYeM7INWZ">电量</span><b id="rdBat" data-page-node-id="O5PhyLR8Cg8qkLRPRGSC0b">87%</b></li>
+          </ul>
+          <div class="fault-box" id="faultBox" role="status" hidden data-page-node-id="oXhnLvaCYEhGXzcLB8t4N9"></div>
+
+          <!-- 紧急求助已移到常驻底栏（见页面底部 tabbar 第 4 格）。
+               理由：原位置在滚动容器第 1004px 处，盲人要滚一屏半才摸得到。
+               紧急功能必须永远在手指可及的地方，所以放在固定栏里。 -->
+
+          <div class="today-row" aria-label="今日统计" data-page-node-id="mnrEIFnMPt5MjKCJxNF3if">
+            <div data-page-node-id="KBTHwWOisThn3nCwmLqvzR"><b id="tWalk" data-page-node-id="9A6wNTUKAQYuXVP58GoRRl">42</b><span data-page-node-id="bTzkG5sDf4QQ4UQfb0pbJy">今日出行(分)</span></div>
+            <div data-page-node-id="TaZy3sYrSkMOW0U2xa4gsZ"><b id="tAvoid" data-page-node-id="9Y7BjRJ4J2zWIWrKxU920f">17</b><span data-page-node-id="UqlZwneoQ6DaG0WjHRmp5w">避障提示</span></div>
+            <div data-page-node-id="YTHTCuPB7Oo0E5vApYMO9M"><b id="tFall" data-page-node-id="InaLY4vnyGcKSBHijWtM04">0</b><span data-page-node-id="bCTqRZ7MPHQXLBPJYdNFcF">跌倒事件</span></div>
+          </div>
+
+          <div class="dev-line" data-page-node-id="ADvRlHCHLpRmmcM8i0Y1mp">
+            <span data-page-node-id="noIvcTEPJqC1X09bAZNFuv">知途 ZT-01</span><i data-page-node-id="eKi4GvnK4rvToXmmGQiFee"></i>
+            <span id="devBatLine" data-page-node-id="Cupgh1vFNaXV3bClr2O9Gd">电量 87%</span><i data-page-node-id="DAJJK6BrpSW0i88fRWcAiI"></i>
+            <span data-page-node-id="sgMEI94u0hgl29pv7P4pOD">固件 v0.4.1</span>
+          </div>
+        </section>
+
+        <!-- ================= 出行 ================= -->
+        <section class="view" data-view="trip" aria-label="出行" data-page-node-id="KWbEtazlAFVcwwhq68lj43">
+          <h2 class="v-title" data-page-node-id="9YIuEYAwcMLSA2ChaXAunS">正在出行</h2>
+          <p class="v-sub" id="tripSub" data-page-node-id="AjIhJQT3FFCpAJJwpYm9zO">已行走 12 分钟 · 距家 340 米</p>
+
+          <div class="map-card" data-page-node-id="VbB5e9hjgiENEuDZhGDuMB">
+            <div class="map-grid" aria-hidden="true" data-page-node-id="EsslP0COKf6zWExPNlMKBy"></div>
+            <svg class="map-svg" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true" data-page-node-id="bg6VDsRAaOBNBa94uuNMbt">
+              <path d="M16 158 L16 124 Q16 112 30 112 L88 112 L88 76 Q88 64 102 64 L198 64 L198 44 Q198 34 210 34 L302 34"
+                    stroke="#EDE7DF" stroke-width="10" fill="none" stroke-linecap="round" data-page-node-id="Et59F2dV9h65N7D1y3xpbj"/>
+              <path d="M16 158 L16 124 Q16 112 30 112 L88 112 L88 76 Q88 64 102 64 L198 64 L198 44 Q198 34 210 34 L302 34"
+                    stroke="#B4562E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="5 7" data-page-node-id="0yOxHylJFDoGy56KQjYsbd"/>
+              <circle cx="16" cy="158" r="4.5" fill="#161615" data-page-node-id="GvEmwixN1oC8kamCGyUG5Z"/>
+              <circle cx="302" cy="34" r="5" fill="#B4562E" data-page-node-id="xpLFZsm8BX2CjcdDcUWgDa"/>
+            </svg>
+            <div class="map-badge" data-page-node-id="07H2SuYLl8o3XcxbfrQkT5"><i aria-hidden="true" data-page-node-id="P02gGsDhzhkMOVjfDBkiRr"></i>定位正常</div>
+            <div class="map-foot" data-page-node-id="54aNKY82AJAPXN48tgDcWH">
+              <span data-page-node-id="nblksviu01kAp3vpoAkSVU">沿人行道向北</span>
+              <b data-page-node-id="3p2FQLSFZcnEwOIf6rpBL7">340 m</b>
+            </div>
+          </div>
+
+          <div class="trip-stats" aria-label="本次出行统计" data-page-node-id="KXv4NTvyQB3Y9jHRMML3zf">
+            <div data-page-node-id="xicPyb5NJStUTrcLhZaixE"><b data-page-node-id="cr00R6Ys4EsE8Vpa6IXrH9">12<em data-page-node-id="Iqd8GvU8pJJHB9XpCkScL9">分</em></b><span data-page-node-id="gkKsmssHHawdScHGrUVFQI">本次时长</span></div>
+            <div data-page-node-id="1oRDDq1wB1oviGynlb7Nlo"><b data-page-node-id="pT3ZT1Fa0WVU0qx21Q3HT4">340<em data-page-node-id="tZvG3GbCKq4qBp7sofH09m">米</em></b><span data-page-node-id="oKiVAFdFCCPRMGq0bolZnz">距目的地</span></div>
+            <div data-page-node-id="7ldBzONeM2f7UX2N1wIXhz"><b data-page-node-id="99tySkkipTaqGrusBDV8b6">6<em data-page-node-id="hKU80IKIs1j5hk13IyislI">次</em></b><span data-page-node-id="o1zJUXaN6CY06VO7TSpwZf">避障</span></div>
+          </div>
+
+          <h2 class="sec-title" id="hFeed" data-page-node-id="2into4F1sgrNfGSOzeZlYW">最近提示</h2>
+          <div class="voice-feed" id="voiceFeed" aria-labelledby="hFeed" data-page-node-id="sejABwbN3vCpfN29m0qtKx"></div>
+
+          <div class="night-tip" id="nightTip" hidden role="status" data-page-node-id="1v6AqiM760eBSDK4WXZL0h">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" data-page-node-id="ZwrXrUYDC8fbHgnKm4p05Z">
+              <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" data-page-node-id="Qa1UxUSREtRK9TZ0Qi9KjB"/>
+            </svg>
+            环境较暗，警示灯已自动开启
+          </div>
+        </section>
+
+        <!-- ================= 设置 ================= -->
+        <section class="view" data-view="me" aria-label="设置" data-page-node-id="gaovlTfBE8LkYLVqQe2sb5">
+          <h2 class="v-title" data-page-node-id="908WEl2D0kaBSx11LeN4dc">设置</h2>
+          <p class="v-sub" data-page-node-id="9CVKj92Q0csCHMz8ODsgiU">默认参数已调好，不改也能正常使用</p>
+
+          <!-- 预警参数 -->
+          <div class="grp" role="group" aria-labelledby="gAlert" data-page-node-id="bNO04ZBUGcOBcxLzlLiudR">
+            <h3 class="grp-h" id="gAlert" data-page-node-id="6eiI84xBbNqZNXNpFEDArT">预警参数</h3>
+            <div class="set-group" data-page-node-id="xWwO4uB40TGGpXKZhRapF3">
+              <div class="set set-col" data-page-node-id="5x1y3hETsQoSGpUMdHtym8">
+                <div class="s-txt" data-page-node-id="Vn4rPNESBbd7H9gj0HoVdZ"><b id="thrLbl" data-page-node-id="kA59l3vFgk32v973dVJ0g1">提醒距离</b><span id="thrLabel" data-page-node-id="iwLVRRiRyj6bUTdScHuBT1">标准 · 前方 75 厘米开始提醒</span></div>
+                <div class="seg seg-sm" id="thrSeg" role="group" aria-labelledby="thrLbl" data-page-node-id="dzpWWeyiGS5Dof7nVcSjw6">
+                  <button data-thr="45" aria-pressed="false" data-page-node-id="nQGqskiJ6iveWSuipJRFeh">近</button>
+                  <button data-thr="75" class="is-on" aria-pressed="true" data-page-node-id="zYWGq4MkzNxdzusnBBy0Xe">标准</button>
+                  <button data-thr="120" aria-pressed="false" data-page-node-id="IqWAm1D7c5sIHH8FTJ8oLm">远</button>
+                </div>
+              </div>
+              <div class="set" data-page-node-id="9D6g3FAsszwwpGVeIFMSd1">
+                <div class="s-txt" data-page-node-id="aLDsVIxctIj63kEYWMvBPj"><b id="fallLbl" data-page-node-id="jEAwGcf6Sngvyop31lP5St">跌倒自动报警</b><span data-page-node-id="wIT8Z3g9KacopkOAh6yd0K">3 秒内没取消就呼叫联系人</span></div>
+                <input type="checkbox" checked id="fallSw" class="sw-input" role="switch" aria-labelledby="fallLbl" data-page-node-id="YU6hnn6XZKeHWJZ1u3qUnh">
+                <label class="sw" for="fallSw" aria-hidden="true" data-page-node-id="X1enOnDY167BYI52MqHKS1"></label>
+              </div>
+              <div class="set" data-page-node-id="atobv6duSAGROYtqCXPVLG">
+                <div class="s-txt" data-page-node-id="FPRtBHyGExHCyTNQhLbtO5"><b id="spo2Lbl" data-page-node-id="SutIbWSFo3qc7DFuhj2AiM">血氧异常提醒</b><span data-page-node-id="28XV1eenDCg3V5qfsrvjSl">血氧低于 92% 时播报</span></div>
+                <input type="checkbox" checked id="spo2Sw" class="sw-input" role="switch" aria-labelledby="spo2Lbl" data-page-node-id="gBwMGloPn3q0Ccw3Crm8ff">
+                <label class="sw" for="spo2Sw" aria-hidden="true" data-page-node-id="1AuZO6S4wMbKRSfWVRd0m9"></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 语音与播报 -->
+          <div class="grp" role="group" aria-labelledby="gVoice" data-page-node-id="9nXX97z8O1RgOsDtql0LeA">
+            <h3 class="grp-h" id="gVoice" data-page-node-id="a4s3wzZ3O2BaZjZDgVXylI">语音与播报</h3>
+            <div class="set-group" data-page-node-id="z3wVnMEK1GInrC4u21hKgW">
+              <div class="set" data-page-node-id="Z8ktssEsk4U0PDAJ2cN44M">
+                <div class="s-txt" data-page-node-id="0irApPfLzZICLGNxgXK7wU"><b id="voiceLbl" data-page-node-id="CPagf5AsAcs6XkpHl1O1hT">语音播报</b><span data-page-node-id="uVoZtKR6rkTcE6szBtCbEn">念出状态和提示</span></div>
+                <input type="checkbox" checked id="voiceSw" class="sw-input" role="switch" aria-labelledby="voiceLbl" data-page-node-id="DWmkAOe4EJ21SmG5isypty">
+                <label class="sw" for="voiceSw" aria-hidden="true" data-page-node-id="81Vc42RPkadG0D5ZqGYeVx"></label>
+              </div>
+              <div class="set set-col" data-page-node-id="l4LdjWHBmq71D0Vci06Jok">
+                <div class="s-txt" data-page-node-id="VgwVoiVoT7qL0vqGs1CIhL"><b id="rateLbl" data-page-node-id="D2VR9hYPfioByUxtAezZVQ">语速</b><span id="rateLabel" data-page-node-id="QKEdkXH6LMTSCrrC5dOjZJ">1.0 倍</span></div>
+                <input type="range" min="0.7" max="1.5" value="1" step="0.1" class="rng" id="rateRange" aria-labelledby="rateLbl" data-page-node-id="3CUEMle3i2pZdRfOIXjhne">
+              </div>
+              <div class="set set-col" data-page-node-id="Tn9ikQocTVXqBhzCWOjOll">
+                <div class="s-txt" data-page-node-id="2hrLEg7p00XJpukvu4FMYs"><b id="vibLbl" data-page-node-id="F5bHXPFItMeFNGgoacqjmN">震动强度</b><span id="vibLabel" data-page-node-id="2JJxnGKPf5xGyPZPSaDJUE">强</span></div>
+                <input type="range" min="1" max="3" value="3" step="1" class="rng" id="vibRange" aria-labelledby="vibLbl" data-page-node-id="nxZBxVzQnlRXHHfGXxrHMz">
+              </div>
+              <div class="set" data-page-node-id="nTQFBTuTC5GYHEdyB8Zd4m">
+                <div class="s-txt" data-page-node-id="A6fTV3C0PMqcwlYilnd1cb"><b id="readerLbl" data-page-node-id="m9wHpL5JiqVB3YqG0FRaog">读屏模式</b><span data-page-node-id="qMAtM9p7hH4LZYjomBq06S">开着 TalkBack 时打开，避免念两遍</span></div>
+                <input type="checkbox" id="readerSw" class="sw-input" role="switch" aria-labelledby="readerLbl" data-page-node-id="AD9KT3kigub89xGs0MJX8p">
+                <label class="sw" for="readerSw" aria-hidden="true" data-page-node-id="LLVCfuLclMZs0Zj4usYjda"></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI 陪伴：对话与情感逻辑在手机端跑，拐杖只供数据 -->
+          <div class="grp" role="group" aria-labelledby="gAgent" data-page-node-id="gA7mXq2NkTw9YbL5cRfJpB">
+            <h3 class="grp-h" id="gAgent" data-page-node-id="hB8nKq3VmTz7YcL6dRfJpC">AI 语音陪伴</h3>
+            <div class="set-group" data-page-node-id="iC9pLr4WnTx8ZdM7eSgKqD">
+              <div class="set" data-page-node-id="jD2qMs5XnTy9ZeN8fThLrE">
+                <div class="s-txt" data-page-node-id="kE3rNt6YoUz1AfP9gUiMsF"><b id="agentLbl" data-page-node-id="lF4sOu7ZpVa2BgQ1hVjNtG">开启 AI 语音陪伴</b><span data-page-node-id="mG5tPv8AqWb3ChR2iWkOuH">对话和情感回应都在手机上跑，不经过拐杖</span></div>
+                <input type="checkbox" id="agentSw" class="sw-input" role="switch" aria-labelledby="agentLbl" data-page-node-id="nH6uQw9BrXc4DiS3jXlPvI">
+                <label class="sw" for="agentSw" aria-hidden="true" data-page-node-id="oI7vRx1CsYd5EjT4kYmQwJ"></label>
+              </div>
+              <div class="set" data-page-node-id="pJ8wSy2DtZe6FkU5lZnRxK">
+                <div class="s-txt" data-page-node-id="qK9xTz3EuAf7GlV6mAoSyL"><b id="wakeLbl" data-page-node-id="rL1yUa4FvBg8HmW7nBpTzM">只响应唤醒词</b><span data-page-node-id="sM2zVb5GwCh9InX8oCuAaN">开着时不会主动闲聊，叫一声「小杖」才应答</span></div>
+                <input type="checkbox" checked id="wakeSw" class="sw-input" role="switch" aria-labelledby="wakeLbl" data-page-node-id="tN3aUc6HxDi1JoY9pDvBcO">
+                <label class="sw" for="wakeSw" aria-hidden="true" data-page-node-id="uO4bVd7IyEj2KpZ1qEwCdP"></label>
+              </div>
+              <div class="set" data-page-node-id="vP5cWe8JzFk3LqA2rFxDeQ">
+                <div class="s-txt" data-page-node-id="wQ6dXf9KaGl4MrB3sGyEfR"><b id="proLbl" data-page-node-id="xR7eYg1LbHm5NsC4tHzFgS">状态主动提醒</b><span data-page-node-id="yS8fZh2McIn6OtD5uIAGhT">久走、血氧偏低、障碍密集时才先开口</span></div>
+                <input type="checkbox" checked id="proSw" class="sw-input" role="switch" aria-labelledby="proLbl" data-page-node-id="zT9gAi3NdJo7PuE6vJbHiU">
+                <label class="sw" for="proSw" aria-hidden="true" data-page-node-id="aU1hBj4OeKp8QvF7wKcIjV"></label>
+              </div>
+              <div class="set set-col" data-page-node-id="bV2iCk5PfLq9RwG8xLdJkW">
+                <div class="s-txt" data-page-node-id="cW3jDl6QgMr1SxH9yMeKlX"><b id="engLbl" data-page-node-id="dX4kEm7RhNs2TyI1zNfLmY">对话引擎</b><span id="engLabel" data-page-node-id="eY5lFn8SiOt3UzJ2aOgMnZ">本地规则 · 没网也能用</span></div>
+                <div class="seg seg-sm" id="engSeg" role="group" aria-labelledby="engLbl" data-page-node-id="fZ6mGo9TjPu4VxK3bPhDnA">
+                  <button data-eng="local" class="is-on" aria-pressed="true" data-page-node-id="gA7nHp1UkQv5WyL4cQiEoB">本地</button>
+                  <button data-eng="cloud" aria-pressed="false" data-page-node-id="hB8oIq2VlRw6XzM5dRjFpC">云端</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 显示 -->
+          <div class="grp" role="group" aria-labelledby="gShow" data-page-node-id="LkxR8ODCD47cNECjaTU0wR">
+            <h3 class="grp-h" id="gShow" data-page-node-id="EDpc0RZllOQoi5a9UGkLy8">显示</h3>
+            <div class="set-group" data-page-node-id="QZhBvxLfxqzqNlTFsyX74X">
+              <div class="set set-col" data-page-node-id="ZDbjQdoLeTMVsT9u6vcNYW">
+                <div class="s-txt" data-page-node-id="RUpwfY8eWslRFlzkF2DiOR"><b id="fontLbl" data-page-node-id="tSS4l9UAbBJbxyySpN5yO7">字号</b><span data-page-node-id="ekr1tH6B2aMf0mbh4ClVkt">界面文字大小</span></div>
+                <div class="seg seg-sm" id="fontSeg" role="group" aria-labelledby="fontLbl" data-page-node-id="EpUrwzWp6kHOjYFZ1v9FoA">
+                  <button data-font="1" aria-pressed="false" data-page-node-id="37fUmQ5quwAQRH5tvMTbi5">标准</button>
+                  <button data-font="1.15" class="is-on" aria-pressed="true" data-page-node-id="vPJuxSk4PU5kQeIVTpkSxJ">大</button>
+                  <button data-font="1.3" aria-pressed="false" data-page-node-id="LOtf37yXFxmtWE0RrRwscu">特大</button>
+                </div>
+              </div>
+              <div class="set" data-page-node-id="ce3huX9x4M1nspUyeLnHbv">
+                <div class="s-txt" data-page-node-id="BEFKbHQ0G2POW3kgSgjUj6"><b id="hcLbl" data-page-node-id="PHKVzKdheqCLqxGDNXdeTt">高对比模式</b><span data-page-node-id="1XZFLZpnK027ZT7K9Sxvm7">加深背景与文字反差</span></div>
+                <input type="checkbox" id="hcSw" class="sw-input" role="switch" aria-labelledby="hcLbl" data-page-node-id="M7Hvh9IMSuZNYGZaGmiWue">
+                <label class="sw" for="hcSw" aria-hidden="true" data-page-node-id="pABoqr33RmXITB3pH7Cdae"></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 隐私与安全 -->
+          <div class="grp" role="group" aria-labelledby="gPriv" data-page-node-id="riIOMOeWn59SwufYcrrvsw">
+            <h3 class="grp-h" id="gPriv" data-page-node-id="5Z4VpBvhZis43TnDXjSYdm">隐私与安全</h3>
+            <div class="set-group" data-page-node-id="MJ3I3kxuz4y2DG43ZdM0kg">
+              <div class="set" data-page-node-id="qRJp1ZcKWNr5OeAB2P8PWV">
+                <div class="s-txt" data-page-node-id="IfwlyXEDqNW7HZVGBmD415"><b id="syncLbl" data-page-node-id="1QMDnbUBEHoZLAiG7c5azx">同步给家属</b><span data-page-node-id="CCwk7exDsJ7FY5UOCYDzF5">关闭后家属看不到位置和健康数据</span></div>
+                <input type="checkbox" checked id="syncSw" class="sw-input" role="switch" aria-labelledby="syncLbl" data-page-node-id="nSgFGH5ftqkNFPyqB0Z7CT">
+                <label class="sw" for="syncSw" aria-hidden="true" data-page-node-id="rH91i75VNZzHXvZvcTaCi8"></label>
+              </div>
+              <button class="set set-btn" id="vaultBtn" data-page-node-id="uPLMCKjC6CZnmbwgFWBX48">
+                <div class="s-txt" data-page-node-id="JHvRbVy5AbX4XZOhvjSANh"><b data-page-node-id="NbDAIvJMOKL6PcHA8UhFYb">本地加密保险箱</b><span id="vaultState" data-page-node-id="xW4PkFh5rlCYwHzy5tlxYc">未启用 · 明文存储</span></div>
+                <span class="chev" aria-hidden="true" data-page-node-id="EIcK1wlMEk1lXnRQB1xgeI">›</span>
+              </button>
+              <button class="set set-btn" id="auditBtn" data-page-node-id="DWltDO7SpG4aOzPOZWvZQa">
+                <div class="s-txt" data-page-node-id="FvwM0UWELyDGjXkkHNWrq0"><b data-page-node-id="17UhfpTzhswfkAnb4oy7T9">隐私审计记录</b><span id="auditState" data-page-node-id="dixXZs13Qk4mmYgklh1Bfl">查看谁访问过我的数据</span></div>
+                <span class="chev" aria-hidden="true" data-page-node-id="QjPMTbRnK2CJL8sHMlPdAW">›</span>
+              </button>
+              <button class="set set-btn" id="exportBtn" data-page-node-id="gLGJc2kzErARhc4X4wQAPg">
+                <div class="s-txt" data-page-node-id="bxP04DMY2JhrF0cfqAHzjQ"><b data-page-node-id="annzg8CNFYhSC3W1l0Zdmv">导出我的数据</b><span data-page-node-id="CqIGvAhh6GKhYVs0aERCoC">生成可读的 JSON 副本</span></div>
+                <span class="chev" aria-hidden="true" data-page-node-id="lBPpEKF8HKl0G3ruJludeO">›</span>
+              </button>
+              <button class="set set-btn danger" id="wipeBtn" data-page-node-id="kHhp9ouN7bBnzs0NJKikuD">
+                <div class="s-txt" data-page-node-id="E5cCrJjGEkamWQGtg69jNb"><b data-page-node-id="SmJ8CzgqBj4HtwDUPkGw09">清除全部本地数据</b><span data-page-node-id="jtdQfMr7vZ9B5vGeCvWWY9">不可恢复，需二次确认</span></div>
+                <span class="chev" aria-hidden="true" data-page-node-id="jxf1c60uiUuaBmCLtSR6yD">›</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 设备 -->
+          <div class="grp" role="group" aria-labelledby="gDev" data-page-node-id="O685xfBzu3Nj7EAKhvvoVU">
+            <h3 class="grp-h" id="gDev" data-page-node-id="L17gZnLdhpSMrrueDjCPb9">设备</h3>
+            <div class="set-group" data-page-node-id="m9Gk5uGkLYON7QKGTJoDP5">
+              <div class="set" data-page-node-id="0VOl9ZwfTDRqsPMBf0MgFu">
+                <div class="s-txt" data-page-node-id="PbbjBxXGtIh191Vb69LmHo"><b data-page-node-id="Wh9N3Ch0ICuZdpPFnxUKPM">知途引路杖 ZT-01</b><span id="devFw" data-page-node-id="VnyIL7tJHXu6vHEbcAd2VK">固件 v0.4.1-edge</span></div>
+                <span class="mini-chip" id="devChip" data-page-node-id="2of91YiaoXgaDhvCWyHOGB">未连接</span>
+              </div>
+              <div class="set" data-page-node-id="gfv1ERqDIdUH2uJvGkCndM">
+                <div class="s-txt" data-page-node-id="TC6DfHGlDFExaqcdOd7t0H"><b data-page-node-id="3YgJ5XN2oAMWx4z0KUL449">设备序列号</b><span id="snText" data-page-node-id="VZLfydPhFEHgmKmg3RFy28">ZT01-2026-••••</span></div>
+                <button class="mini-btn" id="snBtn" data-page-node-id="zHoVZQuFd05N6ImaxrffUR">显示</button>
+              </div>
+              <div class="set" data-page-node-id="vckv3dVe0p0QNCyyWRF8Dy">
+                <div class="s-txt" data-page-node-id="MBnpmP9FzBSmvTmrpSkq1H"><b data-page-node-id="75yWTRBCNlSImC8rzDRHMl">电量与续航</b><span id="lifeText" data-page-node-id="zvSUrGBsPicD1QhGDp3Imi">约 4 小时 20 分</span></div>
+                <span class="mini-chip" id="batChip" data-page-node-id="57wsgmYkzbxFDVZc5Asi0W">87%</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="ver-line" data-page-node-id="PHSGNgX1yHUPPyXbtUfOHR">知途用户端 v1.1.0 · 数据存储于本机</p>
+        </section>
+      </main>
+
+      <!-- ============ 底部导航：三项 + 常驻求助 ============ -->
+      <nav class="tabbar" aria-label="主功能" data-page-node-id="hIkRyHl2EoTPah8l5KqL4N">
+        <button class="tab is-on" data-go="guard" aria-current="page" aria-label="状态页" data-page-node-id="puk6PWzuQIgPwp2jE8FHs8">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" data-page-node-id="eRZa5rrURmX7KA1iFGDx7a">
+            <path d="M12 21s-7-4.6-7-10a7 7 0 1 1 14 0c0 5.4-7 10-7 10z" data-page-node-id="VBLHviPoRmj9pWCD9SHVAG"/><circle cx="12" cy="11" r="2.5" data-page-node-id="4kBhJEO3l8FNJ3qJQFacMy"/>
+          </svg>
+          <span data-page-node-id="7mTmiHoTbUSnH5WP6LIRj4">状态</span>
+        </button>
+        <button class="tab" data-go="trip" aria-current="false" aria-label="出行页" data-page-node-id="PuYrdTOLDpHvrKD8V2Db9s">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" data-page-node-id="jbddRDaeqYtdpw5clLfhL8">
+            <circle cx="12" cy="12" r="9" data-page-node-id="NJYbpONCChiQ1WrGIcntaz"/><path d="M15.5 8.5l-2 5-5 2 2-5z" data-page-node-id="GMVqhgpx6eqJg30Y74f1Uu"/>
+          </svg>
+          <span data-page-node-id="j330K2pYH5TRYT363U1Fl6">出行</span>
+        </button>
+        <button class="tab" data-go="me" aria-current="false" aria-label="设置页" data-page-node-id="EzK5bw1Zr4AXj8Vo0UGCDb">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" data-page-node-id="zX1BMfPE7EonZf3ArSWMeF">
+            <path d="M4 7h16M4 12h16M4 17h16" data-page-node-id="73CobuQ1vcp4xEMzXCg7dl"/><circle cx="8" cy="7" r="2" data-page-node-id="ydG9XeD3h0LoJ4xXM0TZy0"/><circle cx="15" cy="12" r="2" data-page-node-id="1IDPFXruGifHWR6IoQDka8"/><circle cx="10" cy="17" r="2" data-page-node-id="9IZlt0APzweQsBa8OLMXYc"/>
+          </svg>
+          <span data-page-node-id="D0VuyYmTSlCscFAXQEBNPN">设置</span>
+        </button>
+
+        <!-- 紧急求助：常驻，不随视图切换消失。按一下就发，10 秒内可撤销 -->
+        <button class="tab tab-sos" id="tabSos"
+                aria-label="紧急求助。按一下立即发给李伟和王敏，并附带当前位置"
+                data-page-node-id="Zs0TelpRtSOSa1">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M12 3v9"/><path d="M8.5 5.6a8 8 0 1 0 7 0"/>
+          </svg>
+          <span>求助</span>
+        </button>
+      </nav>
+
+      <!-- 求助撤销条：从底栏上方浮出，不占页面流 -->
+      <div class="sos-undo" id="sosUndo" hidden data-page-node-id="Y0BivBG3kBRfTiNV9RrIST">
+        <span id="sosUndoTxt" data-page-node-id="VtI6nt8bCYVN6KUe0Ek8H5">已发送给李伟、王敏</span>
+        <button id="sosCancel" data-page-node-id="Xe6mZw45w04JxL0504YGOc">取消求助</button>
+      </div>
+
+      <!-- ============ 跌倒倒计时 ============ -->
+      <div class="fall-mask" id="fallMask" hidden role="alertdialog" aria-modal="true"
+           aria-labelledby="fmTitle" aria-describedby="fmDesc" data-page-node-id="hyQE7iEOsEU7hquMqhCpBb">
+        <div class="fm-in" data-page-node-id="BQSFqbkAyCC2b404JABeV6">
+          <div class="fm-ring" aria-hidden="true" data-page-node-id="zqx02h5QOP7CrOoFudBhdB">
+            <svg viewBox="0 0 100 100" data-page-node-id="vejO5PbPSfvK9aqBtjxUvQ"><circle class="fm-track" cx="50" cy="50" r="44" data-page-node-id="DCpS2b6D4hFIuMD9ppYU4J"/><circle class="fm-prog" id="fmProg" cx="50" cy="50" r="44" data-page-node-id="hXxrADjEQ5ktE3kzsEF4UH"/></svg>
+            <span id="fmCount" data-page-node-id="eOAlSUOPb4UEPyqWl20Air">3</span>
+          </div>
+          <h3 id="fmTitle" data-page-node-id="RBeBFKT5N2VLs7Bv7aIUFy">检测到跌倒</h3>
+          <p id="fmDesc" data-page-node-id="MxNY1SGvdyzzORXhKnaZCa">3 秒后呼叫紧急联系人并发送位置</p>
+          <button class="fm-cancel" id="fmCancel" data-page-node-id="oRXdxf0U58ELhrQ3J6OYPm">我没事，取消</button>
+        </div>
+      </div>
+
+      <!-- ============ 通用弹层 ============ -->
+      <div class="sheet-mask" id="sheetMask" hidden role="dialog" aria-modal="true" aria-label="操作面板" data-page-node-id="LQcseHmlUQAP07yNivjfi7">
+        <div class="sheet" id="sheet" data-page-node-id="cL1BCyTB8XrVQd25wB6GHW"></div>
+      </div>
+
+      <div class="toast" id="toast" hidden data-page-node-id="o2xYnXNN7Eyx7027rnvyrK"></div>
+    </div>
+  </div>
+
+  <p class="stage-note" data-page-node-id="gdMtbLI2B2Em24HX81GGBg">用户端按移动端设计 · 手机浏览器可直接全屏使用</p>
+</div>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/ble.js"></script>
+<script src="assets/js/link.js"></script>
+<script src="assets/js/a11y.js"></script>
+<script src="assets/js/agent.js"></script>
+<script src="assets/js/user.js"></script>
+</body>
+</html>

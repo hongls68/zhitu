@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="uAvh28LDu4opMJW2N3WAct">
+<head data-page-node-id="WqfFiULZ57UKW8iSvTM8wd">
+<meta charset="UTF-8" data-page-node-id="ffoVZQAcfpJ8OpijOffb0J">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="r1woHpluje3Hqnqkhr6ruu">
+<meta name="theme-color" content="#070B0C" data-page-node-id="xe97aNQZQh7PRA2CcIQZeW">
+<title>知途 · 开发者控制台</title>
+<link rel="stylesheet" href="assets/css/base.css" data-page-node-id="odqbEP6uAKznlxwWphr0mK">
+<link rel="stylesheet" href="assets/css/dev.css" data-page-node-id="XMj7sKjNfq9NsYn4LNQFlx">
+</head>
+<body class="devapp locked" data-page-node-id="lzf73AVwc0014ePirNOzS0">
+
+<!-- 开发者口令门禁：默认隐藏，普通用户看不到调试功能 -->
+<div class="gate" id="gate" data-page-node-id="JvJRVLK47MilEWneufzq2H">
+  <form class="gate-box" id="gateForm" data-page-node-id="m8cwhEe46czofmzys0sJFo">
+    <span class="gate-mark" aria-hidden="true" data-page-node-id="fXGN01F2rRKmX0OaIUCMDh">ZT</span>
+    <h1 data-page-node-id="XMQLNgC0YfKFzdEmAbuEoZ">开发者控制台</h1>
+    <p class="gate-desc" data-page-node-id="HHk0chQ6e9XU6857ybwHvA">这里包含原始传感器数据流与马达、蜂鸣器、灯光的指令下发，默认对普通用户隐藏。</p>
+    <label class="gate-lbl" for="gatePw" data-page-node-id="XpyNINyuyyMqnmWUNWW0LG">开发者口令</label>
+    <input type="password" id="gatePw" class="gate-input" autocomplete="current-password"
+           aria-describedby="gateErr" placeholder="输入口令" data-page-node-id="8kwyMqcLIPw7SwGzKXglQA">
+    <p class="gate-err" id="gateErr" role="alert" data-page-node-id="JWRJmjmzggoBb1ug2Bq0k9"></p>
+    <button class="gate-btn" type="submit" data-page-node-id="8RVRUSIt2wW7bJrSN1XVk5">进入控制台</button>
+    <p class="gate-hint" data-page-node-id="HN4g8kIm6hDJ7jywhsCTCY">演示口令 <code data-page-node-id="B4HUvAF9Bb1APxf76LeW12">zhitu2026</code> · 正式版应改为后端鉴权</p>
+  </form>
+</div>
+
+<div class="dev-shell" data-page-node-id="btCppkAHD2fW9NpMLHElen">
+
+  <!-- ================= 侧栏 ================= -->
+  <aside class="side" data-page-node-id="jij5hI2dDLxw7ExOFxHb5C">
+    <a class="side-brand" href="index.html" title="返回首页" data-page-node-id="qeNWnUUjnBxF3CF0sJ282o">
+      <span class="sb-mark" data-page-node-id="WgokSVVmJNQghCuCEMqHY6">ZT</span>
+      <span class="sb-name" data-page-node-id="MtatLJwtDGmWfl8HfoH8Vf">知途<em data-page-node-id="ok79buSfaNqnbcjP6YjTFL">CONSOLE</em></span>
+    </a>
+
+    <nav class="side-nav" aria-label="控制台导航" data-page-node-id="xqp0l5X93QqkuzNj8aWRph">
+      <button class="sn is-on" data-page="overview" data-page-node-id="wrSD1YtM9Nmo9o8mGfj03g">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" data-page-node-id="49YY0Eege05DKxYttyTNfJ"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" data-page-node-id="qcBNxC5nUKyRbdbI1PjvdG"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" data-page-node-id="70Y1Kyt3WLCGUpBLWDUOar"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" data-page-node-id="9poBy2lJlBA5WydQZUxAld"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" data-page-node-id="F6Tl41zDDTaWEjFGhC9E1u"/></svg>
+        <span data-page-node-id="OMRisShxi8O22j2hqsCNmf">概览</span>
+      </button>
+      <button class="sn" data-page="telemetry" data-page-node-id="dE9KSSWkHjW8OV7wC4Tx0c">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" data-page-node-id="g2NC7Y3Ifxd5Oe8Z0sir9z"><path d="M3 17l4-7 3.5 4L15 6l6 11" data-page-node-id="RYcqsNJ1aOCYR9jRDJHNkQ"/></svg>
+        <span data-page-node-id="E4tcrXKQu4KQLZXgNzHTVq">实时遥测</span>
+      </button>
+      <button class="sn" data-page="sensors" data-page-node-id="82u2bmh7MgcmhgZUVFkyKZ">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" data-page-node-id="k6HRqQDWTH2TqrFckPLy7g"><circle cx="12" cy="12" r="3" data-page-node-id="Rkn0SLWRtS5X7ZB2hhGXEN"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" data-page-node-id="hA1zPrcbWXu0acqisPspdL"/></svg>
+        <span data-page-node-id="l1So6QkGwAJDnwPAFGOSTF">传感器诊断</span>
+      </button>
+      <button class="sn" data-page="tuning" data-page-node-id="ePwunIkGGtlXohd6dkrNIt">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" data-page-node-id="2Ga5iuAmVzP6CKDu0ItJzC"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" data-page-node-id="v3tCGKxz5EP6OXA2VE1qEH"/><circle cx="16" cy="6" r="2" data-page-node-id="BrvRPPdpPi3NIQdMBRPAS8"/><circle cx="10" cy="12" r="2" data-page-node-id="3lPFNozBCWdDgYYGOTniFP"/><circle cx="18" cy="18" r="2" data-page-node-id="m7znVxXqBhw9rvxWICeflc"/></svg>
+        <span data-page-node-id="YmHbLXh5YhO74pOB8GMjtb">算法调参</span>
+      </button>
+      <button class="sn" data-page="model" data-page-node-id="gTzziB0nZClIPCAXfqRMwZ">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" data-page-node-id="pKiFCd5FtNLO6hYBO5hPCH"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" data-page-node-id="02sEObb8hrAUEjdLltxG16"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" data-page-node-id="CeOjhCEApov3ReuQ1Zz0bc"/></svg>
+        <span data-page-node-id="iwQz3DZmLV05JdPFfESXEP">视觉模型</span>
+      </button>
+      <button class="sn" data-page="agent" data-page-node-id="agNav01Btn">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" data-page-node-id="agNav01Ico"><path d="M4.5 5.5h15v10.2H12l-4.4 3.4v-3.4H4.5z" data-page-node-id="agNav01P1"/><path d="M8.4 9.6h7.2M8.4 12.6h4.6" data-page-node-id="agNav01P2"/></svg>
+        <span data-page-node-id="agNav01Txt">陪伴智能体</span>
+      </button>
+      <button class="sn" data-page="logs" data-page-node-id="Cj01JstT5TMv5L8eHGvfsp">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" data-page-node-id="w5N1D2gl5RurrMthuMkrXX"><path d="M4 5h16v14H4z" data-page-node-id="XGEr0EdVOr1rKo9T1oGQBm"/><path d="M7 9l2.5 2.5L7 14M12 15h5" data-page-node-id="J2lc4IV56ofHejODN62jNf"/></svg>
+        <span data-page-node-id="qaiu6ajJWN8SlNOT59TQua">日志流</span>
+      </button>
+      <button class="sn" data-page="security" data-page-node-id="QDrbIyzD2lsATcgQyTO24l">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" data-page-node-id="5ArsyyPG3HcPtsyHCZ6iWF"><path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6z" data-page-node-id="pzHer5N91oGIJDdpDAAetA"/><path d="M9.2 12.2l2 2 3.6-4" data-page-node-id="seyn6LZcx6btqAbTiHx6AE"/></svg>
+        <span data-page-node-id="IF83ZIMdJziU9j7Pe2uJPD">安全审计</span>
+      </button>
+      <button class="sn" data-page="device" data-page-node-id="zgOibCeHAmHhku2gpogXnF">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" data-page-node-id="0WqXlCCpXRBqLHTb6Ia7Rv"><rect x="6" y="3" width="12" height="18" rx="2.5" data-page-node-id="HPvutPiVH0qgX3TGoUODL6"/><path d="M10.5 18h3" data-page-node-id="jl0uREgBfBFeOSUJXsftyX"/></svg>
+        <span data-page-node-id="PFnj0BRzLpCmdArpjvvWfx">设备管理</span>
+      </button>
+    </nav>
+
+    <div class="side-foot" data-page-node-id="BoH4C5RmGFJAAMWW0DN8xC">
+      <div class="sf-stat" data-page-node-id="OHhqzzPGK9y8rMXDUJgbyw">
+        <i class="live" data-page-node-id="k9gEIpLhl63W5pS4Wk8NDV"></i>
+        <div data-page-node-id="UOm79L4WxgaCeFbAyhPLYZ"><b data-page-node-id="lyjqeTrIl2c2iWcwJUmwUv">LINK</b><span id="sfLink" data-page-node-id="mQn5u3JsZe5sqYZk3NQr9W">SIMULATED</span></div>
+      </div>
+      <div class="sf-ver" data-page-node-id="hQynuMAQaCULpU8qJjypZF">v0.4.1-edge</div>
+    </div>
+  </aside>
+
+  <!-- ================= 主区 ================= -->
+  <main class="main" data-page-node-id="QsO7ML3ankX8GTRiztNyw4">
+    <header class="topbar" data-page-node-id="x7D8E7Pz1swToDcEIxzaGs">
+      <div class="tb-left" data-page-node-id="qqRxq4UiKB6HYtA6VNUBay">
+        <div class="tb-dev" data-page-node-id="gor93Eqkqz8WkIb9iDOT4l">
+          <select id="devSel" aria-label="选择设备" data-page-node-id="ptBVLFPZFUBD0EXgWek8G9">
+            <option value="ZT01-2026-A7K3" data-page-node-id="xr5OHiIHgM0O2ndjPSwdYC">ZT-01 · A7K3（调试台 1 号）</option>
+            <option value="ZT01-2026-B2M9" data-page-node-id="AxGsLgcmxquND07FcMG7Be">ZT-01 · B2M9（实机 · 李阿姨）</option>
+            <option value="ZT01-2026-C5P1" data-page-node-id="4PUx6P7zdr9GC8s72xmDOS">ZT-01 · C5P1（老化测试）</option>
+          </select>
+        </div>
+        <span class="chip chip--live" id="linkChip" data-page-node-id="132RSjuFxxXvsKMTkxF68Y"><i class="dot" data-page-node-id="umyH5cqdZVWHNEbgIZdVvn"></i><span data-page-node-id="RYmiH2PJvU8xlpUIRdmAh5">遥测在线</span></span>
+        <span class="chip chip--off" id="srcChip" data-page-node-id="vIzkR8D9VLEJYRUS5y7EAU">模拟数据源</span>
+      </div>
+      <div class="tb-right" data-page-node-id="ijMuELhxfVU3goC7A2Ik3T">
+        <div class="tb-metric" data-page-node-id="fy00fgWdJpQBaamuCtQlPS"><span data-page-node-id="xZDQVfJPCmkGtXKTAxKOZH">FPS</span><b id="tbFps" data-page-node-id="PLILvpJp3G7tgOb3xdLVBu">28.4</b></div>
+        <div class="tb-metric" data-page-node-id="ZfFid6Zbs8bPATdWI5KL72"><span data-page-node-id="QGFy8pwxpaueEf4VDnX2lX">推理</span><b id="tbLat" data-page-node-id="YEGQPzLxYb7o8GzKAb70eP">196<em data-page-node-id="KMVqRlmwkBrwqylc4szQfM">ms</em></b></div>
+        <div class="tb-metric" data-page-node-id="7wAww1gtNIlTq1SUEV9JPm"><span data-page-node-id="VzZn88kPSjaH5VoQNaBB9t">电量</span><b id="tbBat" data-page-node-id="rr01vfBG1ahGsmlLGxL53f">87<em data-page-node-id="KACNI3am270WjwkEw4e4HG">%</em></b></div>
+        <div class="tb-clock" id="tbClock" data-page-node-id="mDUCQppr2lS8F7FXRdoG7R">00:00:00</div>
+        <button class="btn-connect" id="btnConnect" data-page-node-id="tbBgG1xt09Uv0JGUfBjCH5">连接设备</button>
+      </div>
+    </header>
+
+    <div class="body" id="devBody" data-page-node-id="cXFCNLRIbhJjmXkPLF9fGy">
+
+      <!-- ============================================================
+           概览
+      ============================================================ -->
+      <section class="page is-on" data-page="overview" data-page-node-id="cOlMAHWUkso5amacBcUnZo">
+        <div class="pg-head" data-page-node-id="4KfElpnPRBM8sk536BamB1">
+          <h1 data-page-node-id="J8pwV40sHv5yHd1x2pm37V">运行概览</h1>
+          <p data-page-node-id="DoU0EbM81OnHhk3oBg083e">端到端链路健康度、避障决策实时分布与今日告警统计。</p>
+        </div>
+
+        <div class="kpis" data-page-node-id="tkz4OOMap9MlVqKKCMcm8w">
+          <div class="kpi" data-page-node-id="vRvTuEfnlYPiX8CGZ4DCuZ">
+            <div class="kp-t" data-page-node-id="KxLqHumgTjK0LkRx3PskpJ">端到端延迟</div>
+            <div class="kp-v" data-page-node-id="ZyeKmz100iaY5uiZOPT5WS"><span id="kLat" data-page-node-id="imBRkKA8ReL5FpmAJT1M4V">196</span><em data-page-node-id="4vnahtEhUVzJWAZk92qLC6">ms</em></div>
+            <div class="kp-bar" data-page-node-id="jQTf6cC84razGRQhLJtHkZ"><i id="kLatBar" style="width:65%" data-page-node-id="1di6w2bh8n0eZ0XOz6lhvJ"></i></div>
+            <div class="kp-s" data-page-node-id="t16fS6JTxvWNh4uxdzpAXO">预算 300ms · 余量 <b id="kLatRest" data-page-node-id="2m2Wquxl3JbCrciqOfjKaf">104</b>ms</div>
+          </div>
+          <div class="kpi" data-page-node-id="pCUNsUfUorAWGmyBUW2mhN">
+            <div class="kp-t" data-page-node-id="SUMa9G9yCtPFixRp5jsoA7">避障响应帧率</div>
+            <div class="kp-v" data-page-node-id="jq5gYyqwiGnxjntiF8kRlB"><span id="kFps" data-page-node-id="4HsRGzjCFFTPhgDo12Xwmq">28.4</span><em data-page-node-id="yQOp2DY5iIUKNwyMQGwlrG">fps</em></div>
+            <div class="kp-bar" data-page-node-id="PrwcnqOlG3eGxZot53fKNh"><i id="kFpsBar" style="width:94%" data-page-node-id="OlMK57rshicFsODJmOh5Ru"></i></div>
+            <div class="kp-s" data-page-node-id="GhzvlIDRfxsxdFUGGnHdT5">目标 ≥ 25fps</div>
+          </div>
+          <div class="kpi" data-page-node-id="yFEXJQn8qtBcl4Wu5SP1QJ">
+            <div class="kp-t" data-page-node-id="K9PE1pZ5xbnWTiTrD08CB5">今日危险告警</div>
+            <div class="kp-v" data-page-node-id="ddzuAdrD467LjodR66AZpr"><span id="kAlarm" data-page-node-id="tSYdlyuLWfXqGG7skBHVxC">0</span><em data-page-node-id="6LY8I3ZnWgwQc5Xtids7At">次</em></div>
+            <div class="kp-bar amber" data-page-node-id="Tw3A19MSev7oQocZvQHgS0"><i id="kAlarmBar" style="width:8%" data-page-node-id="ICFDP0BL0dHflPxXfe8Cuj"></i></div>
+            <div class="kp-s" data-page-node-id="ph2iwJxprKOVetm3HFxhRT">急停 <b id="kCrit" data-page-node-id="7QGsAdcCPbl50U6qSBzWkb">0</b> · 台阶 <b id="kStep" data-page-node-id="EHYK5z74yrAKKdhqlkxKvI">0</b></div>
+          </div>
+          <div class="kpi" data-page-node-id="7DRnyE3EwE5aBjwuSVOTyp">
+            <div class="kp-t" data-page-node-id="6B24MdznNPUeyAS2WVzQ55">MCU 负载</div>
+            <div class="kp-v" data-page-node-id="B4crv9GHrzD5g8PaLLaxrx"><span id="kCpu" data-page-node-id="XDFeRQwftLERGJYiyW4vNg">41</span><em data-page-node-id="Dnyw4hnn9sDrvvYybDvD4e">%</em></div>
+            <div class="kp-bar" data-page-node-id="SMm6xYQGjUTjTpzcnHf6Pk"><i id="kCpuBar" style="width:41%" data-page-node-id="9O7loWq2FxwbRha6KHkjyV"></i></div>
+            <div class="kp-s" data-page-node-id="doXQnMKqa5zezAY34o7Ckj">板温 <b id="kTemp" data-page-node-id="DhBZ1zY8782tTePlYjvrsG">31.2</b>°C</div>
+          </div>
+          <div class="kpi" data-page-node-id="BptrK3y8dIExTAIE0UjSPN">
+            <div class="kp-t" data-page-node-id="KSAPAeDpBuRldfaOBbpkfr">电池 / 续航</div>
+            <div class="kp-v" data-page-node-id="emEuj0rpDJfEDrDCS5Lfsh"><span id="kBat" data-page-node-id="iqndkfx8kGnwJSPY5taDlh">87</span><em data-page-node-id="uRAPgbuK3gdqN6bMFfXHSG">%</em></div>
+            <div class="kp-bar green" data-page-node-id="G1YU9PqVUlHPEoxzabGmeH"><i id="kBatBar" style="width:87%" data-page-node-id="H8WmKQ0mBDjpOO3KEAVThK"></i></div>
+            <div class="kp-s" data-page-node-id="Lpj33UuxL4O4ZbPBgtLVor">约 <b id="kLife" data-page-node-id="s7bIjvYshnIEFhZBp6vO51">4.3</b> 小时</div>
+          </div>
+        </div>
+
+        <div class="grid" data-page-node-id="CGiBcZvfUDhXgz0EgFC4Tc">
+          <div class="panel span-8" data-page-node-id="Yvw3kDteF7eEsmnGzRtM4C">
+            <div class="p-head" data-page-node-id="DVMAjd7b6nSweieFaQKoYZ">
+              <h3 data-page-node-id="keb2jS9iXWJoipN9p0f8zk">三路超声波回波距离</h3>
+              <div class="p-tools" data-page-node-id="HyGduDIhS8Mt9ngKDTAaSa">
+                <span class="lg" data-page-node-id="bF6IWleMBDVVaubnjY03wo"><i style="background:#14130F" data-page-node-id="QRbGyXfjFrctHmZdF6zMC4"></i>前方</span>
+                <span class="lg" data-page-node-id="oX2Rpk2GgFqFf8BYPawhfO"><i style="background:#B4562E" data-page-node-id="mfD5c3BzhEzuHenSPnSyeV"></i>左侧</span>
+                <span class="lg" data-page-node-id="p2tcIrs7spgAe6YE9ZrazE"><i style="background:#9C968C" data-page-node-id="LoVwU4tYnldMnYg5eIKHxN"></i>地面</span>
+              </div>
+            </div>
+            <div class="p-body chart-h" data-page-node-id="3thlmHJuqLGYkDg650lm9u"><canvas id="cOverview" data-page-node-id="xo3EK6NYA1uTvHNqykWwwU"></canvas></div>
+          </div>
+
+          <div class="panel span-4" data-page-node-id="WzebsfTD7ooh5H7dTmOkeT">
+            <div class="p-head" data-page-node-id="Nk1iJbprwFZ0aSM1VwyHT5"><h3 data-page-node-id="NWRa6Mnsu0R4gPFMIPNyvA">视觉分类分布</h3><span class="p-tag" data-page-node-id="4cZM9AEUEjNS5FXfnKxYux">CNN 输出</span></div>
+            <div class="p-body" data-page-node-id="1sb1iHgF9D3E5FfTHE2I8k">
+              <div class="donut-wrap" data-page-node-id="BzHuMOsDGKozJlsPNxX79a">
+                <canvas id="cDonut" style="width:170px;height:170px" data-page-node-id="XKrjdKO5TGtXUr3Mr9mjyO"></canvas>
+                <div class="donut-legend" id="donutLegend" data-page-node-id="54OoTAOnBJGapg3tEC8GAM"></div>
+              </div>
+            </div>
+            <div class="p-foot" data-page-node-id="FiioLmFndJkZuoMwQf23dU">
+              <span data-page-node-id="1f6dNbeMUgoWBC68XhhoDB">采样 <b data-page-node-id="BqKMdVXk9Tis9cVfYbFRWD">300</b> 帧</span>
+              <span data-page-node-id="gs1X6LDkcSe28dhUw7RR7G">平均置信 <b data-page-node-id="sCebpzqeM72rxkZUloFmXk">0.86</b></span>
+              <span data-page-node-id="wZ1SgypQ6WvgTELcaupsSG">误判 <b data-page-node-id="cqFvXp2S0eTS6jfdtWFgJN">4.2%</b></span>
+            </div>
+          </div>
+
+          <div class="panel span-5" data-page-node-id="pFTHTsSoaxPmPrmAVPLKYx">
+            <div class="p-head" data-page-node-id="f1pWk5zZWqpgHf4emFb0iQ"><h3 data-page-node-id="Gb3zMpHkGP3pabVG3TCxqb">姿态与加速度</h3><span class="p-tag" id="poseTag" data-page-node-id="zX0wB0CF10CpljBZfH6zKI">站立</span></div>
+            <div class="p-body chart-h-sm" data-page-node-id="d5uj90LDqK4ynSrElGqXzt"><canvas id="cAccel" data-page-node-id="dLSvRz2s24MWQ9Hbwil7PB"></canvas></div>
+            <div class="p-foot" data-page-node-id="7Z9z6gSrrfzeQZoY9IM5E8">
+              <span data-page-node-id="6kktOTlTHdJekiEq9MZoGq">pitch <b id="vPitch" data-page-node-id="qlXMivd3STOpPR8DphyIZg">2.1</b>°</span>
+              <span data-page-node-id="bbw3XX5kA1nWLnS0NABgD8">roll <b id="vRoll" data-page-node-id="IiebzzinDnOzWEAjOX7FKP">-1.8</b>°</span>
+              <span data-page-node-id="Bro6ZO2OAIL1s0RPKyZyEM">|a| <b id="vAcc" data-page-node-id="o4hzhG96zYuGegDyxxDuem">0.98</b> g</span>
+            </div>
+          </div>
+
+          <div class="panel span-7" data-page-node-id="6TNwKJFRv1yxVVqOr3oNhw">
+            <div class="p-head" data-page-node-id="ILSDWHyPQkf37CUcNQiU47"><h3 data-page-node-id="A49WwA5UEg5pbI7fQQBCpH">事件流</h3><span class="p-tag" data-page-node-id="SMUKHwJlAPPhtSo2Oskyee">最近 8 条</span></div>
+            <div class="p-body flush" data-page-node-id="QyMASUcsEAayqBnoMPHF62">
+              <div class="ev-list" id="evList" data-page-node-id="oNgoHHRGZZ3WKFbNGMLX0w"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           实时遥测
+      ============================================================ -->
+      <section class="page" data-page="telemetry" data-page-node-id="BIsy2bQENF7Cxfb31pHlGH">
+        <div class="pg-head row-head" data-page-node-id="W4SRdmZ4AGSAAtVAK0XsAs">
+          <div data-page-node-id="HYiBLZAKye3hQ4YMU5H5WF">
+            <h1 data-page-node-id="6zNOkqi7DPGA9UtP53ePbE">实时遥测</h1>
+            <p data-page-node-id="opWAr5vAz3cTzLv5R87xxO">10Hz 采样 · 原始帧直出，无平滑处理。</p>
+          </div>
+          <div class="head-actions" data-page-node-id="OqEC0fvhdOFa9dRQGt3mT3">
+            <button class="mini" id="tmPause" data-page-node-id="hKMfppzGRvzTGtWVDAJOVH">暂停</button>
+            <div class="seg-mini" id="tmRange" data-page-node-id="eOiDtJ9VN54AavjGIE0kDF">
+              <button data-win="60" class="is-on" data-page-node-id="FEzGfgFnqt4EJZvFLqC4M0">60 帧</button>
+              <button data-win="140" data-page-node-id="WEfoI6xjxyCN0Qplw2OJSd">140 帧</button>
+              <button data-win="300" data-page-node-id="azVbn7YVVlWlTto06YhYGv">300 帧</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid" data-page-node-id="p2VX5mC8jtTsD9FmipgmIj">
+          <div class="panel span-8" data-page-node-id="OxNGAFD5XbhoPrC3i0nHxN">
+            <div class="p-head" data-page-node-id="EySMcmyyo4TJGEFWP5S1Bc">
+              <h3 data-page-node-id="v0SMgujSCcuapN52IbIh2s">HC-SR04 × 3 · 距离 (cm)</h3>
+              <div class="p-tools" data-page-node-id="DCCW956HlJ4DQsYVaPX8uN">
+                <span class="lg" data-page-node-id="wHv24dhsh8yJYIGRnBWasp"><i style="background:#14130F" data-page-node-id="5dX0DUlk4n8t8tdD8SmgNx"></i>F 前方</span>
+                <span class="lg" data-page-node-id="SuDsMBDOUIeyVDhBnC8nZY"><i style="background:#B4562E" data-page-node-id="w9kGSPtHWn4tRrYgkoMQcm"></i>L 左侧</span>
+                <span class="lg" data-page-node-id="anum8TRBUFPRwP6UwnhCIp"><i style="background:#9C968C" data-page-node-id="vdBGFucJvQLnUyRjxy70iz"></i>D 朝下</span>
+              </div>
+            </div>
+            <div class="p-body chart-h-lg" data-page-node-id="KnhtoSB4A3wFdSJzlBo6m7"><canvas id="cTri" data-page-node-id="z4FgmlXq4J7V7tyg4o4sir"></canvas></div>
+          </div>
+
+          <div class="panel span-4" data-page-node-id="uJBg2n3SYAhhPT01X2CAJn">
+            <div class="p-head" data-page-node-id="pPfIlwvye9oz3izEEYBdPi"><h3 data-page-node-id="hHYrM9iK9u3q2c9z1AzEO8">瞬时读数</h3><span class="p-tag" id="frameNo" data-page-node-id="4TACfsuWGZwLkaaxOCw3Lj">#0</span></div>
+            <div class="p-body" data-page-node-id="m2pJuZ2yFcfUlisbA6gbNc">
+              <div class="readouts" data-page-node-id="DZCn60VdW76IAuuCpvvGjJ">
+                <div class="ro" data-page-node-id="QD1y4LL37JvdMxEy1KQ3DN"><span data-page-node-id="5tGB1C9asQZAMwPuNrppF4">F 前方</span><b id="roF" data-page-node-id="afkLYP8y2nVzk1OyWKO32y">165.0</b><em data-page-node-id="AQ8uPEClgrmto0UBEZ5r3A">cm</em></div>
+                <div class="ro" data-page-node-id="EIWKtOiOVFwmL73JhXvdDY"><span data-page-node-id="ZY9fO6GDRG3I3WITIj4Nkk">L 左侧</span><b id="roL" data-page-node-id="nsj3eHrwHlczVtp6LrvkOd">120.0</b><em data-page-node-id="KpZivdvPZ6dx416AoWRNG4">cm</em></div>
+                <div class="ro" data-page-node-id="Wm4tRy8NqLz2KcV7bXpSdE"><span data-page-node-id="Hn6vKp3QxTb9LmR2dWzYfC">R 右侧</span><b id="roR" data-page-node-id="Jc8nVq5ZtWm3LkP9bRfYhA">130.0</b><em data-page-node-id="Gd2sXk7MvBq4NtL1cWpZrE">cm</em></div>
+                <div class="ro" data-page-node-id="7kIjBeoGoTYikHjmRJQb0H"><span data-page-node-id="b3gJOT4GXcNBIcnm3fJoAy">D 地面</span><b id="roD" data-page-node-id="mItB6OxnQTzeRKWv5HlkXc">20.0</b><em data-page-node-id="N60u9XoxkAFijD1eWOE9jZ">cm</em></div>
+                <div class="ro" data-page-node-id="t0NHh917RWUWzedrRalleP"><span data-page-node-id="MfBuPrrcJQj2QGagi45E7Q">LUX 照度</span><b id="roLux" data-page-node-id="PO4aW64wZKs12o8VfLq3qn">420</b><em data-page-node-id="Lcd7ZUR2uHb8IHQuupOg0s">lx</em></div>
+                <div class="ro" data-page-node-id="KPCkIiKY7OroGKSQegLfhg"><span data-page-node-id="P0zbQg2SBE73Qn166hNZ0B">状态机</span><b id="roState" class="st" data-page-node-id="aVaw5oOXOiiZJGbHvAGbNS">SAFE</b></div>
+                <div class="ro" data-page-node-id="MUR4CugiBLNouk8NqjAIsd"><span data-page-node-id="6Aoa92BE7Lo8uQCaA1OfTN">场景</span><b id="roScene" class="st" data-page-node-id="8CeC50GahfHr7fwnxBpTZz">corridor</b></div>
+              </div>
+              <table class="kv" style="margin-top:16px" data-page-node-id="V7I6vhFGGanKgpBIRBcdVo">
+                <tr data-page-node-id="6d2A0kx11u2A4qEoQy7hxI"><td data-page-node-id="6AqmCFIIN12HkHmZ6fApAd">采样率</td><td data-page-node-id="pH4O0mnrQVvCdVnHvJgHsv">10.0 Hz · 帧间隔 100 ms</td></tr>
+                <tr data-page-node-id="R4xUsYbpQPUVXeJ1CV60tT"><td data-page-node-id="KNX9ijud3EPKbLuLafEKF1">链路质量</td><td data-page-node-id="ftDZNZL3bXqy0f7I2gBxee">RSSI −58 dBm · 丢包 0.02%</td></tr>
+                <tr data-page-node-id="gXzlaTYfq4oH8jelPAWQOO"><td data-page-node-id="NAnYC8hGLlsHa6LI0zhwPQ">缓冲窗口</td><td data-page-node-id="turP4OJwnvbSYnrVi24gcA">300 帧（30 秒）</td></tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel span-6" data-page-node-id="J95eeEmGK8ABc79hfYcWBB">
+            <div class="p-head" data-page-node-id="HqmqjFAqgDh1jwxgOzfeKA"><h3 data-page-node-id="CI0E6jY71TNpKQ5KUknnF3">MPU6050 · 三轴加速度 (g)</h3>
+              <div class="p-tools" data-page-node-id="mtWGGUgjb9z5Q5JVAEXWOB">
+                <span class="lg" data-page-node-id="Gyl5WHhmKnx5O5vtBgXkhI"><i style="background:#B23A2E" data-page-node-id="HFSfxwcayzXfn0p9ZWX6DE"></i>ax</span>
+                <span class="lg" data-page-node-id="N4KfyGsZLSD1UNs4b5GHlm"><i style="background:#14130F" data-page-node-id="5zdycGt6M7ZzjvAi87PxYT"></i>ay</span>
+                <span class="lg" data-page-node-id="19TItJRG4AfsH2OmZ8r57C"><i style="background:#9C968C" data-page-node-id="XhODLCjUIAHuN64Pnj1UDu"></i>az</span>
+              </div>
+            </div>
+            <div class="p-body chart-h-sm" data-page-node-id="mFdBN92U74wBvxBe8EXblW"><canvas id="cAccel2" data-page-node-id="0u4TGortJpKDkA4DVoKOnj"></canvas></div>
+          </div>
+
+          <div class="panel span-3" data-page-node-id="ezvxOuwhAnOukYmhND8qqD">
+            <div class="p-head" data-page-node-id="9SQgLM3XJwDtGZ6Snz3fid"><h3 data-page-node-id="Qsy7CS62GUlyWjc6aexLAJ">俯仰角</h3></div>
+            <div class="p-body chart-gauge" data-page-node-id="9HUoanK8dy1DD4XelEzNn3"><canvas id="gPitch" data-page-node-id="YwcbAnn6T8zn1pbqjGexw2"></canvas></div>
+          </div>
+
+          <div class="panel span-3" data-page-node-id="62NC8pWBujV11Ye7CeMKSB">
+            <div class="p-head" data-page-node-id="TZW7BHkMVAs3hUk7q4CmVl"><h3 data-page-node-id="wfzOhVG9V4CVbyzM721aAV">横滚角</h3></div>
+            <div class="p-body chart-gauge" data-page-node-id="9d4oSJGFsaAu4FoOOyx9Py"><canvas id="gRoll" data-page-node-id="LXoliEIGPv7emaOuI2kZEp"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           传感器诊断
+      ============================================================ -->
+      <section class="page" data-page="sensors" data-page-node-id="eACalAvAOVlUCDk5sFeLL1">
+        <div class="pg-head row-head" data-page-node-id="azypG24Opmc3WZJiswwc7g">
+          <div data-page-node-id="yDT793oLbcfJiYMlbVBTKZ">
+            <h1 data-page-node-id="drVYuWFiyeecFnzhD0NEwW">传感器诊断</h1>
+            <p data-page-node-id="ESa587KpBwSJeBxgXUasVv">标定偏差、噪声水平与在线状态。故障可主动注入以验证降级逻辑。</p>
+          </div>
+          <div class="head-actions" data-page-node-id="nzE5N8XhCAIxtsBmSqTZDr">
+            <button class="mini" id="btnRecal" data-page-node-id="P5aNUxCKWCjGi0mGDtHBBK">全部重新标定</button>
+            <button class="mini warn" id="btnFault" data-page-node-id="Wa8uaIbspWg8iXAVGGQ656">故障注入</button>
+          </div>
+        </div>
+
+        <div class="grid" id="sensorGrid" data-page-node-id="9nWNLHleQJGDIiiZsACfal"></div>
+
+        <div class="panel span-12" style="margin-top:14px" data-page-node-id="h08JzkYUWWfLgVHW9V440I">
+          <div class="p-head" data-page-node-id="2lCe9xm8bBFhMoITwrF0FT"><h3 data-page-node-id="ZJUKYwqE5TKldOPuKM6xI4">降级策略验证</h3><span class="p-tag" data-page-node-id="eFCDGEiP7pmi3H1UIgAWeP">注入故障后系统应如何表现</span></div>
+          <div class="p-body" data-page-node-id="lLZeNusuOhytjk8d3CDGwN">
+            <table class="tbl" data-page-node-id="rAqGfXvt46gy6YvWJq32Cw">
+              <thead data-page-node-id="oDRGUgbSZJz4F9Kqh1seOb"><tr data-page-node-id="SW8mbAR4P0kp2FMhe9rpVT"><th data-page-node-id="yzaMvd4ArFydkQBGyCtUvW">故障</th><th data-page-node-id="g9b5BEsP3MYAUgOn4KijOh">检测方式</th><th data-page-node-id="R18LB2AAg65lsa4iVA4Ca3">预期降级行为</th><th data-page-node-id="qbdtxnbSfxRIMAghK9PFmv">当前</th></tr></thead>
+              <tbody data-page-node-id="yB4kZpC7iEhSxhjNORD2DB">
+                <tr data-page-node-id="SwYLZOOye5r7UtvxOo7noG"><td data-page-node-id="geEa0SAKFSCOm2QPCDjNXZ">前方超声波断线</td><td data-page-node-id="Na4YaGXMU0PnItoWl9KFUn">连续 3 帧无回波</td><td data-page-node-id="Kr31vG6bOGx49IKYuMe4o5">切换视觉测距，语音提示"前方传感器异常，已切换备用感知"</td><td data-page-node-id="g2peqXFU41tg7DXlCBZfLD"><span class="badge ok" data-page-node-id="t18Z04AGW1pKVKv65eM3rR">未触发</span></td></tr>
+                <tr data-page-node-id="iBSBU1cavd9cvRWOllCShE"><td data-page-node-id="O1O0zAhPMvcxX1LugOowmJ">摄像头离线</td><td data-page-node-id="LEGPCzrDLDuUpRTbv7QIIz">推理超时 &gt; 1s</td><td data-page-node-id="mqvxVq0QzBCizl8X4fhYvV">退回纯超声波模式，避障等级不变，仅失去类型判别</td><td data-page-node-id="t01skCjGEfSgqxC9XMu5pY"><span class="badge ok" data-page-node-id="venWIRU2FsPCDmZGzkmyIJ">未触发</span></td></tr>
+                <tr data-page-node-id="e3WpncFklQYWn09ZCIvSFj"><td data-page-node-id="Whu7wJ17rHByshkVtPU2i8">光照传感器饱和</td><td data-page-node-id="R9iJJXoj7ahSf7MsXOsLRH">读数 &gt; 900</td><td data-page-node-id="gpwuZCRE3wJLcaug56RVC2">LED 按时间策略兜底（18:00–07:00 常亮）</td><td data-page-node-id="NRhrwWXrFMT8CVELEyWhgO"><span class="badge ok" data-page-node-id="7BH3CzdlWrQ22PfPunOmK9">未触发</span></td></tr>
+                <tr data-page-node-id="hSDipN8NsZFLBS9ryiVUqt"><td data-page-node-id="bPPGgHKOhSozHBuW5jB06a">MPU6050 数据抖动</td><td data-page-node-id="8v2yPumpbl32kxItR1aGKH">方差 &gt; 阈值</td><td data-page-node-id="OFxGOhEGu9XuErCWMnkVRJ">提高摔倒判定阈值，避免误报</td><td data-page-node-id="dRU6nH4aIXfCO1AINFK2JA"><span class="badge ok" data-page-node-id="RRBLe8tudlXgQraiskY7uB">未触发</span></td></tr>
+                <tr data-page-node-id="oTrSEOMPpfDiINiROrDr7a"><td data-page-node-id="wi6DSDlTAgbZuuGZZKFFD6">MAX30102 无脉搏波</td><td data-page-node-id="JpforT7s5DznGFhzr0fyIu">连续 5 秒无有效 PPG</td><td data-page-node-id="d2BnnZVKHroc8TRvdWV9uz">停止血氧播报，界面对应两项显示「无数据」，不猜测数值</td><td data-page-node-id="5loK7KSNKWe9xl6R0uTYr5"><span class="badge ok" data-page-node-id="HragYXAWI3tLP3IozCcp5C">未触发</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           算法调参
+      ============================================================ -->
+      <section class="page" data-page="tuning" data-page-node-id="ArW6lB0Jd3i5fzT0DWQ6sU">
+        <div class="pg-head row-head" data-page-node-id="eDDdLHmbjhGdw3RCm2jDWN">
+          <div data-page-node-id="U8qkcG623yRmu8UXBAC37Z">
+            <h1 data-page-node-id="aw4M5z5o5lYTD00bcqPAFQ">算法调参</h1>
+            <p data-page-node-id="1hZD22ZC4JRqmYsFCLqs4L">阈值改动先在本地仿真里跑一遍，确认误报率后再下发到固件。</p>
+          </div>
+          <div class="head-actions" data-page-node-id="JpZ7Cff244TffiMzEj7s1B">
+            <button class="mini" id="btnReset" data-page-node-id="xTAICkFCm6OpZHpGg0CxUS">恢复默认</button>
+            <button class="mini primary" id="btnPush" data-page-node-id="1vDo5gkROMpIwjWuzaZOGD">下发到设备</button>
+          </div>
+        </div>
+
+        <div class="grid" data-page-node-id="BtCrtt14SMjCSGhnqPfGat">
+          <div class="panel span-5" data-page-node-id="FS37G2XTmNIc2GvZT0kr0F">
+            <div class="p-head" data-page-node-id="bN9jl6OFWAogQ4FegwRUjP"><h3 data-page-node-id="q1lrcAELCM0IST5V2jy2Gd">阈值</h3><span class="p-tag" data-page-node-id="v3Opmlett9GweXibjqVFD4">写入 EEPROM</span></div>
+            <div class="p-body" data-page-node-id="LNISaEpMSEDCvPFb6uFFeh">
+              <div class="tune-list" id="tuneList" data-page-node-id="uGfvAtpqOFhWFvF2Xrir3q"></div>
+            </div>
+          </div>
+
+          <div class="panel span-7" data-page-node-id="BZdwphFDlDkqEZ6ACpsswo">
+            <div class="p-head" data-page-node-id="dB0OXdfzsPKHQ1nFcMtNaC"><h3 data-page-node-id="BStZUZEZx3XRps1X5BzcCr">影响仿真</h3><span class="p-tag" id="simTag" data-page-node-id="mlhWh9jHvuhLiC47AUHL72">基于近 300 帧回放</span></div>
+            <div class="p-body pb-flex" data-page-node-id="jChiKiSEkb5iAm7jfyRXxo">
+              <div class="impact-row" data-page-node-id="aUofklULfzmrnvh9Gp2411">
+                <div class="imp" data-page-node-id="XY2PLjMZjCr7qwUHGKgwzA"><span data-page-node-id="AhDWALIdcHBtnMd9NYGe8Y">预计急停次数</span><b id="impStop" data-page-node-id="9pZjMgce51sSkS6a47tSC2">—</b></div>
+                <div class="imp" data-page-node-id="BjA56bsZ87kLYNhRZQIN2H"><span data-page-node-id="sJVfYovXTfvB4xmdNfYeRw">预计预警次数</span><b id="impWarn" data-page-node-id="ZUDCwAGTTUPAbJQhkHmgWT">—</b></div>
+                <div class="imp" data-page-node-id="yC0zOWqm8CMcAz4qQkfVba"><span data-page-node-id="K8o35mei6fSjwROZPC8vge">误报风险</span><b id="impFp" data-page-node-id="NXRLuHjHxE1D6NDMga94pW">—</b></div>
+              </div>
+              <div class="chart-fill" data-page-node-id="Ec76WNc9gBtc4fSCV6SGQl"><canvas id="cTune" data-page-node-id="AIem6f09aX7HVWEqFY5Vjw"></canvas></div>
+              <p class="hint" id="tuneHint" style="margin-top:0" data-page-node-id="JULmiW3Ssfl5DUIDFxBedv">拖动阈值观察曲线上的判定线。</p>
+            </div>
+          </div>
+
+          <div class="panel span-12" data-page-node-id="Jmggrims0s3tzeqAtFoMpA">
+            <div class="p-head" data-page-node-id="L3BzlOTJ2bb8O7hRPnsKCC"><h3 data-page-node-id="s94g6XrNFiMBDHB6Yv3hLt">下发记录</h3></div>
+            <div class="p-body flush" data-page-node-id="wD7xvgom3EujxRmD6Ce4cv">
+              <table class="tbl" data-page-node-id="7g2AA8wxxD4l4OS9fv2e5Q">
+                <thead data-page-node-id="AXqUkdfBrASYJrWauyjgoX"><tr data-page-node-id="PaN4ijBeUadFZsuZYR1vy3"><th data-page-node-id="OtsFYaUXhiPCioNTt7fW5Q">时间</th><th data-page-node-id="bXDEZMxE3Zj7clwf5HWxVT">参数</th><th data-page-node-id="zJAeUykc0uwuCuvtLy9gba">旧值 → 新值</th><th data-page-node-id="wx3KSfaCCveGgFncxsq3Ev">操作者</th><th data-page-node-id="w9ziAwCAVNrnb7PWhC0LZo">结果</th></tr></thead>
+                <tbody id="pushLog" data-page-node-id="GMMWypmZP2RAmyj71eQdOf">
+                  <tr data-page-node-id="iP3I5Fkd77J384AwbC395C"><td colspan="5" class="empty" data-page-node-id="TwOHQXGHzTBNAoLyxeix7x">暂无下发记录</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           视觉模型
+      ============================================================ -->
+      <section class="page" data-page="model" data-page-node-id="51ueFgf8P7IDlgKuHSPAjd">
+        <div class="pg-head" data-page-node-id="xjjCQvLoRGud1GFAEkb88d">
+          <h1 data-page-node-id="LuI8ObyQMI7b2NMLhncKzn">视觉模型</h1>
+          <p><span class="badge warn">模型未接入</span> 固件 <code>HAS_ESP_LINK=0</code>，真机不上报图像，视觉类别恒为 <code>none</code>。本页数字是训练阶段的离线评估与设计目标，<b>不是本机推理结果</b>。</p>
+        </div>
+
+        <div class="grid" data-page-node-id="9NpHGDq3hN5ThV2Au2FGXF">
+          <div class="panel span-4" data-page-node-id="8ar0tUsDStAvpwi7SLIzKc">
+            <div class="p-head" data-page-node-id="fHS6zmHtaGnsuqI1rYtVjS"><h3 data-page-node-id="nz0klxoyt2OTxu7fehrfDE">各类别准确率</h3><span class="badge warn" data-page-node-id="iy1Uzuydl1g6wEDVZEOmoR">离线评估 · 未实测</span></div>
+            <div class="p-body" data-page-node-id="1UUwIGncQKamAlkxLM2Ig9">
+              <div class="cls-list" id="clsList" data-page-node-id="QY8SuulDGrrFuELqBueQAt"></div>
+            </div>
+            <div class="p-foot" data-page-node-id="mRlng8f4fX0WatrJ0Yj8I6">
+              <span data-page-node-id="ssGovNRbSop1Xu32pTOmkr">离线 Top-1 <b data-page-node-id="q9aH2ZEVuof37BiGTySA0K">92.4%</b></span>
+              <span data-page-node-id="ukqQ1yuSm3lr8Vi99RPta6">离线加权 F1 <b data-page-node-id="yPhpmBPsGiwjL9NANzqP4H">0.918</b></span>
+            </div>
+          </div>
+
+          <div class="panel span-5" data-page-node-id="00zx5TEfbRHvFSsiBYZ0aO">
+            <div class="p-head" data-page-node-id="uxcGutT7cCLWVlHpAdxefD"><h3 data-page-node-id="HFwlY723GKYn7INPqmO8ak">混淆矩阵</h3><span class="badge warn" data-page-node-id="MrQ4rRZXPefxAncwonriZn">离线评估 n=1,240</span></div>
+            <div class="p-body" data-page-node-id="B7SFwyvil4Oku25WDOngPX">
+              <div class="cm" id="cm" data-page-node-id="5IdNurapunB6qKEvxmVcjy"></div>
+            </div>
+          </div>
+
+          <div class="panel span-3" data-page-node-id="kXF47FF6eiyAgE55VtKEnD">
+            <div class="p-head" data-page-node-id="zfumT6PCPoP0FKV4Aq8TJN"><h3 data-page-node-id="EK3MxvqemVWxBGehKIAVdq">实时置信度</h3></div>
+            <div class="p-body" data-page-node-id="YEgcRpjUCU23oruw9CpBzr">
+              <div class="conf-live" id="confLive" data-page-node-id="Zu4wVWdua6rwrJ0ARIXSof"></div>
+            </div>
+          </div>
+
+          <div class="panel span-6" data-page-node-id="2PDy0whHiSgCCYdItIhCEP">
+            <div class="p-head" data-page-node-id="23QyEZs82GHQd6zXfS0wtO"><h3 data-page-node-id="lFhBq2ldfFwGkpkSAOHTrJ">推理耗时分布</h3><span class="badge warn" data-page-node-id="Aurrxf1ksKDrJsWV5FNADZ">离线评估 · 未实测</span></div>
+            <div class="p-body" data-page-node-id="fF9IHTAv3dnl29Op1VpvG8"><div class="hist" id="hist" data-page-node-id="w2bc2GAtR5ZULLZBIG2aLt"></div></div>
+          </div>
+
+          <div class="panel span-6" data-page-node-id="bDMI4siPu7IroGAuhGSPUE">
+            <div class="p-head" data-page-node-id="GBFAHBDDRC0rlF5p89VIsM"><h3 data-page-node-id="9CJMX8HkCfhB2m7xRY8Y0T">模型信息</h3></div>
+            <div class="p-body" data-page-node-id="zqLdMZeJI3gFciaBST3FTq">
+              <table class="kv" data-page-node-id="QwdvUKycphe06k5zHaiJjn">
+                <tr><td>部署状态</td><td><span class="badge warn">未接入</span> 固件 <code>HAS_ESP_LINK=0</code>，无摄像头取流代码</td></tr>
+                <tr data-page-node-id="UVChdbBpCO0LCBYh66BsoK"><td data-page-node-id="60Z402HGIhUyAOF5RaE3B4">架构</td><td data-page-node-id="c8K6A7gacCGCAQfmyCz9tb">MobileNetV2 0.35 / Edge Impulse <i>（设计目标）</i></td></tr>
+                <tr data-page-node-id="t6JCD2haWPwEvo7E3DHILp"><td data-page-node-id="HziZeVbUGYzZVhtM4AVLKd">输入</td><td data-page-node-id="Y5grWfycYy4HWTR3GQMVs7">160 × 120 RGB</td></tr>
+                <tr data-page-node-id="59mOnysBGDnV3HBGxhnMkT"><td data-page-node-id="D9JiMYKSLjlggjuf8ZVIMd">量化</td><td data-page-node-id="bobEBfQzDCRRbsbSx0mv6R">INT8（训练后量化）</td></tr>
+                <tr data-page-node-id="9l95DyC9l8O4SJUgfFdvED"><td data-page-node-id="cbbUJjw1BLVQHChuhTa3cY">Flash 占用</td><td data-page-node-id="vZ0VCAnUflb5F2bpcAk1Ws">412 KB / 4 MB</td></tr>
+                <tr data-page-node-id="xgUPGX1UESqqyvYvHPmaPR"><td data-page-node-id="geWXNeghlvYn2ARaORFuMc">RAM 峰值</td><td data-page-node-id="DtiXn6Af1lNIfYm68NEN0q">186 KB / 320 KB</td></tr>
+                <tr data-page-node-id="5y3FPKwEnfYfOgp9oL5CdB"><td data-page-node-id="XJxMFaTC2DcdQ4x0h5AVSb">平均推理</td><td data-page-node-id="R5lc8IUMWmiL4UpwFQA1nX">196 ms <i>（设计目标，未实测）</i></td></tr>
+                <tr data-page-node-id="9ThtwysMN3NXBcpkzNOUaa"><td data-page-node-id="Mdk2FzFXTTfg70yMKNkFnO">训练样本</td><td data-page-node-id="f7EefBoODHAC5FCGSColu8">3 类场景 × 420 张 + 负样本 300 张</td></tr>
+                <tr data-page-node-id="bUhGI4MX4AJhYDeUwPFNEf"><td data-page-node-id="zhETVKzi8UGPmU2vPogSEJ">隐私</td><td data-page-node-id="ahbrmgYE1BrmOflCJDG5I0">图像仅在 RAM 中处理，不写入 SD、不上传</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           日志流
+      ============================================================ -->
+      <section class="page" data-page="logs" data-page-node-id="6xCn0F06bHZYo2vCObWoC1">
+        <div class="pg-head row-head" data-page-node-id="YHwEjGdxiCreVqCOBCUCjF">
+          <div data-page-node-id="mH7caen6poMduVGrEV1W7o">
+            <h1 data-page-node-id="lOYBECzOv1B8rCYEq6w0la">日志流</h1>
+            <p data-page-node-id="jtBruxMwWF5lzFyHHMdRJC">串口 115200 · 8N1 · 实时镜像。</p>
+          </div>
+          <div class="head-actions" data-page-node-id="UR3S6Jn4hPFbETDRA4QR7N">
+            <div class="seg-mini" id="logFilter" data-page-node-id="UjC3CfxyW5H3hcVZK00EK3">
+              <button data-f="all" class="is-on" data-page-node-id="v4eGBdgLGiwndF95nLgykE">全部</button>
+              <button data-f="warn" data-page-node-id="rTkIQE6d9Hdxp2VNvMl1I0">告警</button>
+              <button data-f="err" data-page-node-id="OcWq5QGY5TtVz4gAkjUVdb">错误</button>
+            </div>
+            <button class="mini" id="logClear" data-page-node-id="1MXtkLuVUrY9cGDoYa4l8k">清空</button>
+            <button class="mini" id="logPause" data-page-node-id="SHky4NVXsRSTTn1A8hYV5U">暂停</button>
+          </div>
+        </div>
+
+        <div class="panel" data-page-node-id="uCfl9qD3V1Xv4cxUdLACiR">
+          <div class="p-head" data-page-node-id="NsnbIeNQ3o0oKu3DZ1stkU"><h3 data-page-node-id="mhcKUQl5irTzdDvX36kxxS">/dev/ttyUSB0</h3><span class="p-tag" id="logCount" data-page-node-id="j6x9wlMZ96zFA6KZpD9jHQ">0 lines</span></div>
+          <div class="p-body flush" data-page-node-id="vVcRtTNpxP5MPiNc218LCN">
+            <div class="term" id="term" data-page-node-id="zkgOl9JJXBbpVwyDJjSFth"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           陪伴智能体
+      ============================================================ -->
+      <section class="page" data-page="agent" data-page-node-id="agPage001">
+        <div class="pg-head" data-page-node-id="agHead001">
+          <h1 data-page-node-id="agHead01T">陪伴智能体</h1>
+          <p data-page-node-id="agHead01P">对话、情感逻辑、TTS 全部在手机端跑，拐杖只上传传感器数据。这里能看到它说了什么、为什么说，以及安全告警是怎么把话头掐掉的。</p>
+        </div>
+
+        <div class="grid" data-page-node-id="agGrid001">
+          <div class="panel span-8" data-page-node-id="agPanelChat">
+            <div class="p-head" data-page-node-id="agChat01H"><h3 data-page-node-id="agChat01T">对话记录</h3><span class="p-tag" id="agCount" data-page-node-id="agChat01C">0 条</span></div>
+            <div class="p-body flush" data-page-node-id="agChat01B">
+              <div class="ag-rows" id="agRows" data-page-node-id="agChat01R"></div>
+            </div>
+          </div>
+
+          <div class="panel span-4" data-page-node-id="agPanelState">
+            <div class="p-head" data-page-node-id="agState01H"><h3 data-page-node-id="agState01T">运行状态</h3><span class="p-tag" id="agRun" data-page-node-id="agState01C">idle</span></div>
+            <div class="p-body pb-flex" data-page-node-id="agState01B">
+              <table class="kv" data-page-node-id="agState01K">
+                <tr data-page-node-id="agS1"><td data-page-node-id="agS1a">对话引擎</td><td id="agEngine" data-page-node-id="agS1b">本地规则</td></tr>
+                <tr data-page-node-id="agS2"><td data-page-node-id="agS2a">兜底策略</td><td data-page-node-id="agS2b">云端失败自动转本地</td></tr>
+                <tr data-page-node-id="agS3"><td data-page-node-id="agS3a">语音识别</td><td id="agAsr" data-page-node-id="agS3b">检测中</td></tr>
+                <tr data-page-node-id="agS4"><td data-page-node-id="agS4a">唤醒词</td><td id="agWake" data-page-node-id="agS4b">小杖</td></tr>
+                <tr data-page-node-id="agS5"><td data-page-node-id="agS5a">连续行走</td><td id="agWalk" data-page-node-id="agS5b">0 分</td></tr>
+                <tr data-page-node-id="agS6"><td data-page-node-id="agS6a">近 3 分钟避障</td><td id="agHits" data-page-node-id="agS6b">0 次</td></tr>
+                <tr data-page-node-id="agS7"><td data-page-node-id="agS7a">安全抢占</td><td data-page-node-id="agS7b">危险帧直接 cancel</td></tr>
+              </table>
+              <button class="mini" id="agClear" style="width:100%;margin-top:auto" data-page-node-id="agClear01">清空对话记录</button>
+            </div>
+          </div>
+
+          <div class="panel span-12" data-page-node-id="agPanelTrig">
+            <div class="p-head" data-page-node-id="agTrig01H"><h3 data-page-node-id="agTrig01T">主动开口 · 手动触发</h3><span class="p-tag" data-page-node-id="agTrig01C">绕过冷却，用于演示</span></div>
+            <div class="p-body" data-page-node-id="agTrig01B">
+              <div class="ag-trig" data-page-node-id="agTrig01R">
+                <button class="mini" data-ag="walk" data-page-node-id="agTrigWalk">久走 · 该歇会儿了</button>
+                <button class="mini" data-ag="spo2" data-page-node-id="agTrigSpo2">血氧偏低</button>
+                <button class="mini" data-ag="obstacle" data-page-node-id="agTrigObs">障碍密集</button>
+              </div>
+              <p class="hint" data-page-node-id="agTrig01N">这三句不经过大模型，纯本地规则判定，断网也生效。真实触发条件是：连续行走 20 分钟、血氧低于 94% 持续 6 秒、3 分钟内 4 次避障。</p>
+            </div>
+          </div>
+
+          <div class="panel span-12" data-page-node-id="agPanelEp">
+            <div class="p-head" data-page-node-id="agEp01H"><h3 data-page-node-id="agEp01T">云端接入</h3><span class="p-tag" data-page-node-id="agEp01C">OpenAI 兼容</span></div>
+            <div class="p-body" data-page-node-id="agEp01B">
+              <div class="ag-ep" data-page-node-id="agEp01R">
+                <input id="agEp" type="text" placeholder="http://127.0.0.1:8790/chat" data-page-node-id="agEp01I">
+                <button class="mini" id="agSave" data-page-node-id="agEp01S">保存</button>
+                <button class="mini" id="agTest" data-page-node-id="agEp01T">测试</button>
+              </div>
+              <p class="hint" data-page-node-id="agEp01N">浏览器不能直连厂商：Key 会被拿走，厂商也不给 CORS。先跑 <code>node server/agent-proxy.js</code>，这里填代理地址。代理同时支持豆包、通义、DeepSeek 和本机 Ollama。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           安全审计
+      ============================================================ -->
+      <section class="page" data-page="security" data-page-node-id="gs8ijYQuk2LMjXN6YlEVEa">
+        <div class="pg-head" data-page-node-id="TmdwosdTDhG1BCaN16Hbhj">
+          <h1 data-page-node-id="NPNp4AC0P7PthvBcdvyTJ1">安全与隐私审计</h1>
+          <p data-page-node-id="DyX59lwHDBDHQKkIAMNhhH">数据流向、权限矩阵、审计链完整性。开发端本身就是最高权限面，所以它自己也要被审计。</p>
+        </div>
+
+        <div class="grid" data-page-node-id="DOcEcygPxiTFP0bag3iC9y">
+          <div class="panel span-4" data-page-node-id="Qq03C9QcP5JK1q6Pb8B43c">
+            <div class="p-head" data-page-node-id="K396BiR8ucagEgyvFwSlyi"><h3 data-page-node-id="wc2ASFmBjGxT813F7QgvrD">审计链</h3><span class="p-tag" id="chainTag" data-page-node-id="woyTZiyuOZvLZIqlz2uF4i">校验中</span></div>
+            <div class="p-body pb-flex" data-page-node-id="WCFZJSH8kZpEVpOrtqMNsp">
+              <div class="chain-stat" id="chainStat" data-page-node-id="MZpaB1llkpssUe75mpsond"></div>
+              <table class="kv" style="margin-top:2px" data-page-node-id="F4RKsuoX15Da7jD9De4pr7">
+                <tr data-page-node-id="wNVsNPO860D5ZbvUmcuM0p"><td data-page-node-id="x6ZWpvg3oFqXDQ48Rd3BH6">链式算法</td><td data-page-node-id="H7u4P6Xs9xQg4z3YpwxK3n">SHA-256 · 每条含前一条摘要</td></tr>
+                <tr data-page-node-id="mMO7ONDgrNHyMDkzmjVMaD"><td data-page-node-id="sgm0aeholEgv0BVCwexd7H">写入方</td><td data-page-node-id="zk3NhvkTi6RU8pfCr3LvsY">固件 / 本机控制台</td></tr>
+                <tr data-page-node-id="oyus0sJZm08d2JjZH0bF6i"><td data-page-node-id="GbdcZ3KqKLrskBZknsxklC">保留策略</td><td data-page-node-id="4hwelt3sOqaa9zT9XZg2I2">本地 30 天，不上传</td></tr>
+              </table>
+              <button class="mini" id="btnVerify" style="width:100%;margin-top:auto" data-page-node-id="PxNrCGT14EtKkp41RqD4wj">重新校验</button>
+            </div>
+          </div>
+
+          <div class="panel span-8" data-page-node-id="MGhWkMUYJ3EAe8CMOlhNk7">
+            <div class="p-head" data-page-node-id="cdiXQBDA4nTBgeJbD7PpfD"><h3 data-page-node-id="1gdQbTf3jc6AuVnUhyAnID">最近记录</h3><span class="p-tag" data-page-node-id="R4sAg2NWBYhIakzXD6ApfV">本地哈希链</span></div>
+            <div class="p-body flush" data-page-node-id="OWNZK8uzIoeNpLoHBnJiUs">
+              <div class="audit-rows" id="auditRows" data-page-node-id="l0I7LXfzXJHSrMd62ty7Il"></div>
+            </div>
+          </div>
+
+          <div class="panel span-12" data-page-node-id="FYvHJmZS9EsFitXwd2aQ2P">
+            <div class="p-head" data-page-node-id="oXIebuXOvsFhoAZsBKGWej"><h3 data-page-node-id="Ws8G8hQY0AX2V9H86jxGLM">权限矩阵</h3><span class="p-tag" data-page-node-id="xZpIHnS5Wr2m6qWGjn6GyJ">最小可见原则</span></div>
+            <div class="p-body flush" data-page-node-id="XeayGB7Jfw8WY4fOC9BOtF">
+              <table class="tbl matrix" data-page-node-id="Ngp94PJ0q1UZH6VcEZOKCL">
+                <thead data-page-node-id="7uoQWHKk7sEeHldC08mVET">
+                  <tr data-page-node-id="zF5Qv3XGm6qPZVV9C2lgHF"><th data-page-node-id="NAfL24isGsDn9wok6b3qeX">数据类型</th><th data-page-node-id="GPN2De7zU6z0vjAtDhkKQS">使用者本人</th><th data-page-node-id="vCnKzbU4b0J6c2OlNr08FW">家属 / 照护人</th><th data-page-node-id="zeqp8CgQSZYoklq3plErMX">开发者</th><th data-page-node-id="xAn9vjGJEV7QIyp4ctPeOn">云端</th><th data-page-node-id="TxyJDl2rpXhvH4N3K6q44v">说明</th></tr>
+                </thead>
+                <tbody data-page-node-id="00iCRpOo3dQEirItwFfgrk">
+                  <tr data-page-node-id="WqSi30Snlsap0kyzrc5FE1"><td data-page-node-id="oUP1D49kjuXEKFB0slvH63">实时距离 / 姿态</td><td class="y" data-page-node-id="kkCXEm8e0XvV2MfVbPHNTY">✓</td><td class="n" data-page-node-id="EnIPTETE3Ms2wJTSJyOBkZ">—</td><td class="y" data-page-node-id="lSYHEfk1xaIUJcEnY4tlYq">✓</td><td class="n" data-page-node-id="jIVmOvM7i4BAaMBmLojGGI">—</td><td data-page-node-id="QkH6Gg7DJQ48IdAx00PmOE">仅设备与手机本地</td></tr>
+                  <tr data-page-node-id="TwHfZwx5IDBPTHdIVrUBGH"><td data-page-node-id="wrdG5J4MzafZ9S3UQAPv6V">摄像头图像</td><td class="n" data-page-node-id="JzUfx9wB29z8pupc07IqsG">✕</td><td class="n" data-page-node-id="wk7zBNUiahmbbCBef7hh0L">✕</td><td class="n" data-page-node-id="JnGcC9FOrTpSPmtOJfe0iF">✕</td><td class="n" data-page-node-id="dmEMn773o9YQaCSX9HiCXc">✕</td><td data-page-node-id="lWsnA3wsDoXxppTYZ5M48m">端侧推理，不留存</td></tr>
+                  <tr data-page-node-id="r8bzGiQ50h7JSEDCee7gsv"><td data-page-node-id="hLLQDg9Y3a3jGbDrZQgawd">安全状态</td><td class="y" data-page-node-id="cFgPjjtRJIl7rhlPapVf3M">✓</td><td class="y" data-page-node-id="wnt0ySmYZNARYms0TWWkMF">✓</td><td class="y" data-page-node-id="2cBTUqW6M5aeayrkyDzRW8">✓</td><td class="n" data-page-node-id="NbOTAVYaRwyNu2ooLngsAq">—</td><td data-page-node-id="u9k5Pxs147fsQNIy1Ky3Xh">家属需单独授权</td></tr>
+                  <tr data-page-node-id="2bsW5nEsdDtyIBXtFnDQVx"><td data-page-node-id="6qaBQczAiDFeT7VYfs4XIW">实时位置</td><td class="y" data-page-node-id="udvj0dmJxSMg7ILEerjV77">✓</td><td class="y" data-page-node-id="9IaUDkTHxWB6VI2vnUDxsB">✓</td><td class="n" data-page-node-id="BH5JdaUhAeAvEw0aXryAMg">—</td><td class="p" data-page-node-id="yFGKefHKDDvLWnSn6f6QyS">✎</td><td data-page-node-id="6TdvrTAdgxNJhWyQ74rX9M">出行中共享，到家停止</td></tr>
+                  <tr data-page-node-id="l0sXyUOXxccYhaNqYFUMvi"><td data-page-node-id="C3grXBGND56DQQiIhLS0Pk">健康 / 步态</td><td class="y" data-page-node-id="c0FEW91GG7hFGfvXoD2bmt">✓</td><td class="p" data-page-node-id="iTcNUrBaLTyaUcIL5sJ7GC">✎</td><td class="n" data-page-node-id="fYB0AOcZYsEA5cDBE4GsU3">—</td><td class="n" data-page-node-id="5lPMcWOkq2M3cKzf1r90FK">—</td><td data-page-node-id="xueg8axiVIJTm1z5c7KMa8">默认关闭，可单独授权</td></tr>
+                  <tr data-page-node-id="OYMmmxNoHwt2HlWMMyU83T"><td data-page-node-id="VBq4x3EEsJnOFHzn9VhQZ5">账号与口令</td><td class="y" data-page-node-id="fqddAbgHbnorBqrTBmyPz3">✓</td><td class="n" data-page-node-id="KCBH6g7UrKrWgcjtAJawFa">✕</td><td class="n" data-page-node-id="aGNI09rGi8w4iqVxfqg7Lc">✕</td><td class="n" data-page-node-id="EDsuh3PbOFzSqPylYFsx4P">✕</td><td data-page-node-id="2qJdu75BGRrLm8RBR9i2Es">PBKDF2 派生，不存明文</td></tr>
+                  <tr data-page-node-id="6eubBy6NFNasYC4fC5Jidv"><td data-page-node-id="AgciC8VvUFARO0Vk32wdGn">审计日志</td><td class="y" data-page-node-id="7jEZLUWxt38XZLn5je1jEb">✓</td><td class="n" data-page-node-id="OyCSxrBHJEwBqHoC08QStU">—</td><td class="y" data-page-node-id="waaaMOCYCkC2P0Rmp9ndsb">✓</td><td class="n" data-page-node-id="xnVeY8zJbkFIqzhzX0MEFn">—</td><td data-page-node-id="2gU3SlDGtAYzYlKyC6gDEz">链式哈希防篡改</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel span-12" data-page-node-id="31ekRSHrCQHnrsylW4hyzx">
+            <div class="p-head" data-page-node-id="tMjfBaT75Yyl8XjL0iKYRi"><h3 data-page-node-id="V1J9UzPiMy99TEItkK5PA3">数据流向</h3></div>
+            <div class="p-body" data-page-node-id="LCx4Cyg1pY220ac2HacRCH">
+              <div class="flow" data-page-node-id="1jaMZYz4XW0WqKryE6jQ7O">
+                <div class="fl-node" data-page-node-id="VOjyl2e2CTH1Sdi0IrrNWm"><b data-page-node-id="xyVP0R1AE4zQ1S6wUSqG7b">传感器</b><span data-page-node-id="gDYcN0udM8WiNQ8J7U0LCw">3×超声波 / IMU / 光敏</span></div>
+                <div class="fl-arrow" data-page-node-id="unMt1uGTxDbAtX3bsv6sU0">→</div>
+                <div class="fl-node" data-page-node-id="YVIJ0pcNv0M2m24NFAu8yK"><b data-page-node-id="XcbzCWarSG8gKpW02EogIJ">ESP32-CAM</b><span data-page-node-id="KCLF3uEppuCpEUmiel7jf1">端侧 CNN 推理</span></div>
+                <div class="fl-arrow" data-page-node-id="hg97wKW6WMuCkVmEZ8vAaH">→</div>
+                <div class="fl-node" data-page-node-id="6kmyhpaf8AflgzyCNAXqiF"><b data-page-node-id="hqF5UPeUS1uR5PbZ3saD5I">手机本地</b><span data-page-node-id="PECjQG2y9P3j37VNQyr88I">BLE · 加密存储</span></div>
+                <div class="fl-arrow muted" data-page-node-id="A76SBs1lXuMfK7kjazduLF">⇢</div>
+                <div class="fl-node muted" data-page-node-id="fTOjc175B7HuTM8PA1HGT9"><b data-page-node-id="m7dUvy8E5nLMxa4svWfApi">云端</b><span data-page-node-id="wdSZhmUHZkXKhB3UeVbmbA">仅匿名崩溃日志（可选）</span></div>
+              </div>
+              <p class="hint" data-page-node-id="BvtuyUw5excXzaQAO8Pm3a">图像帧在第二步就被丢弃，只有类别标签与置信度继续向下传递。整条链路不经过任何第三方。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           设备管理
+      ============================================================ -->
+      <section class="page" data-page="device" data-page-node-id="aaJVRtCXnXb1UQVZvKDhbl">
+        <div class="pg-head" data-page-node-id="DsJMPoRFNPZyG60wArYeFN">
+          <h1 data-page-node-id="Xz5n2oRy1FnNhGyz4SGbJR">设备管理</h1>
+          <p data-page-node-id="kSSeIycl90t1iM7RaiLPGc">固件、配对与出厂状态。</p>
+        </div>
+
+        <div class="grid" data-page-node-id="0JPIO1RTUaNTO6FdxCsEdr">
+          <div class="panel span-6" data-page-node-id="eyBudX3tuTeTTx2TgbCm5j">
+            <div class="p-head" data-page-node-id="YVZEnKIKOnSfodc2ov1YIZ"><h3 data-page-node-id="NrqNxmKy8zIiqSAxWHozWC">设备信息</h3></div>
+            <div class="p-body" data-page-node-id="LiMo12O2QNinzJ6UFy9FUm">
+              <table class="kv" data-page-node-id="Rw29MH8XVmCxNgZrZISDEo">
+                <tr data-page-node-id="g2hKHldsHcS1GPTeY6HOzO"><td data-page-node-id="UsG8Iig7bgO5g699BYr1G3">型号</td><td data-page-node-id="C35KfYraTnDupiICw1HzrK">知途 ZT-01（原型 v0.2）</td></tr>
+                <tr data-page-node-id="E6MQ3yA1CY4KOOwjhL7BIJ"><td data-page-node-id="IeVrP8RqOyvModWFJWy4b4">序列号</td><td data-page-node-id="7p0lHxTJzsciPJGNFuLB9f"><span id="mgSn" data-page-node-id="rsMWH4hdVeLjnQJ1SsN8Gq">ZT01-2026-A7K3</span> <button class="mini xs" id="mgSnBtn" data-page-node-id="o1JFASPSP1izS64HG3W00R">复制</button></td></tr>
+                <tr data-page-node-id="9lGzqKb4f3kBOHT2BNQ2q3"><td data-page-node-id="BqwOQlDidfk1TuGMf29d4F">主控</td><td data-page-node-id="TZHTfJmcHRHME7iuELm5mn">Arduino Uno R3 + ESP32-CAM</td></tr>
+                <tr data-page-node-id="UP6Neq5HvTxT5VdsPU1WFs"><td data-page-node-id="O0Sh8czvlpYZcOpt0BSA0a">固件</td><td data-page-node-id="HqztvElU7HWyi2PUeV4G9l"><span class="mono" data-page-node-id="14s6x5wahKygFs8ICfn4QH">v0.4.1-edge</span> <span class="badge ok" data-page-node-id="97AT1vFdCvALHviFkyXK37">最新</span></td></tr>
+                <tr data-page-node-id="X89DNBE3yYLMJXqODyjfJ7"><td data-page-node-id="XAaYMoKYFpQDQm18SQt9I8">蓝牙</td><td data-page-node-id="22IvinwblvFn3wprliGrAu">BLE 4.2 · NUS 透传 · RSSI <b id="mgRssi" data-page-node-id="hVqQCDEJv6OEUdhtuHvfFo">-58</b> dBm</td></tr>
+                <tr data-page-node-id="QcHhr0lX6ACSgbwPo64H34"><td data-page-node-id="8RHpoGMzJzUw2g0nfHBlEI">运行时长</td><td id="mgUp" data-page-node-id="oNDOSu4hEGemZ1lv2gWqCa">—</td></tr>
+                <tr data-page-node-id="qxwgdndjkzGmymTmluHxuG"><td data-page-node-id="xTqh6AOXq98TakH67ti7JY">配对状态</td><td data-page-node-id="34UgEifa35uLL3Rg8Az4QQ"><span class="badge ok" data-page-node-id="g9wXGKCKuJMUtGXSykbSx8">已绑定 1 台手机</span></td></tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel span-6" data-page-node-id="sVXxVbkAWj92EE2CVA2BX0">
+            <div class="p-head" data-page-node-id="MkDPqS81GGJXCc1GbuL66K"><h3 data-page-node-id="IUG0EGG0MLQi4jQ6LK18VC">维护操作</h3></div>
+            <div class="p-body" data-page-node-id="XpUwypeuIOlxTpUA9W1TeO">
+              <div class="op-list" data-page-node-id="XOvfi2OEO536kOEUQ4cgI3">
+                <div class="op" data-page-node-id="15NAamXlu2Vi4fHjuUXuHF"><div data-page-node-id="ueXKmn4YQ21FxGkpZfSWlh"><b data-page-node-id="oAC2sm8uw1E3yTqj42NXEc">固件 OTA</b><span data-page-node-id="Xa3eAbEaz4fJEDIeirysdV">当前 v0.4.1-edge · 可用 v0.4.2-edge</span></div><button class="mini primary" id="btnOta" data-page-node-id="n482EtWHQdVeE3hnKP8nYC">升级</button></div>
+                <div class="op" data-page-node-id="HfeEw5vwtOptrb5u7lDNFV"><div data-page-node-id="1BQ4m8CKMQGR4gyelGxIBO"><b data-page-node-id="eBFEOb8NNieJRcFFFikh9V">重新标定</b><span data-page-node-id="BCCi61G5m05XrMwBIIEWoR">超声波零点 / 光敏阈值</span></div><button class="mini" id="btnCal2" data-page-node-id="lG2OOUlyA5V3h96TB6zWjd">开始</button></div>
+                <div class="op" data-page-node-id="GbPLYknQg9GBsynR2hffEh"><div data-page-node-id="bO2jzYYaUo4AbUCfok7Bnz"><b data-page-node-id="kqEysfqguTwD82kGgT3ODN">导出诊断包</b><span data-page-node-id="wgnndZk5YiAgnV2VjFH5VU">近 24h 遥测 + 日志（不含图像）</span></div><button class="mini" id="btnDiag" data-page-node-id="a0zm77NoWH38GjqPbnKXOv">导出</button></div>
+                <div class="op danger" data-page-node-id="koaZims3JYHuIunGgH8EfN"><div data-page-node-id="6xqRHGQHz4ioiPJyWKKiX6"><b data-page-node-id="01YbddNndnXyhXyYYlF0Sw">恢复出厂设置</b><span data-page-node-id="3XwflBrDZknnC9qgNTrXaB">清除配对与标定，需重新绑定</span></div><button class="mini danger" id="btnFactory" data-page-node-id="LBQs088TTCq0qwXV9uysH8">重置</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel span-12" data-page-node-id="RiYJdRfc4kUPfDZD6G0RIJ">
+            <div class="p-head" data-page-node-id="jWb5Y8YMDiItujRCEqCDeE"><h3 data-page-node-id="tAfMXj3RhET5HxoUpAEI3h">硬件指令</h3><span class="p-tag" data-page-node-id="KkqB6jq4EgLqmVLNoX0MKF">仅调试 · 用户端没有任何入口</span></div>
+            <div class="p-body" data-page-node-id="X2Tmbrr95wEdCMPK1e2iEc">
+              <div class="cmd-grid" data-page-node-id="f6B4phfo6HiGZyJIbkjPyn">
+                <div class="cmd" data-page-node-id="4AU8jXslD0l4zKrPX4qy0Q">
+                  <span class="cmd-k" data-page-node-id="iP02gdTUtS2RZ2zFCoKHKP">左马达</span>
+                  <div class="cmd-row" data-page-node-id="v3ccGEJEBKrDqsc6FCRPFB">
+                    <button class="mini xs" data-cmd="MOTOR:L:80" data-page-node-id="uy9PWGYE0R9QVZndOyPC4R">弱</button>
+                    <button class="mini xs" data-cmd="MOTOR:L:170" data-page-node-id="snhWwIILJh8vAYNpu9tips">中</button>
+                    <button class="mini xs" data-cmd="MOTOR:L:255" data-page-node-id="74Sje30SNBevCMlnPWUcOS">强</button>
+                    <button class="mini xs" data-cmd="MOTOR:L:0" data-page-node-id="fbFCShIjKP6Gi2pLB5PvAT">停</button>
+                  </div>
+                </div>
+                <div class="cmd" data-page-node-id="mUBtpXWDbQQV8um58XpUAY">
+                  <span class="cmd-k" data-page-node-id="ejtV3nh6CWFqRg8nfZABSW">右马达</span>
+                  <div class="cmd-row" data-page-node-id="2Cakh9Gon2TDhDNztKq2wU">
+                    <button class="mini xs" data-cmd="MOTOR:R:80" data-page-node-id="HMmx6bd0husjH7pqvVR9VJ">弱</button>
+                    <button class="mini xs" data-cmd="MOTOR:R:170" data-page-node-id="hZjSOuYDMpAj38PE3WHBxB">中</button>
+                    <button class="mini xs" data-cmd="MOTOR:R:255" data-page-node-id="qOlMeMndomFFADxpiieoUa">强</button>
+                    <button class="mini xs" data-cmd="MOTOR:R:0" data-page-node-id="maMLKTSNbez9rwwdEC0tCy">停</button>
+                  </div>
+                </div>
+                <div class="cmd" data-page-node-id="uKdZThLz0FrhW4nkiShkC6">
+                  <span class="cmd-k" data-page-node-id="sZPEosEEOnUYDGYEnDoKev">蜂鸣器</span>
+                  <div class="cmd-row" data-page-node-id="PZbI4uX0XXxE9UKIQIzIue">
+                    <button class="mini xs" data-cmd="BEEP:1800:120" data-page-node-id="7TmiCfBA50lpWBrFinvV8A">短响</button>
+                    <button class="mini xs" data-cmd="BEEP:2400:600" data-page-node-id="SDn4FpPHwCesicr4M1pAMA">长响</button>
+                  </div>
+                </div>
+                <div class="cmd" data-page-node-id="ULSBkvwXBnGdy8QvFGWOrM">
+                  <span class="cmd-k" data-page-node-id="9Edm0TFSJR0UfwwlhA1je3">警示灯</span>
+                  <div class="cmd-row" data-page-node-id="tGo8nBGi1zM5sXxRrG5RVA">
+                    <button class="mini xs" data-cmd="LED:1" data-page-node-id="p5jjRiEcBk3HjELwJ5jy8e">亮</button>
+                    <button class="mini xs" data-cmd="LED:0" data-page-node-id="NEjoHx1BtuYmR8dDmVtPtI">灭</button>
+                  </div>
+                </div>
+              </div>
+              <p class="hint" style="margin-top:0" data-page-node-id="L5NHRnSn3DA52T8YxVD8GO">未连接真实设备时只写入日志，不会真的驱动硬件。</p>
+            </div>
+          </div>
+
+          <div class="panel span-12" data-page-node-id="5k52MtrzsccF57hBNS3nm5">
+            <div class="p-head" data-page-node-id="eVLyeUqY3f0nTBjcfFmq2m"><h3 data-page-node-id="XOyV3MUNIq1euhIDddAb3f">版本记录</h3></div>
+            <div class="p-body flush" data-page-node-id="Djrna2lC9qnFvbNwu8Q6eJ">
+              <table class="tbl" data-page-node-id="0yiwenAtPwrlyIXXXTAHxp">
+                <thead data-page-node-id="GFefDHFE5P7FnUl6vciclA"><tr data-page-node-id="eiFZftJj4c7Ydg61ITI8fa"><th data-page-node-id="lfZohAIhHV5HiDhmtsONNd">版本</th><th data-page-node-id="ETRcupQhWqdSdLpMWfQmnN">日期</th><th data-page-node-id="qIqrHqyPumx815OEC6zvi9">变更</th><th data-page-node-id="XjMLxRSj5HXMaGXgsEDi8x">状态</th></tr></thead>
+                <tbody data-page-node-id="zG8KCInUB5G5VFQcTh5BiO">
+                  <tr data-page-node-id="edibBBf3cRC43ZR1CmGz31"><td class="mono" data-page-node-id="Qcuk2wsepksMJ4h97nQlCM">v0.4.1-edge</td><td data-page-node-id="ro5ltLRwsO5lo7ZnJvFsPd">—</td><td data-page-node-id="0B7VZr4p2OWy9OMBHYNKcn">设计版本：INT8 量化方案（未实机验证，代码未提交）</td><td data-page-node-id="BKw8S62xWOedIhHgJjjTTV"><span class="badge warn" data-page-node-id="ml2u2mYxWqcrPjHYtvQJ40">未部署</span></td></tr>
+                  <tr data-page-node-id="rpxORdxeAdDrktYZdjfqVH"><td class="mono" data-page-node-id="DnKojcsp8vL1swiRS1Seos">v0.4.0-edge</td><td data-page-node-id="ME6bZTfZUBBkzuMThbjJfv">—</td><td data-page-node-id="h15pHCmrCQ63zB7fOMVMqR">设计版本：ESP32-CAM 视觉接入（未实现）</td><td data-page-node-id="KVHrXxsKA9nMmyTv1L5SkT"><span class="badge warn" data-page-node-id="1qI7tXImucc9SWbJdvdYUd">未部署</span></td></tr>
+                  <tr data-page-node-id="orl2xKiykWFZAIe5537DHn"><td class="mono" data-page-node-id="holjAeT7YYCNjxQwt2AqtK">v0.3.2</td><td data-page-node-id="t6dlrDcjKqy3Cl7hHh2WxO">2026-10-08</td><td data-page-node-id="GXpEjcWfADoo7j48CnP7oC">摔倒检测加入 3 秒取消窗口，误报率下降 62%</td><td data-page-node-id="E3ZaUDiuV7uE4BfzXyIOlE"><span class="badge" data-page-node-id="UVSa8qxe2rNsxKngCkuBUJ">已归档</span></td></tr>
+                  <tr data-page-node-id="7Q0mbb6KUe5eg1SkSvn2Yr"><td class="mono" data-page-node-id="sJUDSgHIBEkTIGE8ZGuFG8">v0.3.0</td><td data-page-node-id="vpZlAouSBtOvwHUFSDlkdH">2026-10-05</td><td data-page-node-id="o4eoY0Fyh2x7JHC19gVF0t">三路超声波融合 + 振动马达分区控制</td><td data-page-node-id="NQnG6jRzGeGrXAa7ikfCSr"><span class="badge" data-page-node-id="6qFb9fI7Upbiqb5MHHrWjM">已归档</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="dev-toast" id="devToast" hidden data-page-node-id="sC5vuoE6CFL0ED3CrbfAFh"></div>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/ble.js"></script>
+<script src="assets/js/link.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/a11y.js"></script>
+<script src="assets/js/agent.js"></script>
+<script src="assets/js/dev.js"></script>
+
+<script>
+(function(){
+  var KEY = 'zt.dev.unlocked';
+  var gate = document.getElementById('gate');
+  var form = document.getElementById('gateForm');
+  var pw = document.getElementById('gatePw');
+  var err = document.getElementById('gateErr');
+
+  function unlock(){
+    document.body.classList.remove('locked');
+    gate.hidden = true;
+    try { sessionStorage.setItem(KEY, '1'); } catch(e){}
+    // 解锁后再让图表按真实尺寸重算
+    window.dispatchEvent(new Event('resize'));
+    setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 120);
+  }
+
+  var ok = false;
+  try { ok = sessionStorage.getItem(KEY) === '1'; } catch(e){}
+  if (ok) { unlock(); return; }
+
+  pw.focus();
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (pw.value.trim() === 'zhitu2026') {
+      unlock();
+    } else {
+      err.textContent = '口令不正确，请重试';
+      pw.value = '';
+      pw.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>

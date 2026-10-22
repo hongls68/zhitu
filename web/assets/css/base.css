@@ -1,0 +1,145 @@
+/* ============================================================
+   知途 ZHI TU — Design System
+   白纸 · 细线 · 排版驱动。颜色只做三件事：分层、提示状态、指向操作。
+   ============================================================ */
+
+:root{
+  /* 表面层级 */
+  --bg-0:#F7F6F3;      /* 页面底：极浅暖白，不是纯白，让白卡浮起来 */
+  --bg-1:#FFFFFF;      /* 卡片 / 主表面 */
+  --bg-2:#FBFAF8;      /* 填充块 */
+  --bg-3:#F1EFEB;      /* 轨道 / 更深填充 */
+  --bg-glass:rgba(255,255,255,.86);
+
+  /* 线：三档，靠粗细感区分而非颜色 */
+  --line:#E7E4DE;
+  --line-soft:#F0EEEA;
+  --line-hard:#D8D3CA;
+  --line-hot:rgba(180,86,46,.30);
+
+  /* 文字：四级灰，跨度拉大才有层次 */
+  --tx:#14130F;
+  --tx-2:#5C584F;
+  --tx-3:#6E6960;      /* 原 #96918A，白底仅 3.1:1，提到 5.2:1 */
+  --tx-4:#A8A399;      /* 仅用于装饰，不承载信息 */
+
+  /* 强调：低饱和陶土，只用于品牌与关键动作 */
+  --amber:#B4562E;
+  --amber-2:#C4693F;
+  --amber-dim:#F9F1EC;
+  --amber-glow:rgba(180,86,46,.12);
+
+  /* 功能色（都压过饱和度） */
+  --teal:#2E6B5E;
+  --teal-dim:#EDF3F1;
+  --blue:#45618B;
+  --blue-dim:#EEF1F6;
+  --green:#2C7452;
+  --green-dim:#EDF4F0;
+  --red:#AF372B;
+  --red-dim:#FBEDEA;
+  --danger:#AF372B;
+  --danger-bg:#FBEDEA;
+  --warn:#8A5D10;      /* 原 #A06E16 白底 4.43:1，压深到 5.7:1 */
+  --warn-bg:#FBF3E4;
+  --violet:#645E79;
+
+  /* 圆角：克制。大圆角会显廉价 */
+  --r-xs:5px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:22px;
+
+  --font:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,"JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace;
+
+  /* 阴影：几乎看不见，只托底 */
+  --sh-1:0 1px 2px rgba(20,19,15,.04);
+  --sh-2:0 8px 24px -12px rgba(20,19,15,.10), 0 1px 2px rgba(20,19,15,.04);
+  --sh-3:0 32px 64px -32px rgba(20,19,15,.22), 0 2px 6px rgba(20,19,15,.05);
+
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+
+body{
+  font-family:var(--font);
+  background:var(--bg-0);
+  color:var(--tx);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+  font-optical-sizing:auto;
+  font-synthesis:none;
+  line-height:1.62;
+  font-size:15px;
+  font-feature-settings:"kern" 1,"liga" 1;
+}
+
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;font-size:inherit;}
+a{color:inherit;text-decoration:none;}
+input,select{font-family:inherit;}
+
+::selection{background:#14130F;color:#fff;}
+
+::-webkit-scrollbar{width:11px;height:11px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#DCD7CE;border-radius:99px;border:3px solid var(--bg-0);}
+::-webkit-scrollbar-thumb:hover{background:#C6C0B5;}
+
+:focus-visible{outline:2px solid var(--tx);outline-offset:2px;border-radius:4px;}
+
+[hidden]{display:none !important;}
+
+/* ---------- 排版原子 ---------- */
+.num{
+  font-family:var(--mono);
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1;
+  letter-spacing:-.01em;
+}
+
+.eyebrow-lbl{
+  font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--tx-3);
+}
+
+/* ---------- 通用 ---------- */
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:99px;
+  font-size:11.5px;font-weight:500;letter-spacing:.01em;
+  background:var(--bg-2);color:var(--tx-2);
+  border:1px solid var(--line);
+}
+.chip .dot{width:5px;height:5px;border-radius:50%;background:currentColor;}
+.chip--live{color:var(--green);background:var(--green-dim);border-color:#D7E7DD;}
+.chip--warn{color:var(--warn);background:var(--warn-bg);border-color:#EFDFC0;}
+.chip--off{color:var(--tx-3);}
+.chip--sim{color:var(--tx-2);background:var(--bg-2);border-color:var(--line);}
+.chip--live .dot{animation:pulse-dot 2.4s infinite;}
+
+@keyframes pulse-dot{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+.meter{height:4px;border-radius:99px;background:var(--bg-3);overflow:hidden;}
+.meter > i{display:block;height:100%;border-radius:99px;background:var(--tx);transition:width .5s var(--ease-out);}
+
+.card{
+  background:var(--bg-1);
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+}
+
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition:none !important;
+    scroll-behavior:auto !important;
+  }
+}

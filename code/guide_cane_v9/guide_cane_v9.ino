@@ -121,7 +121,7 @@ struct Track {
 // 本机实测：室内亮时灯亮、遮住时灯灭，说明是共阳
 #define LED_TEST 0          // 1 = 颜色轮播测试（每 2 秒换一色）
 
-#define LED_COMMON_ANODE 1
+#define LED_COMMON_ANODE 0
 
 #define PHOTO_DARK_IS_HIGH 0
 #if PHOTO_DARK_IS_HIGH

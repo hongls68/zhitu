@@ -94,8 +94,8 @@ struct Track {
 #define DEBUG_CN  1       // 临时打开：标定握持阈值要读 IR 值，标完改回 0
 #define MOTOR_R    5      // 右侧马达
 #define MOTOR_L    12     // 左侧马达
-#define PIN_R      10   // 实测：D6 接的是 G 脚，两根线接反了，代码里对调
-#define PIN_G      6
+#define PIN_R      6    // D6 接 R（四色轮播测试确认）
+#define PIN_G      10   // D10 接 G
 #define PIN_B      11
 #define BUZZER_PIN 13
 #define PHOTO_PIN  A0
@@ -119,7 +119,7 @@ struct Track {
 // 填错不会坏，只是白天亮灯、晚上不亮，现场一眼能看出来
 // RGB 模块极性：1=共阳（拉低亮，公共脚接 VCC），0=共阴（拉高亮，公共脚接 GND）
 // 本机实测：室内亮时灯亮、遮住时灯灭，说明是共阳
-#define LED_TEST 1          // 1 = 颜色轮播测试
+#define LED_TEST 0          // 1 = 颜色轮播测试
 
 #define LED_COMMON_ANODE 1
 

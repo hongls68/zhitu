@@ -788,9 +788,10 @@ void readHold() {
 // ========== 杂项 ==========
 void setColor(int r, int g, int b) {
 #if LED_COMMON_ANODE
-  // 共阳：拉低才亮，所以取反
+  // 实测：R 是低电平亮（取反），G 是高电平亮（不取反）
+  // 这块模块的 R/G 极性相反，非标准，但实测如此
   analogWrite(PIN_R, 255 - r);
-  analogWrite(PIN_G, 255 - g);
+  analogWrite(PIN_G, g);
   analogWrite(PIN_B, 255 - b);
 #else
   analogWrite(PIN_R, r);

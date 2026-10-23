@@ -4,6 +4,28 @@
 >
 > 路，在手上。
 
+
+## 目录结构
+
+```
+知途/
+├── code/          固件（只留当前在用的 4 个）
+│   ├── guide_cane_v9/     ← 主固件，烧这个
+│   ├── zhitu_bridge_ws/   ← ESP32-CAM 的 WiFi 桥
+│   ├── cam_uploader/      ← 摄像头拍照上传（跟桥二选一）
+│   └── guide_cane_s3/     ← ESP32-S3 版，换板后用
+├── web/           网页（三端 + AI 识别页）
+├── server/        识别服务器（FastAPI + YOLOv8n）
+├── docs/          文档（编号 00–43，按用途分组）
+├── assets/        产品图（SVG）
+├── 材料包/        交付物（HTML + PDF）
+├── archive/       归档：旧固件、测试程序、用不上的中继
+└── check.sh       一致性检查，改完代码跑一遍
+```
+
+**为什么 code/ 只有 4 个**：13 个测试程序和 3 个旧版本已移到 `archive/`，
+说明见 [`archive/README.md`](archive/README.md)。
+
 ---
 
 ## 这是什么

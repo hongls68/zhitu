@@ -87,7 +87,7 @@ fi
 echo
 
 echo "[6/6] 代码与接线图引脚一致性"
-INO="code/guide_cane_v4/guide_cane_v4.ino"
+INO="code/guide_cane_v9/guide_cane_v9.ino"
 DOC="docs/21_完整接线图.html"
 if [ -f "$INO" ] && [ -f "$DOC" ]; then
   CODE_PINS=$(grep -E "^[[:space:]]*#define (TRIG_|ECHO_|PIN_|MOTOR_|BUZZER_PIN|PHOTO_PIN|CAM_RX|CAM_TX)" "$INO" \

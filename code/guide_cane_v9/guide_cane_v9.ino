@@ -121,9 +121,11 @@ struct Track {
 #if PHOTO_DARK_IS_HIGH
   #define DARK_LEVEL 700
 #else
-  /* 本机实测：室内白天 A0 读数 92–151，遮住后接近 0。
-     原来写 300，等于白天也判成黑天，红灯一天到晚亮着。 */
-  #define DARK_LEVEL 80
+  /* 本机实测（2026-10-23 红豆沙的板子）：
+     室内正常 620–705，手遮住 91–121。取 400 作阈值。
+     注意：组员的板子测出 92–151，跟这块差了 6 倍——
+     光敏的分压电阻不一样，换板要重新测。 */
+  #define DARK_LEVEL 400
 #endif
 
 #define IMPACT_G        2.5

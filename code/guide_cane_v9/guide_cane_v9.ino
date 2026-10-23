@@ -119,9 +119,9 @@ struct Track {
 // 填错不会坏，只是白天亮灯、晚上不亮，现场一眼能看出来
 // RGB 模块极性：1=共阳（拉低亮，公共脚接 VCC），0=共阴（拉高亮，公共脚接 GND）
 // 本机实测：室内亮时灯亮、遮住时灯灭，说明是共阳
-#define LED_TEST 0          // 1 = 颜色轮播测试（每 2 秒换一色）
+#define LED_TEST 1          // 1 = 颜色轮播测试
 
-#define LED_COMMON_ANODE 0
+#define LED_COMMON_ANODE 1
 
 #define PHOTO_DARK_IS_HIGH 0
 #if PHOTO_DARK_IS_HIGH

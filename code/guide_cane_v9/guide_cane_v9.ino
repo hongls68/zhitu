@@ -81,7 +81,7 @@ struct Track {
    本机只有前 + 左两颗，D8/D9 上没有回波（逐组合探测确认），
    置 0 后不再每 120ms 空等 10ms，也向网页发 RN=0。
    换了三探头版本，把它改成 1 即可，其余代码不用动。 */
-#define HAS_RIGHT 0
+#define HAS_RIGHT 1
 
 /* 网页兼容层：帧率与中文调试行 */
 #define OUT_MS    100     // 10 Hz，和网页仪表刷新一致

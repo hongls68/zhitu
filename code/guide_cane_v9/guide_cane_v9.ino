@@ -149,7 +149,7 @@ SoftwareWire maxWire(MAX_SDA, MAX_SCL);
 bool mpuReady = false;
 bool maxReady = false;
 
-int sonarFront = 999, sonarLeft = 999, sonarRight = 999;
+int sonarFront = -1, sonarLeft = -1, sonarRight = -1;   // -1 = 还没读到，emitFrame 会发 400
 int lightLevel = 0;
 
 // 触觉输出

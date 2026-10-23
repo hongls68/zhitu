@@ -117,6 +117,10 @@ struct Track {
 //   遮住后变大 → 填 1
 //   遮住后变小 → 填 0
 // 填错不会坏，只是白天亮灯、晚上不亮，现场一眼能看出来
+// RGB 模块极性：1=共阳（拉低亮，公共脚接 VCC），0=共阴（拉高亮，公共脚接 GND）
+// 本机实测：室内亮时灯亮、遮住时灯灭，说明是共阳
+#define LED_COMMON_ANODE 1
+
 #define PHOTO_DARK_IS_HIGH 0
 #if PHOTO_DARK_IS_HIGH
   #define DARK_LEVEL 700
@@ -770,9 +774,16 @@ void readHold() {
 
 // ========== 杂项 ==========
 void setColor(int r, int g, int b) {
+#if LED_COMMON_ANODE
+  // 共阳：拉低才亮，所以取反
+  analogWrite(PIN_R, 255 - r);
+  analogWrite(PIN_G, 255 - g);
+  analogWrite(PIN_B, 255 - b);
+#else
   analogWrite(PIN_R, r);
   analogWrite(PIN_G, g);
   analogWrite(PIN_B, b);
+#endif
 }
 
 void startupBeep() {

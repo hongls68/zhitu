@@ -119,7 +119,7 @@ struct Track {
 // 填错不会坏，只是白天亮灯、晚上不亮，现场一眼能看出来
 // RGB 模块极性：1=共阳（拉低亮，公共脚接 VCC），0=共阴（拉高亮，公共脚接 GND）
 // 本机实测：室内亮时灯亮、遮住时灯灭，说明是共阳
-#define LED_TEST 0          // 1 = 颜色轮播测试
+#define LED_TEST 1          // 1 = 极简测试（digitalWrite，每段3秒）
 
 #define LED_COMMON_ANODE 1
 
@@ -531,14 +531,14 @@ void updateHaptic() {
 // ========== LED：只做夜间警示 ==========
 void updateLed() {
 #if LED_TEST
-  // 测试模式：每 2 秒换一色，用来确认 R/G 接线对不对
+  // 极简测试：只用 digitalWrite，每段 3 秒，排除 PWM 干扰
   static unsigned long t = 0;
   static uint8_t step = 0;
-  if (millis() - t > 2000) { t = millis(); step = (step + 1) % 4; }
-  if (step == 0)      setColor(255, 0, 0);   // 第 1 段：应该红
-  else if (step == 1) setColor(0, 255, 0);   // 第 2 段：应该绿
-  else if (step == 2) setColor(0, 0, 255);   // 第 3 段：应该蓝（B 没接，可能不亮）
-  else                setColor(0, 0, 0);     // 第 4 段：应该灭
+  if (millis() - t > 3000) { t = millis(); step = (step + 1) % 4; }
+  if (step == 0) { digitalWrite(6, LOW);  digitalWrite(10, HIGH); }  // 只拉低 D6
+  else if (step == 1) { digitalWrite(6, HIGH); digitalWrite(10, LOW); }  // 只拉低 D10
+  else if (step == 2) { digitalWrite(6, LOW);  digitalWrite(10, LOW); }  // 都拉低
+  else { digitalWrite(6, HIGH); digitalWrite(10, HIGH); }  // 都拉高
   return;
 #endif
   if (fallDetected) return;

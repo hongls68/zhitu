@@ -67,6 +67,12 @@ struct Track {
   #define CAM_RX A3
   #define CAM_TX 11
   SoftwareSerial cam(CAM_RX, CAM_TX);
+  // 同时发到 USB 和 ESP32（软串口）
+  #define OUT(...)   do { Serial.print(__VA_ARGS__);   cam.print(__VA_ARGS__);   } while(0)
+  #define OUTLN(...) do { Serial.println(__VA_ARGS__); cam.println(__VA_ARGS__); } while(0)
+#else
+  #define OUT(...)   Serial.print(__VA_ARGS__)
+  #define OUTLN(...) Serial.println(__VA_ARGS__)
 #endif
 
 // ========== 引脚 ==========
@@ -84,7 +90,7 @@ struct Track {
 #define HAS_RIGHT 1
 
 /* 网页兼容层：帧率与中文调试行 */
-#define OUT_MS    100     // 10 Hz，和网页仪表刷新一致
+#define OUT_MS    200     // 10 Hz，和网页仪表刷新一致
 #define DEBUG_CN  0       // 1 = 同时打印中文调试行（会被网页算成坏帧）
 #define MOTOR_R    5      // 右侧马达
 #define MOTOR_L    12     // 左侧马达
@@ -405,30 +411,30 @@ void emitFrame() {
   int f = (sonarFront < 0) ? 400 : sonarFront;
   int l = (sonarLeft  < 0) ? 400 : sonarLeft;
 
-  Serial.print(F("F="));  Serial.print(f);
-  Serial.print(F(",L=")); Serial.print(l);
+  OUT(F("F="));  OUT(f);
+  OUT(F(",L=")); OUT(l);
 #if HAS_RIGHT
-  Serial.print(F(",RT=")); Serial.print((sonarRight < 0) ? 400 : sonarRight);
+  OUT(F(",RT=")); OUT((sonarRight < 0) ? 400 : sonarRight);
 #endif
-  Serial.print(F(",RN=")); Serial.print(HAS_RIGHT ? 1 : 0);
+  OUT(F(",RN=")); OUT(HAS_RIGHT ? 1 : 0);
 
   float ax = lastAx / 9.80665;
   float ay = lastAy / 9.80665;
   float az = lastAz / 9.80665;
-  Serial.print(F(",AX=")); Serial.print(ax, 2);
-  Serial.print(F(",AY=")); Serial.print(ay, 2);
-  Serial.print(F(",AZ=")); Serial.print(az, 2);
+  OUT(F(",AX=")); OUT(ax, 2);
+  OUT(F(",AY=")); OUT(ay, 2);
+  OUT(F(",AZ=")); OUT(az, 2);
 
   /* 这颗 MPU6050 是倒装的（静止时 az 为负）。
      用 fabs(az) 而不是直接 atan2(ay, az)，否则平放会读成 160 多度，
      网页照着念「倾斜一百六十度」，等于天天误报摔倒。 */
   float pitch = atan2(ay, fabs(az)) * 57.2958;
   float roll  = atan2(-ax, sqrt(ay * ay + az * az)) * 57.2958;
-  Serial.print(F(",P=")); Serial.print(pitch, 1);
-  Serial.print(F(",R=")); Serial.print(roll, 1);
+  OUT(F(",P=")); OUT(pitch, 1);
+  OUT(F(",R=")); OUT(roll, 1);
 
-  Serial.print(F(",LUX=")); Serial.print(lightLevel);
-  Serial.println();
+  OUT(F(",LUX=")); OUT(lightLevel);
+  OUTLN();
 }
 
 // ========== 触觉节奏设置 ==========

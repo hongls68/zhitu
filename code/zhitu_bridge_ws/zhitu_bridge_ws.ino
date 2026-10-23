@@ -35,7 +35,7 @@
 #define DEVICE_NAME   "ZhituCane-01"
 #define AP_PASS       "zhitu2026"
 
-#define ENABLE_BLE    1          // 蓝牙通道
+#define ENABLE_BLE    0          // 先关，省内存；要手机随身再开
 #define ENABLE_AP     1          // 热点通道
 #define ENABLE_STA    0          // 连路由器上报服务器，改成 1 并填下面两行
 
@@ -52,7 +52,7 @@ const char* RELAY_TOKEN = "change-me";   // 服务器要校验的令牌
 /* ---------------- 引脚 ---------------- */
 const uint8_t PIN_UNO_RX = 13;   // 接 Uno 的 TX
 const uint8_t PIN_UNO_TX = 14;   // 接 Uno 的 RX（下行指令）
-const uint32_t UNO_BAUD  = 115200;
+const uint32_t UNO_BAUD  = 9600;   // 配合 Uno 的软串口，115200 软串口不稳
 
 /* ---------------- BLE UUID（Nordic UART） ---------------- */
 #define SVC_UUID  "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
@@ -170,7 +170,7 @@ void initWifi() {
 /* ============================================================
    广播：把一行数据同时送到所有已连接的通道
    ============================================================ */
-void broadcast(const String& line) {
+void broadcast(String line) {
   if (line.length() < 5 || line.indexOf('=') < 0) return;
 
   // 1. WiFi 热点 / 局域网

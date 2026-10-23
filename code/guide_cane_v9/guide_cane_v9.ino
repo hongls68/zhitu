@@ -395,7 +395,10 @@ int readUltrasonic(int trigPin, int echoPin) {
   digitalWrite(trigPin, LOW);
   long duration = pulseIn(echoPin, HIGH, 10000);
   if (duration == 0) return -1;
-  return duration * 0.034 / 2;
+  int cm = duration * 0.034 / 2;
+  // 小于 2cm 的读数是杂波，不可信：网页会当成「前方 0 厘米」一直报警
+  if (cm < 2) return -1;
+  return cm;
 }
 
 // ========== 网页兼容帧 ==========

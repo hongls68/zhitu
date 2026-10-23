@@ -91,7 +91,7 @@ struct Track {
 
 /* 网页兼容层：帧率与中文调试行 */
 #define OUT_MS    200     // 10 Hz，和网页仪表刷新一致
-#define DEBUG_CN  0       // 1 = 同时打印中文调试行（会被网页算成坏帧）
+#define DEBUG_CN  1       // 临时打开：标定握持阈值要读 IR 值，标完改回 0
 #define MOTOR_R    5      // 右侧马达
 #define MOTOR_L    12     // 左侧马达
 #define PIN_R      6

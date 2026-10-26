@@ -108,6 +108,31 @@
       <p class="cn-p-note" data-page-node-id="LqKzTUqOFNq7lEK7sEItNy">地址默认 <code data-page-node-id="8VNVY3tnu0Y0zfvFJwncLk">ws://192.168.4.1:81/</code>，可在固件里改成路由器网段。</p>
     </article>
 
+    <!-- D. 服务器 -->
+    <article class="cn-path">
+      <div class="cn-p-head">
+        <div class="cn-p-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.2" fill="currentColor" stroke="none"/><circle cx="8" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="8" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="cn-p-t">
+          <h3>服务器中转</h3>
+          <em>VPS · 演示用</em>
+        </div>
+      </div>
+      <p class="cn-p-desc">
+        ESP32 连路由器，把数据 POST 到 VPS，浏览器从服务器读。
+        数据不经过浏览器串口，评委看到的是服务器上的实时画面。
+      </p>
+      <dl class="cn-p-spec">
+        <dt>额外成本</dt><dd>¥0（复用 ESP32-CAM）</dd>
+        <dt>需要网络</dt><dd>ESP32 和浏览器都要能访问服务器</dd>
+        <dt>能拿着走</dt><dd>可以（走 WiFi）</dd>
+        <dt>延迟</dt><dd>约 1 秒</dd>
+      </dl>
+      <button class="cn-btn" id="btnHttp">连接服务器</button>
+      <p class="cn-p-note">默认地址 <code>http://10.1.88.112:8001</code>，连上后自动跳到开发者端。</p>
+    </article>
+
     <!-- C. BLE -->
     <article class="cn-path" data-off="1" data-page-node-id="VJZimzKNrCANE6utos0C7L">
       <div class="cn-p-head" data-page-node-id="f9lWRQXR9LRyo4YH27Rrbu">

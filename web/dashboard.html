@@ -6,76 +6,132 @@
 <title>知途 · 实时看板</title>
 <style>
   :root{
-    --bg:#141412; --card:#1e1e1b; --line:#2e2e2a;
-    --text:#f0efe8; --dim:#8a8880; --amber:#EF9F27;
-    --ok:#3B6D11; --bad:#E24B4A;
-    --near:#E24B4A; --mid:#EF9F27; --far:#8a8880;
+    --bg:#0f0f0d; --panel:#171714; --line:#26261f;
+    --text:#f2f1ea; --dim:#7d7b72; --amber:#EF9F27;
+    --ok:#4a9e2f; --bad:#E24B4A;
+    --near:#E24B4A; --mid:#EF9F27; --far:#6b8f4e;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
-    background:var(--bg);color:var(--text);min-height:100vh;
-    font-family:-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
-    padding:20px 24px 32px;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, #1f1d16 0%, transparent 60%),
+      var(--bg);
+    color:var(--text); font-family:-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
+    padding:18px 22px 22px; display:flex; flex-direction:column; gap:14px;
+    min-height:100vh;
   }
-  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-  h1{font-size:18px;font-weight:600;letter-spacing:1px}
-  .status{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}
-  .dot{width:9px;height:9px;border-radius:50%;background:var(--dim);display:inline-block}
-  .dot.on{background:var(--ok);box-shadow:0 0 10px var(--ok)}
-  .dot.off{background:var(--bad);box-shadow:0 0 10px var(--bad)}
 
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
-  .grid2{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+  header{display:flex;justify-content:space-between;align-items:baseline}
+  h1{font-size:17px;font-weight:600;letter-spacing:3px}
+  h1 span{color:var(--dim);font-weight:400;font-size:12px;letter-spacing:1px;margin-left:10px}
+  .status{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--dim);
+          font-variant-numeric:tabular-nums}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--dim);transition:all .3s}
+  .dot.on{background:var(--ok);box-shadow:0 0 12px var(--ok)}
+  .dot.off{background:var(--bad);box-shadow:0 0 12px var(--bad)}
 
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:12px;
-    padding:20px 16px;text-align:center;
+  .main{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;height:340px}
+
+  .panel{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:14px; display:flex; flex-direction:column; position:relative; overflow:hidden;
   }
-  .card .k{font-size:12px;color:var(--dim);letter-spacing:2px;margin-bottom:10px}
-  .card .v{
-    font-size:52px;font-weight:700;line-height:1;
-    font-variant-numeric:tabular-nums;transition:color .15s;
+  .panel::before{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(239,159,39,.04), transparent 40%);
   }
-  .card .u{font-size:15px;color:var(--dim);margin-left:3px}
-  .card.small .v{font-size:26px}
+  .panel .label{
+    font-size:11px; color:var(--dim); letter-spacing:2.5px;
+    margin-bottom:8px; position:relative; z-index:1;
+  }
 
-  .card.near{border-color:var(--near)}
-  .card.near .v{color:var(--near)}
-  .card.mid{border-color:var(--mid)}
-  .card.mid .v{color:var(--mid)}
+  canvas{width:100%; height:100%; display:block; position:relative; z-index:1}
+
+  /* 右侧三路读数 */
+  .readouts{display:flex;flex-direction:column;gap:10px;height:100%;position:relative;z-index:1}
+  .ro{
+    display:flex;align-items:center;gap:14px;padding:12px 16px;
+    background:rgba(255,255,255,.018); border:1px solid var(--line);
+    border-radius:11px; transition:all .2s;
+  }
+  .ro .dir{font-size:12px;color:var(--dim);letter-spacing:2px;width:38px;flex:none}
+  .ro .num{font-size:40px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;
+           transition:color .2s;min-width:96px}
+  .ro .unit{font-size:14px;color:var(--dim);margin-left:2px}
+  .ro .bar{flex:1;height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+  .ro .bar i{display:block;height:100%;width:0;border-radius:2px;transition:width .25s,background .25s}
+  .ro.near{border-color:rgba(226,75,74,.55);background:rgba(226,75,74,.06)}
+  .ro.near .num{color:var(--near)}
+  .ro.mid{border-color:rgba(239,159,39,.45);background:rgba(239,159,39,.05)}
+  .ro.mid .num{color:var(--mid)}
+
+  .sub{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .mini{
+    background:var(--panel);border:1px solid var(--line);border-radius:11px;
+    padding:11px 14px;text-align:center;
+  }
+  .mini .k{font-size:10.5px;color:var(--dim);letter-spacing:2px;margin-bottom:5px}
+  .mini .v{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
 
   .ai{
-    background:var(--card);border:1px solid var(--line);border-radius:12px;
-    padding:18px 20px;display:flex;align-items:center;gap:20px;
+    display:flex;align-items:center;gap:16px;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:12px 18px;
   }
-  .ai .tag{font-size:12px;color:var(--dim);letter-spacing:2px}
-  .ai .res{font-size:30px;font-weight:700}
-  .ai .meta{margin-left:auto;font-size:12px;color:var(--dim);text-align:right;line-height:1.7}
-
-  footer{margin-top:20px;font-size:12px;color:var(--dim);text-align:center;line-height:1.8}
+  .ai .tag{font-size:10.5px;color:var(--dim);letter-spacing:2.5px}
+  .ai .res{font-size:22px;font-weight:700;margin-top:2px}
+  .ai .meta{margin-left:auto;font-size:11.5px;color:var(--dim);text-align:right;line-height:1.8;
+            font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>知途 · 拐杖实时数据</h1>
+  <h1>知途<span>REAL-TIME TELEMETRY</span></h1>
   <div class="status">
     <span class="dot" id="dot"></span>
     <span id="statusText">等待数据…</span>
   </div>
 </header>
 
-<div class="grid">
-  <div class="card" id="cardF"><div class="k">前方</div><div class="v" id="F">—</div></div>
-  <div class="card" id="cardL"><div class="k">左侧</div><div class="v" id="L">—</div></div>
-  <div class="card" id="cardR"><div class="k">右侧</div><div class="v" id="RT">—</div></div>
+<div class="main">
+  <div class="panel">
+    <div class="label">方向雷达</div>
+    <canvas id="radar" style="height:290px"></canvas>
+  </div>
+
+  <div class="panel">
+    <div class="label">三路距离</div>
+    <div class="readouts">
+      <div class="ro" id="roF">
+        <span class="dir">前方</span>
+        <span class="num" id="nF">—</span><span class="unit">cm</span>
+        <span class="bar"><i id="bF"></i></span>
+      </div>
+      <div class="ro" id="roL">
+        <span class="dir">左侧</span>
+        <span class="num" id="nL">—</span><span class="unit">cm</span>
+        <span class="bar"><i id="bL"></i></span>
+      </div>
+      <div class="ro" id="roR">
+        <span class="dir">右侧</span>
+        <span class="num" id="nR">—</span><span class="unit">cm</span>
+        <span class="bar"><i id="bR"></i></span>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="grid2">
-  <div class="card small"><div class="k">俯仰</div><div class="v"><span id="P">—</span><span class="u">°</span></div></div>
-  <div class="card small"><div class="k">横滚</div><div class="v"><span id="R">—</span><span class="u">°</span></div></div>
-  <div class="card small"><div class="k">光照</div><div class="v" id="LUX">—</div></div>
-  <div class="card small"><div class="k">握持</div><div class="v" id="HOLD">—</div></div>
+<div class="panel" style="flex:none">
+  <div class="label">距离变化（最近 30 秒）</div>
+  <canvas id="chart" style="height:110px"></canvas>
+</div>
+
+<div class="sub">
+  <div class="mini"><div class="k">俯仰</div><div class="v"><span id="P">—</span>°</div></div>
+  <div class="mini"><div class="k">横滚</div><div class="v"><span id="R">—</span>°</div></div>
+  <div class="mini"><div class="k">光照</div><div class="v" id="LUX">—</div></div>
+  <div class="mini"><div class="k">帧数</div><div class="v" id="CNT">—</div></div>
 </div>
 
 <div class="ai">
@@ -89,23 +145,172 @@
   </div>
 </div>
 
-<footer>
-  数据每 500ms 从拐杖上传，网页每秒刷新 · 避障判断在拐杖本地完成，断网也能用
-</footer>
-
 <script>
 const API = location.port === '8001' ? '' : 'http://10.1.88.112:8001';
+const MAX_CM = 150;          // 雷达满量程
+const HIST = 60;             // 保留 60 个点（约 30 秒）
 
-const fmt = v => (v < 0 || v >= 399) ? '—' : Math.round(v);
+const hist = { F: [], L: [], RT: [] };
 
-function setLevel(id, v) {
-  const card = document.getElementById(id);
-  card.classList.remove('near', 'mid');
-  if (v < 0 || v >= 399) return;
-  if (v < 40) card.classList.add('near');
-  else if (v < 80) card.classList.add('mid');
+function fitCanvas(cv) {
+  const dpr = window.devicePixelRatio || 1;
+  const r = cv.getBoundingClientRect();
+  cv.width = r.width * dpr;
+  cv.height = r.height * dpr;
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: r.width, h: r.height };
 }
 
+const valid = v => v > 0 && v < 399;
+const colorOf = v => !valid(v) ? '#3a3a33' : v < 40 ? '#E24B4A' : v < 80 ? '#EF9F27' : '#6b8f4e';
+
+/* ---------- 雷达 ---------- */
+function drawRadar(F, L, RT) {
+  const cv = document.getElementById('radar');
+  const { ctx, w, h } = fitCanvas(cv);
+  ctx.clearRect(0, 0, w, h);
+
+  const cx = w / 2, cy = h / 2 + 8;
+  const R = Math.min(w, h) * 0.40;
+
+  // 刻度环 50/100/150
+  ctx.strokeStyle = 'rgba(255,255,255,.055)';
+  ctx.lineWidth = 1;
+  for (let i = 1; i <= 3; i++) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * i / 3, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.fillStyle = 'rgba(255,255,255,.22)';
+  ctx.font = '9px -apple-system,sans-serif';
+  ctx.textAlign = 'left';
+  [50, 100, 150].forEach((d, i) => {
+    ctx.fillText(d + 'cm', cx + 3, cy - R * (i + 1) / 3 + 3);
+  });
+
+  // 三个方向扇区
+  const dirs = [
+    { a: -Math.PI / 2, v: F,  name: '前' },
+    { a:  Math.PI,     v: L,  name: '左' },
+    { a:  0,           v: RT, name: '右' },
+  ];
+  const half = Math.PI / 7;   // 扇区半角
+
+  dirs.forEach(d => {
+    const ok = valid(d.v);
+    const ratio = ok ? Math.min(d.v / MAX_CM, 1) : 1;
+    const col = colorOf(d.v);
+
+    // 扇形
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, R * ratio, d.a - half, d.a + half);
+    ctx.closePath();
+    ctx.fillStyle = ok
+      ? col.replace(')', ', .30)').replace('rgb', 'rgba')
+      : 'rgba(255,255,255,.02)';
+    // 用十六进制色，手动转 rgba
+    ctx.fillStyle = ok ? hexA(col, 0.28) : 'rgba(255,255,255,.02)';
+    ctx.fill();
+    ctx.strokeStyle = ok ? hexA(col, 0.85) : 'rgba(255,255,255,.09)';
+    ctx.lineWidth = ok ? 1.6 : 1;
+    ctx.stroke();
+
+    // 方向标签
+    ctx.fillStyle = ok ? col : 'rgba(255,255,255,.28)';
+    ctx.font = 'bold 12px -apple-system,sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const lx = cx + Math.cos(d.a) * (R + 16);
+    const ly = cy + Math.sin(d.a) * (R + 16);
+    ctx.fillText(d.name, lx, ly);
+  });
+
+  // 中心拐杖
+  ctx.beginPath();
+  ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+  ctx.fillStyle = '#EF9F27';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(239,159,39,.35)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+}
+
+function hexA(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+
+/* ---------- 曲线 ---------- */
+function drawChart() {
+  const cv = document.getElementById('chart');
+  const { ctx, w, h } = fitCanvas(cv);
+  ctx.clearRect(0, 0, w, h);
+
+  // 参考线：40 / 80
+  const yOf = v => h - (Math.min(v, MAX_CM) / MAX_CM) * (h - 6) - 3;
+
+  ctx.strokeStyle = 'rgba(255,255,255,.05)';
+  ctx.lineWidth = 1;
+  [40, 80, 150].forEach(v => {
+    const y = yOf(v);
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.2)';
+    ctx.font = '9px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(v, 2, y - 3);
+  });
+
+  const series = [
+    { k: 'F',  c: '#EF9F27' },
+    { k: 'L',  c: '#85B7EB' },
+    { k: 'RT', c: '#9BC97A' },
+  ];
+
+  series.forEach(s => {
+    const arr = hist[s.k];
+    if (arr.length < 2) return;
+    ctx.beginPath();
+    let started = false;
+    arr.forEach((v, i) => {
+      const x = (i / (HIST - 1)) * w;
+      if (!valid(v)) { started = false; return; }
+      const y = yOf(v);
+      if (!started) { ctx.moveTo(x, y); started = true; }
+      else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = s.c;
+    ctx.lineWidth = 1.8;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  });
+}
+
+/* ---------- 读数 ---------- */
+function setRO(id, numId, barId, v) {
+  const ro = document.getElementById(id);
+  const num = document.getElementById(numId);
+  const bar = document.getElementById(barId);
+  ro.classList.remove('near', 'mid');
+
+  if (!valid(v)) {
+    num.textContent = '—';
+    bar.style.width = '0%';
+    return;
+  }
+  num.textContent = Math.round(v);
+  const pct = Math.max(3, Math.min(v / MAX_CM, 1) * 100);
+  bar.style.width = pct + '%';
+  bar.style.background = colorOf(v);
+
+  if (v < 40) ro.classList.add('near');
+  else if (v < 80) ro.classList.add('mid');
+}
+
+/* ---------- 轮询 ---------- */
 async function poll() {
   try {
     const [dRes, aRes] = await Promise.all([
@@ -115,26 +320,31 @@ async function poll() {
     const d = await dRes.json();
     const a = await aRes.json();
 
-    document.getElementById('F').textContent  = fmt(d.F);
-    document.getElementById('L').textContent  = fmt(d.L);
-    document.getElementById('RT').textContent = fmt(d.RT);
-    setLevel('cardF', d.F);
-    setLevel('cardL', d.L);
-    setLevel('cardR', d.RT);
+    ['F', 'L', 'RT'].forEach(k => {
+      hist[k].push(d[k]);
+      if (hist[k].length > HIST) hist[k].shift();
+    });
+
+    setRO('roF', 'nF', 'bF', d.F);
+    setRO('roL', 'nL', 'bL', d.L);
+    setRO('roR', 'nR', 'bR', d.RT);
+
+    drawRadar(d.F, d.L, d.RT);
+    drawChart();
 
     document.getElementById('P').textContent = d.P.toFixed(1);
     document.getElementById('R').textContent = d.R.toFixed(1);
     document.getElementById('LUX').textContent = Math.round(d.LUX);
-    document.getElementById('HOLD').textContent = d.RN === 1 ? '已连接' : '—';
+    document.getElementById('CNT').textContent = d.count;
 
     const dot = document.getElementById('dot');
     const st = document.getElementById('statusText');
     if (d.online) {
       dot.className = 'dot on';
-      st.textContent = `在线 · ${d.age.toFixed(1)}s 前 · 第 ${d.count} 帧`;
+      st.textContent = `在线 · ${d.age.toFixed(1)}s 前`;
     } else {
       dot.className = 'dot off';
-      st.textContent = d.ts ? `离线 · 最后 ${Math.round(d.age)}s 前` : '等待数据…';
+      st.textContent = d.ts ? `离线 · ${Math.round(d.age)}s 前` : '等待数据…';
     }
 
     const ICON = { P: '人', V: '车', L: '红绿灯', N: '无障碍物' };
@@ -147,6 +357,7 @@ async function poll() {
   }
 }
 
+window.addEventListener('resize', () => { poll(); });
 poll();
 setInterval(poll, 1000);
 </script>

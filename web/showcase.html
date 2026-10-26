@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知途 · 路，在手上</title>
+<style>
+  :root{
+    --bg:#0a0a08;
+    --ink:#f6f5ed;
+    --dim:#8d8b80;
+    --amber:#EF9F27;
+    --line:rgba(255,255,255,.09);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+
+  /* ---------- 通用 ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .eyebrow{
+    font-size:12px;letter-spacing:4px;color:var(--amber);
+    text-transform:uppercase;margin-bottom:24px;
+  }
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.3,1),transform .9s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- 首屏 ---------- */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse 70% 55% at 50% 42%, rgba(239,159,39,.13), transparent 70%);
+    pointer-events:none;
+  }
+  .hero h1{
+    font-size:clamp(52px,9vw,128px);font-weight:700;line-height:.96;
+    letter-spacing:-.03em;position:relative;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--amber);
+    display:block;
+  }
+  .hero .sub{
+    margin-top:36px;font-size:clamp(16px,1.6vw,21px);
+    color:var(--dim);line-height:1.9;max-width:640px;position:relative;
+  }
+  .hero .meta{
+    margin-top:60px;display:flex;gap:56px;font-size:13px;color:var(--dim);
+    position:relative;flex-wrap:wrap;
+  }
+  .hero .meta b{display:block;color:var(--ink);font-size:26px;font-weight:600;margin-bottom:6px;letter-spacing:-.01em}
+
+  .scroll-hint{
+    position:absolute;bottom:44px;left:50%;transform:translateX(-50%);
+    font-size:11px;letter-spacing:3px;color:var(--dim);
+    display:flex;flex-direction:column;align-items:center;gap:12px;
+  }
+  .scroll-hint i{
+    width:1px;height:44px;background:linear-gradient(var(--amber),transparent);
+    animation:drop 2s ease-in-out infinite;
+  }
+  @keyframes drop{
+    0%,100%{opacity:.2;transform:scaleY(.5)}
+    50%{opacity:1;transform:scaleY(1)}
+  }
+
+  /* ---------- 段落 ---------- */
+  section{padding:140px 0;position:relative}
+  section + section{border-top:1px solid var(--line)}
+
+  h2{
+    font-size:clamp(30px,4.2vw,54px);font-weight:700;line-height:1.25;
+    letter-spacing:-.02em;max-width:820px;
+  }
+  h2 em{font-style:normal;color:var(--amber)}
+  .lead{
+    margin-top:28px;font-size:17px;line-height:2;color:var(--dim);max-width:640px;
+  }
+
+  /* 痛点：大留白对比 */
+  .pain-quote{
+    font-size:clamp(24px,3.4vw,40px);font-weight:600;line-height:1.55;
+    color:#5c5a52;letter-spacing:-.01em;max-width:900px;
+  }
+  .pain-quote b{color:var(--ink);font-weight:600}
+
+  /* 三种节奏 */
+  .rhythm{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:72px;
+          border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--line)}
+  .rhythm > div{background:var(--bg);padding:44px 32px;text-align:center}
+  .rhythm .dir{font-size:13px;letter-spacing:3px;color:var(--dim);margin-bottom:28px}
+  .rhythm .pulse{
+    height:64px;display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .rhythm .bar{width:5px;border-radius:3px;background:var(--amber);height:26px}
+  .rhythm .bar.long{height:52px;width:6px}
+  .rhythm .bar.off{background:rgba(255,255,255,.14)}
+  .rhythm .name{margin-top:26px;font-size:22px;font-weight:600}
+  .rhythm .note{margin-top:10px;font-size:13px;color:var(--dim);line-height:1.7}
+
+  /* 三个亮点 */
+  .points{margin-top:72px;display:grid;gap:1px;background:var(--line);border-radius:14px;overflow:hidden}
+  .point{
+    background:var(--bg);padding:44px 40px;
+    display:grid;grid-template-columns:64px 1fr;gap:32px;align-items:start;
+    transition:background .4s;
+  }
+  .point:hover{background:#111110}
+  .point .idx{font-size:13px;color:var(--amber);letter-spacing:2px;padding-top:6px}
+  .point h3{font-size:24px;font-weight:600;margin-bottom:14px;letter-spacing:-.01em}
+  .point p{font-size:15px;line-height:2;color:var(--dim);max-width:760px}
+
+  /* 数字 */
+  .figures{
+    margin-top:72px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;
+  }
+  .fig .n{
+    font-size:clamp(38px,5vw,64px);font-weight:700;line-height:1;
+    letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+  }
+  .fig .n small{font-size:.4em;color:var(--dim);font-weight:400;margin-left:4px}
+  .fig .k{margin-top:14px;font-size:13px;color:var(--dim);letter-spacing:1px}
+
+  /* 入口 */
+  .entries{margin-top:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+           background:var(--line);border-radius:16px;overflow:hidden}
+  .entry{
+    background:var(--bg);padding:56px 36px;text-decoration:none;color:inherit;
+    display:flex;flex-direction:column;gap:16px;transition:background .35s;
+  }
+  .entry:hover{background:#131311}
+  .entry .role{font-size:11px;letter-spacing:3px;color:var(--amber)}
+  .entry .t{font-size:26px;font-weight:600;letter-spacing:-.01em}
+  .entry .d{font-size:14px;color:var(--dim);line-height:1.9;flex:1}
+  .entry .go{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:8px}
+  .entry:hover .go{color:var(--amber)}
+
+  /* 页脚 */
+  footer{
+    padding:70px 0 90px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--dim);line-height:2;
+  }
+  footer b{color:var(--ink);font-weight:500}
+
+  @media(max-width:860px){
+    .wrap{padding:0 24px}
+    section{padding:88px 0}
+    .rhythm,.entries{grid-template-columns:1fr}
+    .figures{grid-template-columns:repeat(2,1fr);gap:32px}
+    .point{grid-template-columns:1fr;gap:14px;padding:32px 24px}
+    .hero .meta{gap:32px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== 首屏 ========== -->
+<section class="hero">
+  <div class="wrap">
+    <h1>路，<em>在手上。</em></h1>
+    <p class="sub">
+      一根会用手掌说话的智能引路杖。<br>
+      不用看、不用听，握着的这只手就知道——前面有东西，还有几秒会撞上。
+    </p>
+    <div class="meta">
+      <div><b>3</b>路超声波</div>
+      <div><b>120</b>毫秒一轮</div>
+      <div><b>0</b>网络依赖</div>
+      <div><b>340</b>元成本</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <i></i>
+    <span>向下</span>
+  </div>
+</section>
+
+<!-- ========== 痛点 ========== -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">现状</div>
+    <p class="pain-quote reveal">
+      传统盲杖只能<b>撞上了，才知道前面有东西</b>。<br>
+      可真正让人不敢出门的，不是撞那一下，<br>
+      是<b>不知道下一秒会不会撞</b>。
+    </p>
+  </div>
+</section>
+
+<!-- ========== 怎么告诉你 ========== -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">方式</div>
+    <h2 class="reveal">它不说话，<em>用手掌说。</em></h2>
+    <p class="lead reveal">
+      振动节奏的形状告诉你方向，快慢告诉你还有多急。
+      三种节奏，练几次就能记住——因为节奏比位置更好记。
+    </p>
+
+    <div class="rhythm reveal">
+      <div>
+        <div class="dir">左 侧</div>
+        <div class="pulse">
+          <span class="bar"></span>
+          <span class="bar off"></span>
+          <span class="bar"></span>
+        </div>
+        <div class="name">哒 · 哒</div>
+        <div class="note">两下短促<br>像有人在左边敲了两下</div>
+      </div>
+      <div>
+        <div class="dir">右 侧</div>
+        <div class="pulse">
+          <span class="bar long"></span>
+        </div>
+        <div class="name">哒 ——</div>
+        <div class="note">一声长的<br>拖得久，跟左边明显不同</div>
+      </div>
+      <div>
+        <div class="dir">正 前 方</div>
+        <div class="pulse">
+          <span class="bar"></span><span class="bar off"></span>
+          <span class="bar"></span><span class="bar off"></span>
+          <span class="bar"></span>
+        </div>
+        <div class="name">哒哒哒</div>
+        <div class="note">急促连击<br>最快，因为最危险</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 三个不一样 ========== -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">区别</div>
+    <h2 class="reveal">三个不一样的地方</h2>
+
+    <div class="points">
+      <div class="point reveal">
+        <div class="idx">01</div>
+        <div>
+          <h3>断网了，它还是一根能用的盲杖</h3>
+          <p>
+            避障、摔倒检测、握持感知、夜间警示，全部在拐杖本地完成。
+            不需要网络，不需要手机，不需要服务器。
+            市面上的智能拐杖把判断放在云端，网络一断就变成普通棍子——我们不这么做。
+          </p>
+        </div>
+      </div>
+
+      <div class="point reveal">
+        <div class="idx">02</div>
+        <div>
+          <h3>算「还有几秒撞上」，不是「还剩几米」</h3>
+          <p>
+            同样是 80 厘米，站着不动的墙和冲过来的人，危险程度完全不同。
+            拐杖预测的是剩余碰撞时间：还有 3 秒可以慢慢走，还有 0.6 秒必须停。
+            提前判断，而不是等到近了才报警。
+          </p>
+        </div>
+      </div>
+
+      <div class="point reveal">
+        <div class="idx">03</div>
+        <div>
+          <h3>振动管障碍，声音管认人</h3>
+          <p>
+            两种信息走两种感官，永远不打架。
+            避障正在报警时，摄像头识别出的「前面有人」先不播，等避障解除再补。
+            不然手上在响、耳朵也在响，用户根本分不清哪个更要紧。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 数字 ========== -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">实测</div>
+    <h2 class="reveal">数字说话</h2>
+    <div class="figures">
+      <div class="fig reveal">
+        <div class="n" data-to="120"><small>ms</small></div>
+        <div class="k">三路轮询一轮</div>
+      </div>
+      <div class="fig reveal">
+        <div class="n" data-to="1.81"><small>g</small></div>
+        <div class="k">走路抖动峰值</div>
+      </div>
+      <div class="fig reveal">
+        <div class="n" data-to="90"><small>%</small></div>
+        <div class="k">节奏识别目标</div>
+      </div>
+      <div class="fig reveal">
+        <div class="n" data-to="340"><small>元</small></div>
+        <div class="k">整机物料成本</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 三个视角 ========== -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">界面</div>
+    <h2 class="reveal">同一根杖，<em>三个视角</em></h2>
+    <p class="lead reveal">
+      使用者要的是「我安全吗」；家属要的是「他现在在哪、还好吗」；
+      工程师要的是「每一帧数据都清楚」。不是一套界面加几个开关，是三套不同的信息架构。
+    </p>
+
+    <div class="entries">
+      <a class="entry reveal" href="user.html">
+        <div class="role">用户端</div>
+        <div class="t">我安全吗</div>
+        <div class="d">大字号、高对比、语音优先。三个大按钮覆盖日常，全部用系统读屏的滑动和双击。</div>
+        <div class="go">进入 →</div>
+      </a>
+      <a class="entry reveal" href="guardian.html">
+        <div class="role">家属端</div>
+        <div class="t">他没事吧</div>
+        <div class="d">今日轨迹、健康数据、事件记录。分级授权，只有紧急情况才推送。</div>
+        <div class="go">进入 →</div>
+      </a>
+      <a class="entry reveal" href="dev.html">
+        <div class="role">开发者端</div>
+        <div class="t">每一帧都清楚</div>
+        <div class="d">实时波形、姿态仪表、阈值调参。故障可以主动注入，问题在实验室里暴露。</div>
+        <div class="go">进入 →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>知途 ZHI TU</b> · 智能引路杖<br>
+    给视障者的第三只眼，长在手上。
+  </div>
+</footer>
+
+<script>
+// 滚动进场
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// 数字滚动
+const numIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const to = parseFloat(el.dataset.to);
+    const small = el.querySelector('small');
+    const suffix = small ? small.outerHTML : '';
+    const dur = 1400, t0 = performance.now();
+    const dec = (to % 1 !== 0) ? 2 : 0;
+
+    function step(t) {
+      const p = Math.min((t - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const v = (to * eased).toFixed(dec);
+      el.innerHTML = v + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    numIO.unobserve(el);
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.fig .n').forEach(el => numIO.observe(el));
+</script>
+</body>
+</html>

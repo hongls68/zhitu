@@ -13,7 +13,10 @@
 
 import io
 import os
+import csv
 import time
+import sqlite3
+import secrets
 from datetime import datetime
 
 import cv2
@@ -153,6 +156,21 @@ async def telemetry_post(request: Request):
         return JSONResponse({"ok": False, "error": "没有可解析的字段"}, status_code=400)
     telemetry["ts"] = time.time()
     telemetry["count"] += 1
+
+    # 每 10 秒存一条进数据库（10Hz 全存太多）
+    global _last_save
+    if telemetry["ts"] - _last_save >= SAVE_INTERVAL:
+        _last_save = telemetry["ts"]
+        try:
+            with db() as c:
+                c.execute(
+                    "INSERT INTO frames(ts,F,L,RT,RN,AX,AY,AZ,P,R,LUX) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                    (telemetry["ts"], telemetry["F"], telemetry["L"], telemetry["RT"], telemetry["RN"],
+                     telemetry["AX"], telemetry["AY"], telemetry["AZ"], telemetry["P"], telemetry["R"], telemetry["LUX"])
+                )
+        except Exception as e:
+            print("[存库] 失败", e)
+
     return {"ok": True, "n": n}
 
 
@@ -224,6 +242,111 @@ setInterval(poll, 800);
 </body>
 </html>
 """
+
+
+# ---------- 数据库 ----------
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "zhitu.db")
+SAVE_INTERVAL = 10.0
+_last_save = 0.0
+
+
+def db():
+    conn = sqlite3.connect(DB_PATH, check_same_thread=False)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def init_db():
+    with db() as c:
+        c.executescript("""
+        CREATE TABLE IF NOT EXISTS frames (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ts REAL NOT NULL,
+            F INTEGER, L INTEGER, RT INTEGER, RN INTEGER,
+            AX REAL, AY REAL, AZ REAL, P REAL, R REAL, LUX INTEGER
+        );
+        CREATE INDEX IF NOT EXISTS idx_frames_ts ON frames(ts);
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            phone TEXT UNIQUE NOT NULL,
+            name TEXT,
+            role TEXT DEFAULT 'user',
+            created REAL NOT NULL
+        );
+        """)
+    print(f"[数据库] {DB_PATH}")
+
+
+init_db()
+
+DEMO_CODE = "0000"
+
+
+@app.post("/login")
+async def login(request: Request):
+    """演示版登录：手机号 11 位 + 固定验证码 0000"""
+    try:
+        body = await request.json()
+    except Exception:
+        return JSONResponse({"ok": False, "error": "请求格式不对"}, status_code=400)
+    phone = str(body.get("phone", "")).strip()
+    code = str(body.get("code", "")).strip()
+    role = str(body.get("role", "user")).strip()
+    if len(phone) != 11 or not phone.isdigit():
+        return JSONResponse({"ok": False, "error": "手机号要 11 位数字"}, status_code=400)
+    if code != DEMO_CODE:
+        return JSONResponse({"ok": False, "error": "验证码不对（演示版固定 0000）"}, status_code=401)
+    with db() as c:
+        c.execute("INSERT OR IGNORE INTO users(phone, role, created) VALUES(?,?,?)", (phone, role, time.time()))
+        c.execute("UPDATE users SET role=? WHERE phone=?", (role, phone))
+        row = c.execute("SELECT * FROM users WHERE phone=?", (phone,)).fetchone()
+    return {"ok": True, "token": secrets.token_hex(16), "user": dict(row)}
+
+
+@app.get("/history")
+async def history(hours: int = 24, limit: int = 500):
+    since = time.time() - hours * 3600
+    with db() as c:
+        rows = c.execute(
+            "SELECT * FROM frames WHERE ts >= ? ORDER BY ts DESC LIMIT ?",
+            (since, min(limit, 5000))
+        ).fetchall()
+    return {"count": len(rows), "frames": [dict(r) for r in rows]}
+
+
+@app.get("/stats")
+async def stats():
+    now = time.time()
+    with db() as c:
+        total = c.execute("SELECT COUNT(*) FROM frames").fetchone()[0]
+        today = c.execute("SELECT COUNT(*) FROM frames WHERE ts >= ?", (now - 86400,)).fetchone()[0]
+        users = c.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+        near = c.execute(
+            "SELECT COUNT(*) FROM frames WHERE ts >= ? AND (F BETWEEN 1 AND 40 OR L BETWEEN 1 AND 40 OR RT BETWEEN 1 AND 40)",
+            (now - 86400,)
+        ).fetchone()[0]
+    return {"total_frames": total, "today_frames": today, "users": users, "near_today": near}
+
+
+@app.get("/export.csv")
+async def export_csv(hours: int = 24):
+    since = time.time() - hours * 3600
+    with db() as c:
+        rows = c.execute("SELECT * FROM frames WHERE ts >= ? ORDER BY ts", (since,)).fetchall()
+    out = io.StringIO()
+    w = csv.writer(out)
+    w.writerow(["时间", "前方cm", "左侧cm", "右侧cm", "俯仰", "右侧倾", "光照"])
+    for r in rows:
+        w.writerow([
+            datetime.fromtimestamp(r["ts"]).strftime("%Y-%m-%d %H:%M:%S"),
+            r["F"], r["L"], r["RT"],
+            round(r["P"], 1), round(r["R"], 1), r["LUX"]
+        ])
+    return HTMLResponse(
+        content=out.getvalue(),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="zhitu_{int(time.time())}.csv"'}
+    )
 
 
 # 挂载网页目录（存在才挂，不存在不影响服务）

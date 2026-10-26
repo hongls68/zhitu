@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据后台 · 知途</title>
+<style>
+  :root{
+    --bg:#0b0b09; --card:#161613; --line:#2a2a24;
+    --ink:#f4f3ec; --dim:#7d7b72; --amber:#EF9F27;
+    --red:#ef4444; --green:#4ade80;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);min-height:100vh;
+    font-family:-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
+    padding:0 0 60px;
+  }
+
+  header{
+    display:flex;align-items:center;gap:20px;padding:18px 32px;
+    border-bottom:1px solid var(--line);position:sticky;top:0;
+    background:rgba(11,11,9,.92);backdrop-filter:blur(12px);z-index:10;
+  }
+  header h1{font-size:16px;font-weight:600;letter-spacing:3px}
+  header .who{font-size:12px;color:var(--dim);margin-left:auto}
+  header a{color:var(--dim);text-decoration:none;font-size:13px}
+  header a:hover{color:var(--amber)}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:32px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+  .st{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 20px;
+  }
+  .st .k{font-size:11.5px;color:var(--dim);letter-spacing:2px;margin-bottom:10px}
+  .st .v{font-size:32px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+  .st .v.warn{color:var(--amber)}
+  .st .v.ok{color:var(--green)}
+
+  .toolbar{
+    display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;
+  }
+  .toolbar select,.toolbar button{
+    background:var(--card);border:1px solid var(--line);border-radius:9px;
+    color:var(--ink);font-size:13px;padding:9px 16px;cursor:pointer;outline:none;
+  }
+  .toolbar button:hover{border-color:var(--amber);color:var(--amber)}
+  .toolbar .sp{margin-left:auto;font-size:12px;color:var(--dim)}
+
+  .table-wrap{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  }
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  thead th{
+    text-align:left;padding:14px 18px;font-size:11.5px;color:var(--dim);
+    letter-spacing:1.5px;font-weight:500;border-bottom:1px solid var(--line);
+    background:#131310;position:sticky;top:61px;
+  }
+  tbody td{
+    padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.04);
+    font-variant-numeric:tabular-nums;
+  }
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:rgba(255,255,255,.02)}
+  td.num{font-weight:600}
+  td.near{color:var(--red)}
+  td.mid{color:var(--amber)}
+  td.dim{color:var(--dim)}
+
+  .empty{
+    padding:60px 20px;text-align:center;color:var(--dim);font-size:14px;line-height:2;
+  }
+  .empty b{color:var(--amber)}
+
+  .foot{
+    margin-top:20px;font-size:12px;color:var(--dim);text-align:center;line-height:1.9;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>知途 · 数据后台</h1>
+  <span class="who" id="who"></span>
+  <a href="login.html">退出</a>
+</header>
+
+<div class="wrap">
+
+  <div class="stats">
+    <div class="st"><div class="k">累计帧数</div><div class="v" id="sTotal">—</div></div>
+    <div class="st"><div class="k">今日帧数</div><div class="v" id="sToday">—</div></div>
+    <div class="st"><div class="k">注册用户</div><div class="v" id="sUsers">—</div></div>
+    <div class="st"><div class="k">今日近距告警</div><div class="v warn" id="sNear">—</div></div>
+  </div>
+
+  <div class="toolbar">
+    <select id="range">
+      <option value="1">最近 1 小时</option>
+      <option value="6">最近 6 小时</option>
+      <option value="24" selected>最近 24 小时</option>
+      <option value="168">最近 7 天</option>
+    </select>
+    <button id="refresh">刷新</button>
+    <button id="export">导出 CSV</button>
+    <span class="sp" id="info"></span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>时间</th>
+          <th>前方</th>
+          <th>左侧</th>
+          <th>右侧</th>
+          <th>俯仰</th>
+          <th>横滚</th>
+          <th>光照</th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+        <tr><td colspan="7"><div class="empty">正在加载…</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="foot">
+    数据每 10 秒存一条 · 来自 VPS <code>zhitu.db</code>
+  </p>
+</div>
+
+<script>
+const API = location.port === '8001' ? '' : 'http://10.1.88.112:8001';
+const $ = id => document.getElementById(id);
+
+// 未登录跳走
+const user = JSON.parse(localStorage.getItem('zt_user') || 'null');
+if (!user && !location.search.includes('demo')) {
+  location.href = 'login.html';
+} else if (user) {
+  $('who').textContent = user.phone + ' · ' + ({user:'使用者',guardian:'家属',admin:'管理员'}[user.role] || user.role);
+} else {
+  $('who').textContent = '演示模式（未登录）';
+}
+
+const fmtTime = ts => {
+  const d = new Date(ts * 1000);
+  const p = n => String(n).padStart(2, '0');
+  return `${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+};
+
+const cell = (v, kind) => {
+  if (v === null || v === undefined || v < 0 || v >= 399) return '<td class="dim">—</td>';
+  const cls = v < 40 ? 'near' : v < 80 ? 'mid' : '';
+  return `<td class="num ${cls}">${Math.round(v)}</td>`;
+};
+
+async function loadStats() {
+  try {
+    const d = await (await fetch(API + '/stats', {cache:'no-store'})).json();
+    $('sTotal').textContent = d.total_frames.toLocaleString();
+    $('sToday').textContent = d.today_frames.toLocaleString();
+    $('sUsers').textContent = d.users;
+    $('sNear').textContent = d.near_today;
+    $('sNear').className = 'v ' + (d.near_today > 0 ? 'warn' : 'ok');
+  } catch (e) {
+    $('sTotal').textContent = '—';
+  }
+}
+
+async function loadHistory() {
+  const hours = $('range').value;
+  $('rows').innerHTML = '<tr><td colspan="7"><div class="empty">正在加载…</div></td></tr>';
+  try {
+    const d = await (await fetch(`${API}/history?hours=${hours}&limit=500`, {cache:'no-store'})).json();
+    $('info').textContent = `共 ${d.count} 条记录`;
+
+    if (!d.count) {
+      $('rows').innerHTML = `<tr><td colspan="7"><div class="empty">
+        这段时间还没有数据<br><b>拐杖上传数据后，这里会出现记录</b></div></td></tr>`;
+      return;
+    }
+
+    $('rows').innerHTML = d.frames.map(f => `
+      <tr>
+        <td class="dim">${fmtTime(f.ts)}</td>
+        ${cell(f.F)}${cell(f.L)}${cell(f.RT)}
+        <td class="dim">${f.P.toFixed(1)}°</td>
+        <td class="dim">${f.R.toFixed(1)}°</td>
+        <td class="dim">${f.LUX}</td>
+      </tr>`).join('');
+  } catch (e) {
+    $('rows').innerHTML = '<tr><td colspan="7"><div class="empty">连不上服务器</div></td></tr>';
+  }
+}
+
+$('refresh').onclick = () => { loadStats(); loadHistory(); };
+$('range').onchange = loadHistory;
+$('export').onclick = () => {
+  location.href = `${API}/export.csv?hours=${$('range').value}`;
+};
+
+loadStats();
+loadHistory();
+setInterval(loadStats, 10000);
+</script>
+</body>
+</html>

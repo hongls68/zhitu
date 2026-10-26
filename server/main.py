@@ -121,6 +121,48 @@ async def get_latest():
     return {**latest, "model": MODEL_NAME}
 
 
+# ---------- 拐杖实时数据 ----------
+telemetry = {
+    "F": -1, "L": -1, "RT": -1, "RN": 1,
+    "AX": 0.0, "AY": 0.0, "AZ": 0.0,
+    "P": 0.0, "R": 0.0, "LUX": 0,
+    "ts": 0.0, "count": 0,
+}
+INT_FIELDS = {"F", "L", "RT", "RN", "LUX"}
+
+
+@app.post("/telemetry")
+async def telemetry_post(request: Request):
+    """ESP32 每 500ms 上传一帧：F=120,L=88,RT=400,RN=1,AX=0.02,..."""
+    raw = (await request.body()).decode("utf-8", "replace").strip()
+    n = 0
+    for kv in raw.split(","):
+        if "=" not in kv:
+            continue
+        k, v = kv.split("=", 1)
+        k = k.strip()
+        if k not in telemetry or k in ("ts", "count"):
+            continue
+        try:
+            val = float(v)
+        except ValueError:
+            continue
+        telemetry[k] = int(val) if k in INT_FIELDS else val
+        n += 1
+    if n == 0:
+        return JSONResponse({"ok": False, "error": "没有可解析的字段"}, status_code=400)
+    telemetry["ts"] = time.time()
+    telemetry["count"] += 1
+    return {"ok": True, "n": n}
+
+
+@app.get("/data")
+async def telemetry_get():
+    """网页拉最新一帧，带新鲜度和在线判断"""
+    age = round(time.time() - telemetry["ts"], 2) if telemetry["ts"] else -1
+    return {**telemetry, "age": age, "online": 0 <= age < 3}
+
+
 @app.get("/", response_class=HTMLResponse)
 async def index():
     return HTML

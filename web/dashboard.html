@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知途 · 实时看板</title>
+<style>
+  :root{
+    --bg:#141412; --card:#1e1e1b; --line:#2e2e2a;
+    --text:#f0efe8; --dim:#8a8880; --amber:#EF9F27;
+    --ok:#3B6D11; --bad:#E24B4A;
+    --near:#E24B4A; --mid:#EF9F27; --far:#8a8880;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--text);min-height:100vh;
+    font-family:-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
+    padding:20px 24px 32px;
+  }
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+  h1{font-size:18px;font-weight:600;letter-spacing:1px}
+  .status{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--dim);display:inline-block}
+  .dot.on{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+  .dot.off{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+  .grid2{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:20px 16px;text-align:center;
+  }
+  .card .k{font-size:12px;color:var(--dim);letter-spacing:2px;margin-bottom:10px}
+  .card .v{
+    font-size:52px;font-weight:700;line-height:1;
+    font-variant-numeric:tabular-nums;transition:color .15s;
+  }
+  .card .u{font-size:15px;color:var(--dim);margin-left:3px}
+  .card.small .v{font-size:26px}
+
+  .card.near{border-color:var(--near)}
+  .card.near .v{color:var(--near)}
+  .card.mid{border-color:var(--mid)}
+  .card.mid .v{color:var(--mid)}
+
+  .ai{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;display:flex;align-items:center;gap:20px;
+  }
+  .ai .tag{font-size:12px;color:var(--dim);letter-spacing:2px}
+  .ai .res{font-size:30px;font-weight:700}
+  .ai .meta{margin-left:auto;font-size:12px;color:var(--dim);text-align:right;line-height:1.7}
+
+  footer{margin-top:20px;font-size:12px;color:var(--dim);text-align:center;line-height:1.8}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>知途 · 拐杖实时数据</h1>
+  <div class="status">
+    <span class="dot" id="dot"></span>
+    <span id="statusText">等待数据…</span>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="card" id="cardF"><div class="k">前方</div><div class="v" id="F">—</div></div>
+  <div class="card" id="cardL"><div class="k">左侧</div><div class="v" id="L">—</div></div>
+  <div class="card" id="cardR"><div class="k">右侧</div><div class="v" id="RT">—</div></div>
+</div>
+
+<div class="grid2">
+  <div class="card small"><div class="k">俯仰</div><div class="v"><span id="P">—</span><span class="u">°</span></div></div>
+  <div class="card small"><div class="k">横滚</div><div class="v"><span id="R">—</span><span class="u">°</span></div></div>
+  <div class="card small"><div class="k">光照</div><div class="v" id="LUX">—</div></div>
+  <div class="card small"><div class="k">握持</div><div class="v" id="HOLD">—</div></div>
+</div>
+
+<div class="ai">
+  <div>
+    <div class="tag">AI 识别</div>
+    <div class="res" id="aiRes">—</div>
+  </div>
+  <div class="meta">
+    <div id="aiConf">置信度 —</div>
+    <div id="aiMs">推理 —</div>
+  </div>
+</div>
+
+<footer>
+  数据每 500ms 从拐杖上传，网页每秒刷新 · 避障判断在拐杖本地完成，断网也能用
+</footer>
+
+<script>
+const API = location.port === '8001' ? '' : 'http://10.1.88.112:8001';
+
+const fmt = v => (v < 0 || v >= 399) ? '—' : Math.round(v);
+
+function setLevel(id, v) {
+  const card = document.getElementById(id);
+  card.classList.remove('near', 'mid');
+  if (v < 0 || v >= 399) return;
+  if (v < 40) card.classList.add('near');
+  else if (v < 80) card.classList.add('mid');
+}
+
+async function poll() {
+  try {
+    const [dRes, aRes] = await Promise.all([
+      fetch(API + '/data', { cache: 'no-store' }),
+      fetch(API + '/latest', { cache: 'no-store' })
+    ]);
+    const d = await dRes.json();
+    const a = await aRes.json();
+
+    document.getElementById('F').textContent  = fmt(d.F);
+    document.getElementById('L').textContent  = fmt(d.L);
+    document.getElementById('RT').textContent = fmt(d.RT);
+    setLevel('cardF', d.F);
+    setLevel('cardL', d.L);
+    setLevel('cardR', d.RT);
+
+    document.getElementById('P').textContent = d.P.toFixed(1);
+    document.getElementById('R').textContent = d.R.toFixed(1);
+    document.getElementById('LUX').textContent = Math.round(d.LUX);
+    document.getElementById('HOLD').textContent = d.RN === 1 ? '已连接' : '—';
+
+    const dot = document.getElementById('dot');
+    const st = document.getElementById('statusText');
+    if (d.online) {
+      dot.className = 'dot on';
+      st.textContent = `在线 · ${d.age.toFixed(1)}s 前 · 第 ${d.count} 帧`;
+    } else {
+      dot.className = 'dot off';
+      st.textContent = d.ts ? `离线 · 最后 ${Math.round(d.age)}s 前` : '等待数据…';
+    }
+
+    const ICON = { P: '人', V: '车', L: '红绿灯', N: '无障碍物' };
+    document.getElementById('aiRes').textContent = ICON[a.code] || '—';
+    document.getElementById('aiConf').textContent = a.conf > 0 ? `置信度 ${(a.conf*100).toFixed(0)}%` : '置信度 —';
+    document.getElementById('aiMs').textContent = a.ms ? `推理 ${a.ms}ms` : '推理 —';
+  } catch (e) {
+    document.getElementById('dot').className = 'dot off';
+    document.getElementById('statusText').textContent = '连不上服务器';
+  }
+}
+
+poll();
+setInterval(poll, 1000);
+</script>
+</body>
+</html>

@@ -4,117 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>登录 · 知途</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#B4562E">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/base.css">
 <style>
-  :root{
-    --bg:#0b0b09; --card:#161613; --line:#2a2a24;
-    --ink:#f4f3ec; --dim:#7d7b72; --amber:#EF9F27; --err:#ef4444;
+  .auth{
+    min-height:100vh;display:grid;place-items:center;
+    padding:40px 24px;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(180,86,46,.05), transparent 65%),
+      var(--bg-0);
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    background:radial-gradient(ellipse 60% 45% at 50% 0%, #1d1a12 0%, var(--bg) 65%);
-    color:var(--ink);min-height:100vh;
-    font-family:-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
-    display:flex;align-items:center;justify-content:center;padding:24px;
+  .auth-card{
+    width:100%;max-width:420px;
+    background:var(--bg-1);border:1px solid var(--line);
+    border-radius:var(--r-lg);padding:44px 40px 36px;
+    box-shadow:var(--sh-2);
   }
-  .card{
-    width:100%;max-width:400px;background:var(--card);
-    border:1px solid var(--line);border-radius:18px;padding:44px 36px 36px;
+  .auth-brand{
+    display:flex;align-items:center;gap:10px;
+    font-size:15px;font-weight:600;letter-spacing:.16em;
+    margin-bottom:32px;color:var(--tx);
   }
-  h1{font-size:26px;font-weight:600;letter-spacing:5px;margin-bottom:8px}
-  .sub{font-size:13px;color:var(--dim);margin-bottom:34px}
+  .auth-brand .mark{
+    width:26px;height:26px;border-radius:7px;
+    background:var(--amber);display:grid;place-items:center;
+    color:#fff;font-size:13px;font-weight:700;letter-spacing:0;
+  }
+  .auth-card h1{font-size:24px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px}
+  .auth-sub{font-size:14px;color:var(--tx-3);margin:0 0 32px;line-height:1.7}
 
-  label.f{display:block;font-size:12px;color:var(--dim);letter-spacing:2px;margin-bottom:8px}
-  input[type=text]{
-    width:100%;background:#0e0e0c;border:1px solid var(--line);border-radius:10px;
-    color:var(--ink);font-size:16px;padding:13px 15px;outline:none;
-    font-variant-numeric:tabular-nums;transition:border .2s;
+  .f{margin-bottom:20px}
+  .f > label{
+    display:block;font-size:11.5px;font-weight:500;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--tx-3);margin-bottom:8px;
   }
-  input[type=text]:focus{border-color:var(--amber)}
-  input::placeholder{color:#4a4842}
-
-  .field{margin-bottom:20px}
-  .code-row{display:flex;gap:10px}
-  .code-row input{flex:1}
-  .code-row button{
-    flex:none;padding:0 18px;background:#22221d;border:1px solid var(--line);
-    border-radius:10px;color:var(--dim);font-size:13px;cursor:pointer;
-    transition:all .2s;white-space:nowrap;
+  .inp{
+    width:100%;height:46px;padding:0 14px;
+    background:var(--bg-2);border:1px solid var(--line);
+    border-radius:var(--r-sm);color:var(--tx);
+    font-size:15px;transition:all .18s var(--ease);
   }
-  .code-row button:hover{border-color:var(--amber);color:var(--amber)}
+  .inp:focus{outline:none;border-color:var(--amber);background:var(--bg-1);box-shadow:0 0 0 3px var(--amber-glow)}
+  .inp::placeholder{color:var(--tx-4)}
 
-  .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:26px}
+  .code-row{display:flex;gap:8px}
+  .code-row .inp{flex:1}
+  .code-row .btn{flex:0 0 auto;padding:0 16px;height:46px;font-size:13px}
+
+  .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .roles label{
-    display:flex;align-items:center;justify-content:center;gap:6px;
-    padding:11px 0;border:1px solid var(--line);border-radius:9px;
-    font-size:13px;color:var(--dim);cursor:pointer;transition:all .2s;
+    display:flex;align-items:center;justify-content:center;
+    height:42px;border:1px solid var(--line);border-radius:var(--r-sm);
+    font-size:13.5px;color:var(--tx-2);cursor:pointer;
+    transition:all .18s var(--ease);letter-spacing:0;text-transform:none;
+    font-weight:400;position:relative;
   }
-  .roles input{display:none}
+  .roles input{position:absolute;opacity:0;pointer-events:none}
   .roles label:has(input:checked){
-    border-color:var(--amber);color:var(--amber);background:rgba(239,159,39,.08);
+    border-color:var(--amber);color:var(--amber);
+    background:var(--amber-dim);font-weight:500;
   }
 
   .submit{
-    width:100%;padding:15px;border:none;border-radius:11px;
-    background:var(--amber);color:#14120c;font-size:15px;font-weight:600;
-    cursor:pointer;transition:all .2s;letter-spacing:1px;
+    width:100%;height:48px;margin-top:8px;
+    background:var(--tx);color:#fff;border-radius:var(--r-sm);
+    font-size:15px;font-weight:500;letter-spacing:.02em;
+    transition:all .18s var(--ease);
   }
-  .submit:hover{background:#f7ac3f}
-  .submit:disabled{opacity:.5;cursor:not-allowed}
+  .submit:hover{background:#000;box-shadow:0 6px 18px -6px rgba(20,19,15,.4);transform:translateY(-1px)}
+  .submit:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
 
-  .msg{margin-top:16px;font-size:13px;text-align:center;min-height:20px}
-  .msg.err{color:var(--err)}
-  .msg.ok{color:#4ade80}
+  .msg{margin-top:14px;font-size:13.5px;text-align:center;min-height:20px;color:var(--tx-3)}
+  .msg.err{color:var(--red)}
+  .msg.ok{color:var(--green)}
 
   .hint{
-    margin-top:26px;padding-top:20px;border-top:1px solid var(--line);
-    font-size:12px;color:var(--dim);line-height:1.9;text-align:center;
+    margin-top:24px;padding:13px 15px;
+    background:var(--amber-dim);border:1px solid rgba(180,86,46,.16);
+    border-radius:var(--r-sm);font-size:12.5px;color:var(--tx-2);line-height:1.8;
   }
   .hint b{color:var(--amber);font-weight:600}
+
+  .back{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:13px;color:var(--tx-3);margin-top:24px;
+    transition:color .18s;
+  }
+  .back:hover{color:var(--tx)}
 </style>
 </head>
 <body>
 
-<div class="card">
-  <h1>知途</h1>
-  <p class="sub">登录以查看设备数据</p>
+<div class="auth">
+  <div class="auth-card">
 
-  <div class="field">
-    <label class="f">手机号</label>
-    <input type="text" id="phone" placeholder="11 位手机号" maxlength="11" inputmode="numeric">
-  </div>
-
-  <div class="field">
-    <label class="f">验证码</label>
-    <div class="code-row">
-      <input type="text" id="code" placeholder="4 位验证码" maxlength="4" inputmode="numeric">
-      <button id="send">获取验证码</button>
+    <div class="auth-brand">
+      <span class="mark">知</span>
+      <span>知途 ZHI TU</span>
     </div>
+
+    <h1>登录</h1>
+    <p class="auth-sub">用手机号登录，查看设备状态与出行记录</p>
+
+    <div class="f">
+      <label for="phone">手机号</label>
+      <input class="inp num" id="phone" type="text" placeholder="11 位手机号" maxlength="11" inputmode="numeric">
+    </div>
+
+    <div class="f">
+      <label for="code">验证码</label>
+      <div class="code-row">
+        <input class="inp num" id="code" type="text" placeholder="4 位验证码" maxlength="4" inputmode="numeric">
+        <button class="btn btn-line" id="send">获取验证码</button>
+      </div>
+    </div>
+
+    <div class="f">
+      <label>身份</label>
+      <div class="roles">
+        <label><input type="radio" name="role" value="user" checked>使用者</label>
+        <label><input type="radio" name="role" value="guardian">家属</label>
+        <label><input type="radio" name="role" value="admin">管理员</label>
+      </div>
+    </div>
+
+    <button class="submit" id="submit">登 录</button>
+    <div class="msg" id="msg"></div>
+
+    <div class="hint">
+      <b>演示版</b>：验证码固定 <b>0000</b>，正式版接入短信服务。
+    </div>
+
+    <a class="back" href="index.html">← 返回首页</a>
   </div>
-
-  <label class="f">身份</label>
-  <div class="roles">
-    <label><input type="radio" name="role" value="user" checked>使用者</label>
-    <label><input type="radio" name="role" value="guardian">家属</label>
-    <label><input type="radio" name="role" value="admin">管理员</label>
-  </div>
-
-  <button class="submit" id="submit">登 录</button>
-  <div class="msg" id="msg"></div>
-
-  <p class="hint">
-    演示版：验证码固定 <b>0000</b><br>
-    正式版接入短信服务
-  </p>
 </div>
 
 <script>
-const API = location.port === '8001' ? '' : 'http://10.1.88.112:8001';
+const API = location.protocol === 'file:' ? 'http://10.1.88.112:8001' : '';
 const $ = id => document.getElementById(id);
-const msg = (t, cls) => { const m = $('msg'); m.textContent = t; m.className = 'msg ' + (cls || ''); };
+const msg = (t, c) => { const m = $('msg'); m.textContent = t; m.className = 'msg ' + (c||''); };
 
 $('send').onclick = () => {
-  const p = $('phone').value.trim();
-  if (p.length !== 11) { msg('先填 11 位手机号', 'err'); return; }
+  if ($('phone').value.trim().length !== 11) { msg('先填 11 位手机号', 'err'); return; }
   msg('验证码已发送（演示版固定 0000）', 'ok');
   $('code').value = '0000';
 };
@@ -132,8 +165,8 @@ $('submit').onclick = async () => {
 
   try {
     const r = await fetch(API + '/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ phone, code, role })
     });
     const d = await r.json();
@@ -146,15 +179,14 @@ $('submit').onclick = async () => {
     const target = role === 'admin' ? 'admin.html'
                  : role === 'guardian' ? 'guardian.html'
                  : 'user.html';
-    setTimeout(() => { location.href = target; }, 600);
-  } catch (e) {
+    setTimeout(() => location.href = target, 600);
+  } catch(e) {
     msg('连不上服务器', 'err');
   } finally {
     $('submit').disabled = false;
   }
 };
 
-// 回车提交
 document.addEventListener('keydown', e => { if (e.key === 'Enter') $('submit').click(); });
 </script>
 </body>

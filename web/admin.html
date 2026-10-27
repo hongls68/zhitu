@@ -4,121 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>数据后台 · 知途</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#B4562E">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/landing.css">
 <style>
-  :root{
-    --bg:#0b0b09; --card:#161613; --line:#2a2a24;
-    --ink:#f4f3ec; --dim:#7d7b72; --amber:#EF9F27;
-    --red:#ef4444; --green:#4ade80;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    background:var(--bg);color:var(--ink);min-height:100vh;
-    font-family:-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
-    padding:0 0 60px;
-  }
+  .adm{max-width:1200px;margin:0 auto;padding:104px 32px 80px}
 
-  header{
-    display:flex;align-items:center;gap:20px;padding:18px 32px;
-    border-bottom:1px solid var(--line);position:sticky;top:0;
-    background:rgba(11,11,9,.92);backdrop-filter:blur(12px);z-index:10;
-  }
-  header h1{font-size:16px;font-weight:600;letter-spacing:3px}
-  header .who{font-size:12px;color:var(--dim);margin-left:auto}
-  header a{color:var(--dim);text-decoration:none;font-size:13px}
-  header a:hover{color:var(--amber)}
+  .adm-head{margin-bottom:32px}
+  .adm-head h1{font-size:28px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px}
+  .adm-head p{font-size:14px;color:var(--tx-3);margin:0}
 
-  .wrap{max-width:1240px;margin:0 auto;padding:32px}
+  /* 统计卡 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px}
+  .stat{
+    background:var(--bg-1);border:1px solid var(--line);
+    border-radius:var(--r-md);padding:22px 20px;
+  }
+  .stat .k{
+    font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--tx-3);margin-bottom:10px;
+  }
+  .stat .v{
+    font-size:30px;font-weight:600;line-height:1;color:var(--tx);
+    font-family:var(--mono);font-variant-numeric:tabular-nums;
+  }
+  .stat .v.warn{color:var(--warn)}
+  .stat .v.ok{color:var(--green)}
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
-  .st{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:22px 20px;
+  /* 工具栏 */
+  .bar{
+    display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;
   }
-  .st .k{font-size:11.5px;color:var(--dim);letter-spacing:2px;margin-bottom:10px}
-  .st .v{font-size:32px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
-  .st .v.warn{color:var(--amber)}
-  .st .v.ok{color:var(--green)}
+  .bar select{
+    height:38px;padding:0 12px;font-size:13px;
+    background:var(--bg-1);border:1px solid var(--line);
+    border-radius:var(--r-sm);color:var(--tx);cursor:pointer;
+  }
+  .bar .sp{margin-left:auto;font-size:12.5px;color:var(--tx-3)}
 
-  .toolbar{
-    display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;
+  /* 表格 */
+  .tw{
+    background:var(--bg-1);border:1px solid var(--line);
+    border-radius:var(--r-md);overflow:hidden;
   }
-  .toolbar select,.toolbar button{
-    background:var(--card);border:1px solid var(--line);border-radius:9px;
-    color:var(--ink);font-size:13px;padding:9px 16px;cursor:pointer;outline:none;
-  }
-  .toolbar button:hover{border-color:var(--amber);color:var(--amber)}
-  .toolbar .sp{margin-left:auto;font-size:12px;color:var(--dim)}
-
-  .table-wrap{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
-  }
-  table{width:100%;border-collapse:collapse;font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
   thead th{
-    text-align:left;padding:14px 18px;font-size:11.5px;color:var(--dim);
-    letter-spacing:1.5px;font-weight:500;border-bottom:1px solid var(--line);
-    background:#131310;position:sticky;top:61px;
+    text-align:left;padding:12px 18px;
+    font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--tx-3);background:var(--bg-2);
+    border-bottom:1px solid var(--line);
   }
   tbody td{
-    padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.04);
-    font-variant-numeric:tabular-nums;
+    padding:12px 18px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--tx-2);
   }
   tbody tr:last-child td{border-bottom:none}
-  tbody tr:hover{background:rgba(255,255,255,.02)}
-  td.num{font-weight:600}
-  td.near{color:var(--red)}
-  td.mid{color:var(--amber)}
-  td.dim{color:var(--dim)}
+  tbody tr:hover{background:var(--bg-2)}
+  td.near{color:var(--red);font-weight:600}
+  td.mid{color:var(--warn);font-weight:600}
+  td.dim{color:var(--tx-3)}
 
   .empty{
-    padding:60px 20px;text-align:center;color:var(--dim);font-size:14px;line-height:2;
+    padding:64px 24px;text-align:center;
+    color:var(--tx-3);font-size:14px;line-height:2;
   }
-  .empty b{color:var(--amber)}
+  .empty b{color:var(--amber);font-weight:600}
 
-  .foot{
-    margin-top:20px;font-size:12px;color:var(--dim);text-align:center;line-height:1.9;
+  @media(max-width:900px){
+    .adm{padding:88px 20px 60px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:560px){
+    .stats{grid-template-columns:1fr}
   }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>知途 · 数据后台</h1>
-  <span class="who" id="who"></span>
-  <a href="login.html">退出</a>
+<header class="nav">
+  <div class="nav-in">
+  <a class="brand" href="index.html">
+    <span class="brand-txt">知途<em>ZHI TU</em></span>
+  </a>
+  <nav class="nav-links">
+    <a href="index.html#duo">三个端</a>
+    <a href="index.html#trust">安全与隐私</a>
+    <a href="admin.html" style="color:var(--amber)">数据后台</a>
+  </nav>
+  <div class="nav-cta">
+    <span class="chip" id="who" style="margin-right:6px">未登录</span>
+    <a class="btn btn-line" href="login.html" id="authBtn">登录</a>
+  </div>
+  </div>
 </header>
 
-<div class="wrap">
-
-  <div class="stats">
-    <div class="st"><div class="k">累计帧数</div><div class="v" id="sTotal">—</div></div>
-    <div class="st"><div class="k">今日帧数</div><div class="v" id="sToday">—</div></div>
-    <div class="st"><div class="k">注册用户</div><div class="v" id="sUsers">—</div></div>
-    <div class="st"><div class="k">今日近距告警</div><div class="v warn" id="sNear">—</div></div>
+<main class="adm">
+  <div class="adm-head">
+    <h1>数据后台</h1>
+    <p>历史记录每 10 秒存一条，来自服务器数据库</p>
   </div>
 
-  <div class="toolbar">
+  <div class="stats">
+    <div class="stat"><div class="k">累计帧数</div><div class="v" id="sTotal">—</div></div>
+    <div class="stat"><div class="k">今日帧数</div><div class="v" id="sToday">—</div></div>
+    <div class="stat"><div class="k">注册用户</div><div class="v" id="sUsers">—</div></div>
+    <div class="stat"><div class="k">今日近距告警</div><div class="v warn" id="sNear">—</div></div>
+  </div>
+
+  <div class="bar">
     <select id="range">
       <option value="1">最近 1 小时</option>
       <option value="6">最近 6 小时</option>
       <option value="24" selected>最近 24 小时</option>
       <option value="168">最近 7 天</option>
     </select>
-    <button id="refresh">刷新</button>
-    <button id="export">导出 CSV</button>
+    <button class="btn btn-line" id="refresh">刷新</button>
+    <button class="btn btn-line" id="export">导出 CSV</button>
     <span class="sp" id="info"></span>
   </div>
 
-  <div class="table-wrap">
+  <div class="tw">
     <table>
       <thead>
         <tr>
-          <th>时间</th>
-          <th>前方</th>
-          <th>左侧</th>
-          <th>右侧</th>
-          <th>俯仰</th>
-          <th>横滚</th>
-          <th>光照</th>
+          <th>时间</th><th>前方</th><th>左侧</th><th>右侧</th>
+          <th>俯仰</th><th>横滚</th><th>光照</th>
         </tr>
       </thead>
       <tbody id="rows">
@@ -126,24 +137,22 @@
       </tbody>
     </table>
   </div>
-
-  <p class="foot">
-    数据每 10 秒存一条 · 来自 VPS <code>zhitu.db</code>
-  </p>
-</div>
+</main>
 
 <script>
-const API = location.port === '8001' ? '' : 'http://10.1.88.112:8001';
+const API = location.protocol === 'file:' ? 'http://10.1.88.112:8001' : '';
 const $ = id => document.getElementById(id);
 
-// 未登录跳走
 const user = JSON.parse(localStorage.getItem('zt_user') || 'null');
-if (!user && !location.search.includes('demo')) {
-  location.href = 'login.html';
-} else if (user) {
+if (user) {
   $('who').textContent = user.phone + ' · ' + ({user:'使用者',guardian:'家属',admin:'管理员'}[user.role] || user.role);
-} else {
-  $('who').textContent = '演示模式（未登录）';
+  $('authBtn').textContent = '退出';
+  $('authBtn').onclick = e => {
+    e.preventDefault();
+    localStorage.removeItem('zt_user');
+    localStorage.removeItem('zt_token');
+    location.href = 'index.html';
+  };
 }
 
 const fmtTime = ts => {
@@ -152,33 +161,31 @@ const fmtTime = ts => {
   return `${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
 };
 
-const cell = (v, kind) => {
+const cell = v => {
   if (v === null || v === undefined || v < 0 || v >= 399) return '<td class="dim">—</td>';
   const cls = v < 40 ? 'near' : v < 80 ? 'mid' : '';
-  return `<td class="num ${cls}">${Math.round(v)}</td>`;
+  return `<td class="${cls}">${Math.round(v)}</td>`;
 };
 
-async function loadStats() {
-  try {
-    const d = await (await fetch(API + '/stats', {cache:'no-store'})).json();
+async function loadStats(){
+  try{
+    const d = await (await fetch(API+'/stats',{cache:'no-store'})).json();
     $('sTotal').textContent = d.total_frames.toLocaleString();
     $('sToday').textContent = d.today_frames.toLocaleString();
     $('sUsers').textContent = d.users;
     $('sNear').textContent = d.near_today;
     $('sNear').className = 'v ' + (d.near_today > 0 ? 'warn' : 'ok');
-  } catch (e) {
-    $('sTotal').textContent = '—';
-  }
+  }catch(e){ $('sTotal').textContent = '—'; }
 }
 
-async function loadHistory() {
+async function loadHistory(){
   const hours = $('range').value;
   $('rows').innerHTML = '<tr><td colspan="7"><div class="empty">正在加载…</div></td></tr>';
-  try {
-    const d = await (await fetch(`${API}/history?hours=${hours}&limit=500`, {cache:'no-store'})).json();
+  try{
+    const d = await (await fetch(`${API}/history?hours=${hours}&limit=500`,{cache:'no-store'})).json();
     $('info').textContent = `共 ${d.count} 条记录`;
 
-    if (!d.count) {
+    if (!d.count){
       $('rows').innerHTML = `<tr><td colspan="7"><div class="empty">
         这段时间还没有数据<br><b>拐杖上传数据后，这里会出现记录</b></div></td></tr>`;
       return;
@@ -192,16 +199,14 @@ async function loadHistory() {
         <td class="dim">${f.R.toFixed(1)}°</td>
         <td class="dim">${f.LUX}</td>
       </tr>`).join('');
-  } catch (e) {
+  }catch(e){
     $('rows').innerHTML = '<tr><td colspan="7"><div class="empty">连不上服务器</div></td></tr>';
   }
 }
 
 $('refresh').onclick = () => { loadStats(); loadHistory(); };
 $('range').onchange = loadHistory;
-$('export').onclick = () => {
-  location.href = `${API}/export.csv?hours=${$('range').value}`;
-};
+$('export').onclick = () => { location.href = `${API}/export.csv?hours=${$('range').value}`; };
 
 loadStats();
 loadHistory();

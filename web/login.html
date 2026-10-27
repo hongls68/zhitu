@@ -176,9 +176,10 @@ $('submit').onclick = async () => {
     localStorage.setItem('zt_user', JSON.stringify(d.user));
     msg('登录成功，跳转中…', 'ok');
 
-    const target = role === 'admin' ? 'admin.html'
+    const next = new URLSearchParams(location.search).get('next');
+    const target = next || (role === 'admin' ? 'admin.html'
                  : role === 'guardian' ? 'guardian.html'
-                 : 'user.html';
+                 : 'user.html');
     setTimeout(() => location.href = target, 600);
   } catch(e) {
     msg('连不上服务器', 'err');

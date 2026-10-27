@@ -11,6 +11,17 @@
 <meta name="theme-color" content="#B4562E">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <script src="assets/js/pwa.js"></script>
+<script>
+/* 登录拦截：没登录就跳登录页，登录后跳回来 */
+(function(){
+  try{
+    if (!localStorage.getItem('zt_user')) {
+      var back = location.pathname.split('/').pop();
+      location.replace('login.html?next=' + encodeURIComponent(back));
+    }
+  }catch(e){}
+})();
+</script>
 </head>
 <body class="gapp" data-page-node-id="W4wNzqESZXqMQMwDjOwBrJ">
 

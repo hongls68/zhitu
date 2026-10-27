@@ -143,3 +143,22 @@ input,select{font-family:inherit;}
     scroll-behavior:auto !important;
   }
 }
+
+/* ---------- 无障碍：跳到主要内容 ----------
+   平时藏起来，只有键盘 Tab 聚焦时出现。
+   之前两个页面用了 .skip 但 base.css 没定义，导致它一直显示在页面顶部。 */
+.skip{
+  position:absolute;
+  left:-9999px;top:0;
+  z-index:9999;
+  padding:10px 18px;
+  background:var(--tx);color:#fff;
+  border-radius:var(--r-sm);
+  font-size:13px;font-weight:500;
+  transition:none;
+}
+.skip:focus{
+  left:12px;top:12px;
+  outline:2px solid var(--amber);
+  outline-offset:2px;
+}

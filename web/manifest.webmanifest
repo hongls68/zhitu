@@ -1,0 +1,55 @@
+{
+  "name": "知途 AI 引路杖",
+  "short_name": "知途",
+  "description": "智能导盲杖手机端：实时避障提示、紧急求助、AI 语音陪伴。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./user.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#F7F6F3",
+  "theme_color": "#B4562E",
+  "categories": ["health", "accessibility", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "用户端",
+      "short_name": "用户端",
+      "url": "./user.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "家属端",
+      "short_name": "家属端",
+      "url": "./guardian.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "开发者端",
+      "short_name": "开发者端",
+      "url": "./dev.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

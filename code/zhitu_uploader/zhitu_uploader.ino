@@ -16,11 +16,12 @@
 
 #include <WiFi.h>
 #include <HTTPClient.h>
+#include <WiFiClientSecure.h>
 
 // ==================== 要改这三行 ====================
 const char* WIFI_SSID  = "你的WiFi名称";
 const char* WIFI_PASS  = "你的WiFi密码";
-const char* SERVER_URL = "http://10.1.88.112:8001/telemetry";
+const char* SERVER_URL = "https://affects-found-developing-blacks.trycloudflare.com/telemetry";
 // ==================================================
 
 #define PIN_UNO_RX   13      // 接 Uno 的 D11（经分压）
@@ -96,8 +97,18 @@ void upload(const String& frame) {
   if (WiFi.status() != WL_CONNECTED) return;
 
   HTTPClient http;
-  http.setTimeout(3000);
-  if (!http.begin(SERVER_URL)) return;
+  http.setTimeout(8000);
+
+  // https 要用 WiFiClientSecure，Cloudflare 的证书链 ESP32 验不了，跳过校验
+  WiFiClientSecure secure;
+  bool ok = false;
+  if (SERVER_URL[4] == 's') {
+    secure.setInsecure();
+    ok = http.begin(secure, SERVER_URL);
+  } else {
+    ok = http.begin(SERVER_URL);
+  }
+  if (!ok) return;
 
   http.addHeader("Content-Type", "text/plain");
   int code = http.POST(frame);

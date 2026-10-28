@@ -19,8 +19,8 @@
 #include <WiFiClientSecure.h>
 
 // ==================== 要改这三行 ====================
-const char* WIFI_SSID  = "你的WiFi名称";
-const char* WIFI_PASS  = "你的WiFi密码";
+const char* WIFI_SSID  = "xiaomi14";
+const char* WIFI_PASS  = "YOUR_WIFI_PASS";
 const char* SERVER_URL = "https://affects-found-developing-blacks.trycloudflare.com/telemetry";
 // ==================================================
 

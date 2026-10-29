@@ -557,12 +557,13 @@ void updateLed() {
 #define FALL_ENABLE 0
 
 void checkFall() {
-  if (!FALL_ENABLE) return;
   if (!mpuReady) return;
 
   float ax, ay, az, gx, gy, gz;
   if (!mpuRead(ax, ay, az, gx, gy, gz)) return;
-  lastAx = ax; lastAy = ay; lastAz = az;   // 兼容层发帧要用
+  lastAx = ax; lastAy = ay; lastAz = az;   // 兼容层发帧要用（姿态不能停）
+
+  if (!FALL_ENABLE) return;   // 只跳过摔倒判定，姿态照读
 
   float accMag = sqrt(ax * ax + ay * ay + az * az);
   float gyroMag = sqrt(gx * gx + gy * gy + gz * gz);

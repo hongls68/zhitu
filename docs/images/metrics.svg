@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+<rect width="1200" height="300" fill="#FFFFFF"/>
+<text x="24" y="34" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold" fill="#242424">实测数据</text>
+<text x="24" y="58" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#888888">2026-10-23 ~ 10-28 · 红豆沙的板子</text>
+
+
+<g transform="translate(24, 82)">
+  <text x="0" y="16" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" fill="#242424">三路超声波</text>
+  <rect x="150" y="6" width="600" height="12" rx="6" fill="#F7F7F7"/>
+  <rect x="150" y="6" width="552" height="12" rx="6" fill="#0B6E6E"/>
+  <text x="768" y="16" font-family="Arial" font-size="13" font-weight="bold" fill="#0B6E6E">3–11 cm</text>
+  <text x="900" y="16" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#888888">手遮响应 · 全通</text>
+</g>
+
+<g transform="translate(24, 128)">
+  <text x="0" y="16" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" fill="#242424">光敏阈值</text>
+  <rect x="150" y="6" width="600" height="12" rx="6" fill="#F7F7F7"/>
+  <rect x="150" y="6" width="312" height="12" rx="6" fill="#148F8F"/>
+  <text x="768" y="16" font-family="Arial" font-size="13" font-weight="bold" fill="#148F8F">400</text>
+  <text x="900" y="16" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#888888">亮 690 / 暗 100</text>
+</g>
+
+<g transform="translate(24, 174)">
+  <text x="0" y="16" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" fill="#242424">握持阈值</text>
+  <rect x="150" y="6" width="600" height="12" rx="6" fill="#F7F7F7"/>
+  <rect x="150" y="6" width="408" height="12" rx="6" fill="#D97A2B"/>
+  <text x="768" y="16" font-family="Arial" font-size="13" font-weight="bold" fill="#D97A2B">20000</text>
+  <text x="900" y="16" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#888888">空载 720 / 有手 87k+</text>
+</g>
+
+<g transform="translate(24, 220)">
+  <text x="0" y="16" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" fill="#242424">摔倒冲击</text>
+  <rect x="150" y="6" width="600" height="12" rx="6" fill="#F7F7F7"/>
+  <rect x="150" y="6" width="372" height="12" rx="6" fill="#C0392B"/>
+  <text x="768" y="16" font-family="Arial" font-size="13" font-weight="bold" fill="#C0392B">1.81 g</text>
+  <text x="900" y="16" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#888888">阈值 2.5g · 余量 38%</text>
+</g>
+
+<text x="24" y="276" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#888888">注意：光敏阈值因板而异，组员的板子测出 92–151，这块 620–705，差 6 倍。换板必须重测。</text>
+</svg>

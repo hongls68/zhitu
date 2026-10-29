@@ -1,10 +1,6 @@
 <div align="center">
 
-# 知途 <sub>·</sub> AI 引路杖
-
-**路，在手上。**
-
-给视障者的智能盲杖 —— 用**振动节奏**告诉使用者：障碍在哪，还有几秒撞上。
+<img src="docs/images/hero.png" alt="知途 · AI 引路杖" width="100%" />
 
 <img src="https://img.shields.io/badge/状态-原型可运行-2C7452?style=flat-square" />
 <img src="https://img.shields.io/badge/Arduino-Uno-00979D?style=flat-square&logo=arduino&logoColor=white" />
@@ -18,46 +14,7 @@
 
 <br>
 
-<table>
-<tr>
-<td align="center" width="25%">
-
-<b>🎯 3 路超声波</b>
-
-前 / 左 / 右
-
-40ms 轮询一路
-
-</td>
-<td align="center" width="25%">
-
-<b>⏱ TTC 预测</b>
-
-算「还有几秒撞上」
-
-不是「还剩几米」
-
-</td>
-<td align="center" width="25%">
-
-<b>📳 触觉编码</b>
-
-左「哒哒」右「哒——」
-
-节奏说方向，快慢说紧急
-
-</td>
-<td align="center" width="25%">
-
-<b>🔌 断网可用</b>
-
-安全判断 100% 本地
-
-不依赖 WiFi
-
-</td>
-</tr>
-</table>
+<img src="docs/images/cards.png" alt="四个核心能力" width="100%" />
 
 <br>
 
@@ -72,6 +29,12 @@
 摔倒自动报警，8–12 秒内拍打拐杖 3 下可取消。
 
 **不是概念稿，是能跑的原型。** 硬件已逐项标定，固件可编译可烧录，服务器已部署，三端网页可用。
+
+---
+
+## 技术架构
+
+<img src="docs/images/arch.png" alt="技术架构" width="100%" />
 
 ---
 
@@ -123,6 +86,8 @@ TTC（剩余碰撞时间）= 当前距离 ÷ 接近速度
 ---
 
 ## 触觉语言
+
+<img src="docs/images/rhythm.png" alt="三种节奏波形" width="100%" />
 
 **方位 → 节奏形状**
 
@@ -239,6 +204,8 @@ http://你的地址:8001/web/login.html 登录（验证码固定 0000）
 ---
 
 ## 实测数据
+
+<img src="docs/images/metrics.png" alt="实测数据" width="100%" />
 
 | 项 | 实测 | 阈值 | 余量 |
 |---|---|---|---|

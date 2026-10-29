@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330">
+<rect width="1200" height="330" fill="#FFFFFF"/>
+
+<!-- 时间轴 -->
+<g opacity="0.5">
+  <line x1="150" y1="290" x2="670" y2="290" stroke="#E5E5E5" stroke-width="1"/>
+  <text x="150" y="308" font-family="Arial" font-size="10" fill="#888888">0</text>
+  <text x="280" y="308" font-family="Arial" font-size="10" fill="#888888">100</text>
+  <text x="410" y="308" font-family="Arial" font-size="10" fill="#888888">200</text>
+  <text x="540" y="308" font-family="Arial" font-size="10" fill="#888888">300</text>
+  <text x="670" y="308" font-family="Arial" font-size="10" fill="#888888">ms</text>
+</g>
+
+<text x="24" y="42" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold" fill="#242424">方位 → 节奏形状</text>
+
+
+<text x="24" y="89" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold" fill="#148F8F">左侧</text>
+<g transform="translate(150, 0)"><rect x="0" y="70" width="90" height="26" rx="4" fill="#148F8F"/><rect x="90" y="70" width="90" height="26" rx="4" fill="#D8ECEC"/><rect x="180" y="70" width="90" height="26" rx="4" fill="#148F8F"/><rect x="270" y="70" width="140" height="26" rx="4" fill="#D8ECEC"/></g>
+<text x="830" y="89" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" fill="#888888">哒 - 哒      90 / 90 / 90 ms</text>
+
+<text x="24" y="159" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold" fill="#D97A2B">右侧</text>
+<g transform="translate(150, 0)"><rect x="0" y="140" width="260" height="26" rx="4" fill="#D97A2B"/><rect x="260" y="140" width="120" height="26" rx="4" fill="#D8ECEC"/></g>
+<text x="830" y="159" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" fill="#888888">哒 ——      260 ms 一声长的</text>
+
+<text x="24" y="229" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold" fill="#C0392B">正前方</text>
+<g transform="translate(150, 0)"><rect x="0" y="210" width="70" height="26" rx="4" fill="#C0392B"/><rect x="70" y="210" width="70" height="26" rx="4" fill="#D8ECEC"/><rect x="140" y="210" width="70" height="26" rx="4" fill="#C0392B"/><rect x="210" y="210" width="70" height="26" rx="4" fill="#D8ECEC"/><rect x="280" y="210" width="70" height="26" rx="4" fill="#C0392B"/><rect x="350" y="210" width="70" height="26" rx="4" fill="#D8ECEC"/><rect x="420" y="210" width="70" height="26" rx="4" fill="#C0392B"/><rect x="490" y="210" width="70" height="26" rx="4" fill="#D8ECEC"/><rect x="560" y="210" width="70" height="26" rx="4" fill="#C0392B"/></g>
+<text x="830" y="229" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" fill="#888888">哒哒哒     70ms × 5 急促连击</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+<rect width="1200" height="300" fill="#FFFFFF"/>
+<text x="24" y="34" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold" fill="#242424">本地闭环 + 云端增强</text>
+
+<g transform="translate(24, 60)">
+  <rect x="0" y="0" width="230" height="150" rx="12" fill="#FFFFFF" stroke="#0B6E6E" stroke-width="1.5"/>
+  <rect x="0" y="0" width="230" height="5" rx="2.5" fill="#0B6E6E"/>
+  <text x="20" y="38" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#0B6E6E">拐杖端</text>
+  <text x="20" y="58" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#555555">Arduino Uno</text><text x="20" y="78" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#555555">三路超声 40ms 轮询</text><text x="20" y="98" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#555555">TTC 分档 · 振动输出</text><text x="20" y="118" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#555555">摔倒 · 握持 · 夜灯</text>
+</g>
+<g transform="translate(258, 135)">
+  <line x1="0" y1="0" x2="26" y2="0" stroke="#5AC4C4" stroke-width="2"/>
+  <polygon points="26,-4 34,0 26,4" fill="#5AC4C4"/>
+</g>
+
+<g transform="translate(296, 60)">
+  <rect x="0" y="0" width="230" height="150" rx="12" fill="#FFFFFF" stroke="#148F8F" stroke-width="1.5"/>
+  <rect x="0" y="0" width="230" height="5" rx="2.5" fill="#148F8F"/>
+  <text x="20" y="38" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#148F8F">通信层</text>
+  <text x="20" y="58" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#555555">ESP32-CAM</text><text x="20" y="78" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#555555">9600 串口 → WiFi</text><text x="20" y="98" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#555555">HTTP POST 500ms/帧</text><text x="20" y="118" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#555555">断网自动重连</text>
+</g>
+<g transform="translate(530, 135)">
+  <line x1="0" y1="0" x2="26" y2="0" stroke="#5AC4C4" stroke-width="2"/>
+  <polygon points="26,-4 34,0 26,4" fill="#5AC4C4"/>
+</g>
+
+<g transform="translate(568, 60)">
+  <rect x="0" y="0" width="230" height="150" rx="12" fill="#FFFFFF" stroke="#148F8F" stroke-width="1.5"/>
+  <rect x="0" y="0" width="230" height="5" rx="2.5" fill="#148F8F"/>
+  <text x="20" y="38" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#148F8F">服务端</text>
+  <text x="20" y="58" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#555555">FastAPI + SQLite</text><text x="20" y="78" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#555555">YOLOv8n 推理</text><text x="20" y="98" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#555555">历史每 10s 存一条</text><text x="20" y="118" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#555555">内网穿透</text>
+</g>
+<g transform="translate(802, 135)">
+  <line x1="0" y1="0" x2="26" y2="0" stroke="#5AC4C4" stroke-width="2"/>
+  <polygon points="26,-4 34,0 26,4" fill="#5AC4C4"/>
+</g>
+
+<g transform="translate(840, 60)">
+  <rect x="0" y="0" width="230" height="150" rx="12" fill="#FFFFFF" stroke="#D97A2B" stroke-width="1.5"/>
+  <rect x="0" y="0" width="230" height="5" rx="2.5" fill="#D97A2B"/>
+  <text x="20" y="38" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold" fill="#D97A2B">三端网页</text>
+  <text x="20" y="58" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#555555">使用者 / 家属 / 管理</text><text x="20" y="78" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#555555">同一套设计系统</text><text x="20" y="98" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#555555">PWA 可装桌面</text><text x="20" y="118" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#555555">APK 可选</text>
+</g>
+
+<!-- 底部原则 -->
+<g transform="translate(24, 232)">
+  <rect x="0" y="0" width="1152" height="44" rx="10" fill="#F2F9F9" stroke="#D8ECEC" stroke-width="1"/>
+  <text x="20" y="27" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5" fill="#555555">
+    <tspan font-weight="bold" fill="#0B6E6E">边界原则：</tspan>安全相关（避障、摔倒）100% 在拐杖本地 · AI 只做补充提示，不参与避障决策
+  </text>
+</g>
+</svg>

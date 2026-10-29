@@ -96,7 +96,7 @@ struct Track {
 #define MOTOR_L    4      // 左侧马达
 #define PIN_R      11   // D11 接 R
 #define PIN_G      12   // D12 接 G
-#define PIN_B      6    // 蓝色不接，引脚让出来给 R
+#define PIN_B      8    // 蓝色不接；不能用 D6（右超声 Echo）
 #define BUZZER_PIN 9
 #define PHOTO_PIN  A0
 #define MAX_SDA    A1
@@ -401,7 +401,7 @@ int readUltrasonic(int trigPin, int echoPin) {
   digitalWrite(trigPin, HIGH);
   delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
-  long duration = pulseIn(echoPin, HIGH, 10000);
+  long duration = pulseIn(echoPin, HIGH, 30000);
   if (duration == 0) return -1;
   int cm = duration * 0.034 / 2;
   // 小于 2cm 的读数是杂波，不可信：网页会当成「前方 0 厘米」一直报警
@@ -787,16 +787,21 @@ void readHold() {
 
 // ========== 杂项 ==========
 void setColor(int r, int g, int b) {
+  /* 必须用 digitalWrite，不能用 analogWrite。
+     analogWrite 会启用定时器，影响同一 Timer 的其他引脚：
+       analogWrite(11) → Timer2 → 干扰 D3（前超声 Trig）
+       analogWrite(6)  → Timer0 → 干扰 D5（左超声 Echo）
+     三个超声全被 LED 的 PWM 打断，读出来全是无回波。
+     灯只需要「亮 / 灭」两种状态，不需要调亮度。 */
 #if LED_COMMON_ANODE
-  // 实测：R 是低电平亮（取反），G 是高电平亮（不取反）
-  // 这块模块的 R/G 极性相反，非标准，但实测如此
-  analogWrite(PIN_R, 255 - r);
-  analogWrite(PIN_G, g);
-  analogWrite(PIN_B, 255 - b);
+  // 实测：R 是低电平亮，G 是高电平亮（这块模块极性相反）
+  digitalWrite(PIN_R, r > 0 ? LOW : HIGH);
+  digitalWrite(PIN_G, g > 0 ? HIGH : LOW);
+  digitalWrite(PIN_B, b > 0 ? LOW : HIGH);
 #else
-  analogWrite(PIN_R, r);
-  analogWrite(PIN_G, g);
-  analogWrite(PIN_B, b);
+  digitalWrite(PIN_R, r > 0 ? HIGH : LOW);
+  digitalWrite(PIN_G, g > 0 ? HIGH : LOW);
+  digitalWrite(PIN_B, b > 0 ? HIGH : LOW);
 #endif
 }
 

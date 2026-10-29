@@ -98,6 +98,7 @@ struct Track {
 #define PIN_G      12   // D12 接 G
 #define PIN_B      8    // 蓝色不接；不能用 D6（右超声 Echo）
 #define BUZZER_PIN 9
+#define BUZZER_ENABLE 0   // 0 = 完全关闭蜂鸣器（排查用）
 #define PHOTO_PIN  A0
 #define MAX_SDA    A1
 #define MAX_SCL    A2
@@ -509,7 +510,7 @@ void updateHaptic() {
   if (curPat == NULL) {
     digitalWrite(MOTOR_L, LOW);
     digitalWrite(MOTOR_R, LOW);
-    digitalWrite(BUZZER_PIN, camBuzz ? HIGH : LOW);
+    digitalWrite(BUZZER_PIN, (BUZZER_ENABLE && camBuzz) ? HIGH : LOW);
     return;
   }
 
@@ -525,7 +526,7 @@ void updateHaptic() {
   // 两个马达同步：不做左右位置编码，同步振感最强且无歧义
   digitalWrite(MOTOR_L, on ? HIGH : LOW);
   digitalWrite(MOTOR_R, on ? HIGH : LOW);
-  digitalWrite(BUZZER_PIN, ((on && hapBeep) || camBuzz) ? HIGH : LOW);
+  digitalWrite(BUZZER_PIN, (BUZZER_ENABLE && ((on && hapBeep) || camBuzz)) ? HIGH : LOW);
 }
 
 // ========== LED：只做夜间警示 ==========

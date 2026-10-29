@@ -550,7 +550,14 @@ void updateLed() {
 }
 
 // ========== 摔倒 ==========
+/* 调试期先关掉。
+   原因：马达一振，MPU 读到 2.5g 以上冲击就判定摔倒，
+   报警时马达强振，更误判，形成死循环，蜂鸣器一直响。
+   等模块装进握把、振动传导稳定后再打开。 */
+#define FALL_ENABLE 0
+
 void checkFall() {
+  if (!FALL_ENABLE) return;
   if (!mpuReady) return;
 
   float ax, ay, az, gx, gy, gz;

@@ -60,7 +60,7 @@ struct Track {
 // ========== 摄像头回传（软串口，单向）==========
 // A3 收，D11 占位（RGB 蓝色停用）
 // 1 = 启用；0 = 关闭，全部引脚还给传感器
-#define USE_CAM_LINK 1
+#define USE_CAM_LINK 0
 
 #if USE_CAM_LINK
   #include <SoftwareSerial.h>
@@ -76,12 +76,12 @@ struct Track {
 #endif
 
 // ========== 引脚 ==========
-#define TRIG_FRONT 2
-#define ECHO_FRONT 3
-#define TRIG_LEFT  4
-#define ECHO_LEFT  7
-#define TRIG_RIGHT 8
-#define ECHO_RIGHT 9
+#define TRIG_FRONT 3
+#define ECHO_FRONT 2
+#define TRIG_LEFT  7
+#define ECHO_LEFT  5
+#define TRIG_RIGHT 10
+#define ECHO_RIGHT 6
 
 /* 右侧探头是否装了。
    本机只有前 + 左两颗，D8/D9 上没有回波（逐组合探测确认），
@@ -91,13 +91,13 @@ struct Track {
 
 /* 网页兼容层：帧率与中文调试行 */
 #define OUT_MS    200     // 10 Hz，和网页仪表刷新一致
-#define DEBUG_CN  1       // 临时打开：标定握持阈值要读 IR 值，标完改回 0
-#define MOTOR_R    5      // 右侧马达
-#define MOTOR_L    12     // 左侧马达
-#define PIN_R      6    // D6 接 R（四色轮播测试确认）
-#define PIN_G      10   // D10 接 G
-#define PIN_B      11
-#define BUZZER_PIN 13
+#define DEBUG_CN  0       // 1 = 同时打印中文调试行（会被网页算成坏帧）
+#define MOTOR_R    13     // 右侧马达
+#define MOTOR_L    4      // 左侧马达
+#define PIN_R      11   // D11 接 R
+#define PIN_G      12   // D12 接 G
+#define PIN_B      6    // 蓝色不接，引脚让出来给 R
+#define BUZZER_PIN 9
 #define PHOTO_PIN  A0
 #define MAX_SDA    A1
 #define MAX_SCL    A2

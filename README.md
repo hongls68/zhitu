@@ -7,7 +7,7 @@
 <img src="https://img.shields.io/badge/ESP32--CAM-上传桥-E7352C?style=flat-square&logo=espressif&logoColor=white" />
 <img src="https://img.shields.io/badge/FastAPI-服务器-009688?style=flat-square&logo=fastapi&logoColor=white" />
 <img src="https://img.shields.io/badge/YOLOv8n-视觉识别-111F68?style=flat-square" />
-<img src="https://img.shields.io/badge/成本-340元-D97A2B?style=flat-square" />
+<img src="https://img.shields.io/badge/成本-约1000元-D97A2B?style=flat-square" />
 <img src="https://img.shields.io/badge/许可-课程作品-6E6E6E?style=flat-square" />
 
 </div>
@@ -182,7 +182,7 @@ http://你的地址:8001/web/login.html 登录（验证码固定 0000）
 | 杖身 | PVC 管 + 弯头 | 1 | 15 元 |
 | 摄像头 | ESP32-CAM | 1 | 69 元 |
 
-**物料成本约 340 元。**
+**物料成本约 约 1000 元。**
 
 ### 引脚表
 

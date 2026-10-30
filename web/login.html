@@ -10,8 +10,7 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <style>
   .auth{
-    min-height:100vh;display:grid;place-items:center;
-    padding:40px 24px;
+    min-height:100vh;display:grid;place-items:center;padding:40px 24px;
     background:
       radial-gradient(ellipse 60% 40% at 50% 0%, rgba(180,86,46,.05), transparent 65%),
       var(--bg-0);
@@ -33,9 +32,9 @@
     color:#fff;font-size:13px;font-weight:700;letter-spacing:0;
   }
   .auth-card h1{font-size:24px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px}
-  .auth-sub{font-size:14px;color:var(--tx-3);margin:0 0 32px;line-height:1.7}
+  .auth-sub{font-size:14px;color:var(--tx-3);margin:0 0 30px;line-height:1.7}
 
-  .f{margin-bottom:20px}
+  .f{margin-bottom:18px}
   .f > label{
     display:block;font-size:11.5px;font-weight:500;letter-spacing:.12em;
     text-transform:uppercase;color:var(--tx-3);margin-bottom:8px;
@@ -49,26 +48,8 @@
   .inp:focus{outline:none;border-color:var(--amber);background:var(--bg-1);box-shadow:0 0 0 3px var(--amber-glow)}
   .inp::placeholder{color:var(--tx-4)}
 
-  .code-row{display:flex;gap:8px}
-  .code-row .inp{flex:1}
-  .code-row .btn{flex:0 0 auto;padding:0 16px;height:46px;font-size:13px}
-
-  .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .roles label{
-    display:flex;align-items:center;justify-content:center;
-    height:42px;border:1px solid var(--line);border-radius:var(--r-sm);
-    font-size:13.5px;color:var(--tx-2);cursor:pointer;
-    transition:all .18s var(--ease);letter-spacing:0;text-transform:none;
-    font-weight:400;position:relative;
-  }
-  .roles input{position:absolute;opacity:0;pointer-events:none}
-  .roles label:has(input:checked){
-    border-color:var(--amber);color:var(--amber);
-    background:var(--amber-dim);font-weight:500;
-  }
-
   .submit{
-    width:100%;height:48px;margin-top:8px;
+    width:100%;height:48px;margin-top:10px;
     background:var(--tx);color:#fff;border-radius:var(--r-sm);
     font-size:15px;font-weight:500;letter-spacing:.02em;
     transition:all .18s var(--ease);
@@ -80,16 +61,15 @@
   .msg.err{color:var(--red)}
   .msg.ok{color:var(--green)}
 
-  .hint{
-    margin-top:24px;padding:13px 15px;
-    background:var(--amber-dim);border:1px solid rgba(180,86,46,.16);
-    border-radius:var(--r-sm);font-size:12.5px;color:var(--tx-2);line-height:1.8;
+  .alt{
+    margin-top:24px;padding-top:20px;border-top:1px solid var(--line);
+    text-align:center;font-size:13.5px;color:var(--tx-3);
   }
-  .hint b{color:var(--amber);font-weight:600}
+  .alt a{color:var(--amber);font-weight:500}
 
   .back{
     display:inline-flex;align-items:center;gap:6px;
-    font-size:13px;color:var(--tx-3);margin-top:24px;
+    font-size:13px;color:var(--tx-3);margin-top:20px;
     transition:color .18s;
   }
   .back:hover{color:var(--tx)}
@@ -106,36 +86,22 @@
     </div>
 
     <h1>登录</h1>
-    <p class="auth-sub">用手机号登录，查看设备状态与出行记录</p>
+    <p class="auth-sub">用账号密码登录，查看设备状态与出行记录</p>
 
     <div class="f">
-      <label for="phone">手机号</label>
-      <input class="inp num" id="phone" type="text" placeholder="11 位手机号" maxlength="11" inputmode="numeric">
+      <label for="account">账号</label>
+      <input class="inp" id="account" type="text" placeholder="注册时填的账号" maxlength="20" autocomplete="username">
     </div>
 
     <div class="f">
-      <label for="code">验证码</label>
-      <div class="code-row">
-        <input class="inp num" id="code" type="text" placeholder="4 位验证码" maxlength="4" inputmode="numeric">
-        <button class="btn btn-line" id="send">获取验证码</button>
-      </div>
-    </div>
-
-    <div class="f">
-      <label>身份</label>
-      <div class="roles">
-        <label><input type="radio" name="role" value="user" checked>使用者</label>
-        <label><input type="radio" name="role" value="guardian">家属</label>
-        <label><input type="radio" name="role" value="admin">管理员</label>
-      </div>
+      <label for="password">密码</label>
+      <input class="inp" id="password" type="password" placeholder="注册时填的密码" maxlength="32" autocomplete="current-password">
     </div>
 
     <button class="submit" id="submit">登 录</button>
     <div class="msg" id="msg"></div>
 
-    <div class="hint">
-      <b>演示版</b>：验证码固定 <b>0000</b>，正式版接入短信服务。
-    </div>
+    <p class="alt">还没有账号？<a href="register.html">去注册</a></p>
 
     <a class="back" href="index.html">← 返回首页</a>
   </div>
@@ -146,19 +112,11 @@ const API = location.protocol === 'file:' ? 'http://10.1.88.112:8001' : '';
 const $ = id => document.getElementById(id);
 const msg = (t, c) => { const m = $('msg'); m.textContent = t; m.className = 'msg ' + (c||''); };
 
-$('send').onclick = () => {
-  if ($('phone').value.trim().length !== 11) { msg('先填 11 位手机号', 'err'); return; }
-  msg('验证码已发送（演示版固定 0000）', 'ok');
-  $('code').value = '0000';
-};
-
 $('submit').onclick = async () => {
-  const phone = $('phone').value.trim();
-  const code = $('code').value.trim();
-  const role = document.querySelector('input[name=role]:checked').value;
+  const account  = $('account').value.trim();
+  const password = $('password').value;
 
-  if (phone.length !== 11) { msg('手机号要 11 位', 'err'); return; }
-  if (code.length !== 4) { msg('验证码要 4 位', 'err'); return; }
+  if (!account || !password) { msg('账号和密码都要填', 'err'); return; }
 
   $('submit').disabled = true;
   msg('登录中…');
@@ -167,7 +125,7 @@ $('submit').onclick = async () => {
     const r = await fetch(API + '/login', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ phone, code, role })
+      body: JSON.stringify({ account, password })
     });
     const d = await r.json();
     if (!d.ok) { msg(d.error || '登录失败', 'err'); return; }
@@ -177,10 +135,8 @@ $('submit').onclick = async () => {
     msg('登录成功，跳转中…', 'ok');
 
     const next = new URLSearchParams(location.search).get('next');
-    const target = next || (role === 'admin' ? 'admin.html'
-                 : role === 'guardian' ? 'guardian.html'
-                 : 'user.html');
-    setTimeout(() => location.href = target, 600);
+    const byRole = d.user.role === 'guardian' ? 'guardian.html' : 'user.html';
+    setTimeout(() => location.href = next || byRole, 600);
   } catch(e) {
     msg('连不上服务器', 'err');
   } finally {

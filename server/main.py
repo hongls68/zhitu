@@ -15,6 +15,7 @@ import io
 import os
 import csv
 import time
+import hashlib
 import sqlite3
 import secrets
 from datetime import datetime
@@ -273,6 +274,14 @@ def init_db():
             role TEXT DEFAULT 'user',
             created REAL NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS accounts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            account TEXT UNIQUE NOT NULL,
+            password TEXT NOT NULL,
+            username TEXT,
+            role TEXT DEFAULT 'user',
+            created REAL NOT NULL
+        );
         """)
     print(f"[数据库] {DB_PATH}")
 
@@ -282,25 +291,71 @@ init_db()
 DEMO_CODE = "0000"
 
 
-@app.post("/login")
-async def login(request: Request):
-    """演示版登录：手机号 11 位 + 固定验证码 0000"""
+def pw_hash(pw: str) -> str:
+    return hashlib.sha256(pw.encode("utf-8")).hexdigest()
+
+
+@app.post("/register")
+async def register(request: Request):
+    """注册：账号 + 密码 + 用户名 + 角色"""
     try:
         body = await request.json()
     except Exception:
         return JSONResponse({"ok": False, "error": "请求格式不对"}, status_code=400)
-    phone = str(body.get("phone", "")).strip()
-    code = str(body.get("code", "")).strip()
-    role = str(body.get("role", "user")).strip()
-    if len(phone) != 11 or not phone.isdigit():
-        return JSONResponse({"ok": False, "error": "手机号要 11 位数字"}, status_code=400)
-    if code != DEMO_CODE:
-        return JSONResponse({"ok": False, "error": "验证码不对（演示版固定 0000）"}, status_code=401)
+
+    account  = str(body.get("account", "")).strip()
+    password = str(body.get("password", ""))
+    username = str(body.get("username", "")).strip()
+    role     = str(body.get("role", "user")).strip()
+
+    if len(account) < 3:
+        return JSONResponse({"ok": False, "error": "账号至少 3 位"}, status_code=400)
+    if len(password) < 6:
+        return JSONResponse({"ok": False, "error": "密码至少 6 位"}, status_code=400)
+    if not username:
+        return JSONResponse({"ok": False, "error": "用户名不能为空"}, status_code=400)
+    if role not in ("user", "guardian"):
+        return JSONResponse({"ok": False, "error": "角色只能是使用者或家属"}, status_code=400)
+
+    try:
+        with db() as c:
+            c.execute(
+                "INSERT INTO accounts(account, password, username, role, created) VALUES(?,?,?,?,?)",
+                (account, pw_hash(password), username, role, time.time())
+            )
+            row = c.execute("SELECT * FROM accounts WHERE account=?", (account,)).fetchone()
+    except sqlite3.IntegrityError:
+        return JSONResponse({"ok": False, "error": "这个账号已经被注册了"}, status_code=409)
+
+    user = {k: row[k] for k in ("id", "account", "username", "role", "created")}
+    return {"ok": True, "token": secrets.token_hex(16), "user": user}
+
+
+@app.post("/login")
+async def login(request: Request):
+    """登录：账号 + 密码"""
+    try:
+        body = await request.json()
+    except Exception:
+        return JSONResponse({"ok": False, "error": "请求格式不对"}, status_code=400)
+
+    account  = str(body.get("account", "")).strip()
+    password = str(body.get("password", ""))
+
+    if not account or not password:
+        return JSONResponse({"ok": False, "error": "账号和密码都要填"}, status_code=400)
+
     with db() as c:
-        c.execute("INSERT OR IGNORE INTO users(phone, role, created) VALUES(?,?,?)", (phone, role, time.time()))
-        c.execute("UPDATE users SET role=? WHERE phone=?", (role, phone))
-        row = c.execute("SELECT * FROM users WHERE phone=?", (phone,)).fetchone()
-    return {"ok": True, "token": secrets.token_hex(16), "user": dict(row)}
+        row = c.execute(
+            "SELECT * FROM accounts WHERE account=? AND password=?",
+            (account, pw_hash(password))
+        ).fetchone()
+
+    if not row:
+        return JSONResponse({"ok": False, "error": "账号或密码不对"}, status_code=401)
+
+    user = {k: row[k] for k in ("id", "account", "username", "role", "created")}
+    return {"ok": True, "token": secrets.token_hex(16), "user": user}
 
 
 @app.get("/history")

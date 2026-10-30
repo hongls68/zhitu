@@ -182,6 +182,16 @@ async def telemetry_get():
     return {**telemetry, "age": age, "online": 0 <= age < 3}
 
 
+# HTML 不缓存：改了立刻生效，否则浏览器会用旧页面
+@app.middleware("http")
+async def no_cache_html(request: Request, call_next):
+    response = await call_next(request)
+    pth = request.url.path
+    if pth.endswith(".html") or pth.endswith("/"):
+        response.headers["Cache-Control"] = "no-cache, must-revalidate"
+    return response
+
+
 @app.get("/", response_class=HTMLResponse)
 async def index():
     return HTML

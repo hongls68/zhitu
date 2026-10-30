@@ -83,7 +83,7 @@
 /* 登录拦截：没登录就跳登录页，登录后跳回来 */
 (function(){
   try{
-    if (!localStorage.getItem('zt_user')) {
+    if (!localStorage.getItem('zt_token') || !localStorage.getItem('zt_user')) {
       var back = location.pathname.split('/').pop();
       location.replace('login.html?next=' + encodeURIComponent(back));
     }

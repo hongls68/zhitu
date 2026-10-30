@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>退出 · 知途</title>
+<meta http-equiv="Cache-Control" content="no-store">
+</head>
+<body style="font-family:sans-serif;padding:40px;text-align:center">
+<p id="m">正在清除登录状态…</p>
+<script>
+try {
+  localStorage.removeItem('zt_user');
+  localStorage.removeItem('zt_token');
+  localStorage.clear();
+} catch(e) {}
+document.getElementById('m').textContent = '已退出，正在返回首页…';
+setTimeout(function(){ location.replace('index.html'); }, 800);
+</script>
+</body>
+</html>

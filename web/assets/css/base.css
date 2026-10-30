@@ -162,3 +162,37 @@ input,select{font-family:inherit;}
   outline:2px solid var(--amber);
   outline-offset:2px;
 }
+
+/* ============================================================
+   进场动画 + 交互微反馈（增强层，不改动既有结构）
+   - 需 JS 加 .js-anim 才隐藏元素，无 JS 时内容照常可见（安全）
+   - 已遵循 prefers-reduced-motion
+   ============================================================ */
+
+/* 进场：进入视口淡入上移。用独立 translate 属性，避免与卡片 hover 的 transform 冲突 */
+.js-anim .reveal{
+  opacity:0;
+  translate:0 24px;
+  transition:opacity .7s var(--ease-out), translate .7s var(--ease-out);
+  will-change:opacity, translate;
+}
+.js-anim .reveal.is-visible{ opacity:1; translate:0 0; }
+.js-anim .reveal[data-d="1"]{transition-delay:.09s;}
+.js-anim .reveal[data-d="2"]{transition-delay:.18s;}
+.js-anim .reveal[data-d="3"]{transition-delay:.27s;}
+.js-anim .reveal[data-d="4"]{transition-delay:.36s;}
+.js-anim .reveal[data-d="5"]{transition-delay:.45s;}
+
+/* 导航滚动态：轻微浮起阴影 */
+.nav.is-scrolled{ box-shadow:0 1px 0 var(--line), 0 10px 26px -20px rgba(20,19,15,.55); }
+
+/* 卡片通用悬浮：轻抬 + 投影 */
+.card{ transition:transform .26s var(--ease-out), box-shadow .26s var(--ease-out), border-color .26s; }
+.card:hover{ transform:translateY(-2px); box-shadow:var(--sh-2); border-color:var(--line-hard); }
+
+/* 按钮按压反馈 */
+.btn:active{ transform:translateY(0) scale(.97); }
+
+@media (prefers-reduced-motion: reduce){
+  .js-anim .reveal{ opacity:1 !important; translate:0 0 !important; transition:none !important; }
+}

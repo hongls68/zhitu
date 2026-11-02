@@ -143,10 +143,13 @@
   letter-spacing:-.03em;line-height:1.15;
   font-variant-numeric:tabular-nums;
 }
-.hero-stats dt span{
+.hero-stats dt .stat-unit{
   font-size:10.5px;color:var(--tx-3);margin-left:3px;font-weight:400;
   letter-spacing:.02em;
+  transition:opacity .3s var(--ease-out);
 }
+/* 数字滚动期间先藏单位，滚完再淡入 */
+.hero-stats dt.counting .stat-unit{opacity:0;}
 .hero-stats dd{
   margin:7px 0 0;font-size:10px;color:var(--tx-3);
   letter-spacing:.08em;
@@ -265,7 +268,7 @@
   transition:border-color .24s,box-shadow .24s,transform .24s var(--ease-out);
   overflow:hidden;
 }
-.duo-card::before{display:none;}
+/* 边框流光见文末「高端化特效层」 */
 .duo-card::after{
   content:'';position:absolute;left:0;right:0;top:0;height:2px;
   background:var(--tx);transform:scaleX(0);transform-origin:left;
@@ -399,6 +402,135 @@
   font-size:10.5px;color:var(--tx-3);letter-spacing:.05em;
   display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   font-family:var(--mono);
+}
+
+/* ============================================================
+   高端化特效层（2026-11 增补）
+   原则：只用 transform / opacity；移动端降级；reduced-motion 兜底。
+   注意：本站是「暖白 + 陶土」浅色主题，粒子/暗角配色按浅色调整，
+        没有照抄深色主题的白色粒子与 rgba(0,0,0,.4) 暗角。
+   ============================================================ */
+
+/* ---- 1. Hero 动态粒子画布 ---- */
+.hero-particles{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;pointer-events:none;
+}
+
+/* ---- 2. 手杖悬浮 + LED 呼吸 + 地面阴影联动 ---- */
+.cane{
+  animation:cane-float 4s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes cane-float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+.cane .led{animation:led-pulse 2s ease-in-out infinite;}
+@keyframes led-pulse{
+  0%,100%{filter:drop-shadow(0 0 1px rgba(44,116,82,.35));opacity:.72;}
+  50%{filter:drop-shadow(0 0 7px rgba(44,116,82,.9));opacity:1;}
+}
+.cane .cane-shadow{
+  transform-box:fill-box;transform-origin:center;
+  animation:cane-shadow 4s ease-in-out infinite;
+}
+@keyframes cane-shadow{
+  0%,100%{transform:scale(1);opacity:1;}
+  50%{transform:scale(.86);opacity:.5;}
+}
+
+/* ---- 4. 三端卡片 3D 倾斜 + 玻璃拟态 + 边框流光 ---- */
+.duo-card{
+  transform-style:preserve-3d;
+  background:var(--bg-glass);
+  -webkit-backdrop-filter:blur(20px) saturate(1.25);
+  backdrop-filter:blur(20px) saturate(1.25);
+  will-change:transform;
+  transition:transform .3s cubic-bezier(.23,1,.32,1),
+             box-shadow .3s cubic-bezier(.23,1,.32,1),
+             border-color .3s;
+}
+.duo-card:hover{
+  border-color:var(--line-hard);
+  box-shadow:0 30px 60px -30px rgba(20,19,15,.30), 0 1px 2px rgba(20,19,15,.04);
+}
+.duo-card::before{
+  content:'';display:block;position:absolute;inset:0;border-radius:inherit;
+  padding:1px;pointer-events:none;
+  background:radial-gradient(160px circle at var(--mx,50%) var(--my,0%),
+    rgba(180,86,46,.75), rgba(180,86,46,.12) 45%, transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .3s var(--ease-out);
+}
+.duo-card:hover::before{opacity:1;}
+
+/* ---- 5. 安全卡片微交互 + 图标呼吸光环 ---- */
+.trust-card{
+  transition:background .24s, transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+  will-change:transform;
+}
+.trust-card:hover{
+  background:var(--bg-0);
+  transform:translateY(-8px);
+  box-shadow:0 22px 40px -26px rgba(20,19,15,.28);
+  z-index:2;
+}
+.trust-card h4{transition:color .24s;}
+.trust-card:hover h4{color:#000;}
+.tc-ico{position:relative;}
+.tc-ico::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  border:1px solid var(--c,var(--amber));
+  opacity:0;pointer-events:none;
+}
+.trust-card:hover .tc-ico::before{animation:ico-ring 2s ease-out infinite;}
+@keyframes ico-ring{
+  0%{transform:scale(1);opacity:.6;}
+  100%{transform:scale(1.55);opacity:0;}
+}
+
+/* ---- 7. 导航滚动态 + 磁吸按钮 ---- */
+.nav{transition:background .3s, box-shadow .3s, border-color .3s;}
+.nav.scrolled{
+  background:rgba(247,246,243,.72);
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);
+  backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:0 1px 0 var(--line), 0 12px 30px -24px rgba(20,19,15,.6);
+}
+.nav-cta .btn{will-change:transform;}
+
+/* ---- 6. 视差层：glow 由 JS 用 translate 属性驱动（与 float 动画的 transform 不冲突） ---- */
+.hero-bg .glow{will-change:translate;}
+
+/* ---- 8. 全局噪点 + 暗角（浅色主题：极淡，不压暗内容） ---- */
+body.landing::before{
+  content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
+  opacity:.04;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:140px 140px;
+}
+body.landing::after{
+  content:'';position:fixed;inset:0;z-index:9997;pointer-events:none;
+  background:radial-gradient(ellipse 88% 78% at 50% 42%,
+    transparent 56%, rgba(20,19,15,.055) 100%);
+}
+
+/* ---- 移动端 / 触屏降级 ---- */
+@media (max-width:767px){
+  .hero-particles{display:none;}
+  .cane,.cane .led,.cane .cane-shadow{animation:none;}
+  .duo-card{
+    background:var(--bg-1);
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+    transform-style:flat;
+  }
+  .trust-card:hover{transform:none;box-shadow:none;}
+}
+@media (hover:none){
+  .duo-card:hover,.trust-card:hover{transform:none;}
+  .duo-card::before{display:none;}
 }
 
 /* ---------- 响应式 ---------- */

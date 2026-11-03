@@ -98,7 +98,7 @@ struct Track {
 #define PIN_G      12   // D12 接 G
 #define PIN_B      8    // 蓝色不接；不能用 D6（右超声 Echo）
 #define BUZZER_PIN 9
-#define BUZZER_ENABLE 0   // 0 = 完全关闭蜂鸣器（排查用）
+#define BUZZER_ENABLE 1   // 1 = 启用蜂鸣：急障短促提示 + 开机两声；FALL_ENABLE 保持 0 才不会长鸣
 #define PHOTO_PIN  A0
 #define MAX_SDA    A1
 #define MAX_SCL    A2
@@ -810,6 +810,7 @@ void setColor(int r, int g, int b) {
 }
 
 void startupBeep() {
+  if (!BUZZER_ENABLE) return;   // 排查想静音时，连开机音也一起关掉
   digitalWrite(BUZZER_PIN, HIGH); delay(80);
   digitalWrite(BUZZER_PIN, LOW);  delay(80);
   digitalWrite(BUZZER_PIN, HIGH); delay(80);

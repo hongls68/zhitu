@@ -257,7 +257,7 @@
         </div>
         <h3 data-page-node-id="D4DgxuhLpA3I8uGFFtA8t2">看得见的每一帧</h3>
         <p class="duo-desc" data-page-node-id="vTJRuOwP1cSfMVIiGzCtnu">
-          滚动波形看三路超声波的回波噪声，混淆矩阵看 CNN 到底把台阶认成了什么，
+          滚动波形看三路超声波的回波噪声，YOLOv8n 实时识别墙体、行人、台阶和门通道，
           阈值滑块改完直接下发到固件。故障可以主动注入，问题在实验室里就暴露。
         </p>
         <ul class="duo-list" data-page-node-id="VALmSEJSLcLboc4KhX5cn4">
@@ -324,7 +324,7 @@
           </svg>
         </div>
         <h4 data-page-node-id="sDCbnkDZLQ2hUGCJk7WVUA">端侧推理，画面不出设备</h4>
-        <p data-page-node-id="iFNI7u9AF1PgHrNgJCeSdf">CNN 在 ESP32-CAM 内完成 160×120 推理，只上送"人 / 墙 / 台阶 / 门"的类别与置信度。
+        <p data-page-node-id="iFNI7u9AF1PgHrNgJCeSdf">YOLOv8n 在 ESP32-CAM 内完成 160×120 推理，只上送"人 / 墙 / 台阶 / 门"的类别与置信度。
            摄像头帧不缓存、不上传、不落盘。</p>
       </article>
 
@@ -380,9 +380,9 @@
       <p data-page-node-id="CqNQdrULRBjbOMJkb4spXJ">三个方向、两套感知、一条决策链。超声波负责"有没有"，视觉负责"是什么"。</p>
     </div>
     <div class="hw-grid" data-page-node-id="RmZXCP7WKnBptjbHy9LIjB">
-      <div class="hw-item" data-page-node-id="XXE69Iw5yC8Gs4MDoDJVFR"><span class="hw-k" data-page-node-id="zqAhTVEyPmYJdxZQmCxtz2">感知</span><h5 data-page-node-id="glv9FXKpjaYmzhdCaODNck">HC-SR04 ×3</h5><p data-page-node-id="0M6qUG2JKopRWFVeovhzFI">前方 / 左侧 / 朝下，20–450cm，用于避障与台阶坑洞判定</p></div>
+      <div class="hw-item" data-page-node-id="XXE69Iw5yC8Gs4MDoDJVFR"><span class="hw-k" data-page-node-id="zqAhTVEyPmYJdxZQmCxtz2">感知</span><h5 data-page-node-id="glv9FXKpjaYmzhdCaODNck">HC-SR04 ×3</h5><p data-page-node-id="0M6qUG2JKopRWFVeovhzFI">前方 / 左侧 / 右侧，20–450cm，三向超声波负责近距离避障</p></div>
       <div class="hw-item" data-page-node-id="zDgG3yMBte9T8BOszNfp8I"><span class="hw-k" data-page-node-id="acinEfnbgujtxaCBqfVscn">姿态</span><h5 data-page-node-id="Tl2KVCcdl4b3MminnCqFv5">MPU6050</h5><p data-page-node-id="EpQsZrwQlK0zCvLA1dqHGI">六轴，加速度突变 + 倾角翻转判定摔倒，3 秒可取消</p></div>
-      <div class="hw-item" data-page-node-id="axp5x2Cn2iLl3mDSAFxxBW"><span class="hw-k" data-page-node-id="ZCJkJSp5nFiJA6jYhgLUvO">视觉</span><h5 data-page-node-id="uQsnQWfBdJYyHAax9AGQAK">ESP32-CAM</h5><p data-page-node-id="3kS71IzuxdAUDaT7LnYCBX">160×120 采集，MobileNetV2 轻量 CNN，约 200ms 推理</p></div>
+      <div class="hw-item" data-page-node-id="axp5x2Cn2iLl3mDSAFxxBW"><span class="hw-k" data-page-node-id="ZCJkJSp5nFiJA6jYhgLUvO">视觉</span><h5 data-page-node-id="uQsnQWfBdJYyHAax9AGQAK">ESP32-CAM</h5><p data-page-node-id="3kS71IzuxdAUDaT7LnYCBX">160×120 采集，YOLOv8n 轻量模型，约 200ms 推理</p></div>
       <div class="hw-item" data-page-node-id="77DueGSmuS6xXJyrPXp1fl"><span class="hw-k" data-page-node-id="sWpX5zaxh3jahENiHIIBhs">反馈</span><h5 data-page-node-id="cUE1rZSeYcEns8DgwaAyQD">马达 ×2 / 喇叭</h5><p data-page-node-id="EmnU5FFZZkFBvnnp1F9KBH">单侧振动引导转向，DFPlayer 播放预录语音</p></div>
       <div class="hw-item" data-page-node-id="4fkCDDZ6sM2YWt1rnrWCwC"><span class="hw-k" data-page-node-id="bbY6KaXCqkSKlcBvslkWGy">环境</span><h5 data-page-node-id="S6SSuEubXrApB2NSL4EqEK">光敏 + LED</h5><p data-page-node-id="H9wCAMTrvF426bvgckKJCE">照度低于阈值自动点亮警示灯，让来车"看见"使用者</p></div>
       <div class="hw-item" data-page-node-id="h6VFEhDmClCBqsUoqpDgvG"><span class="hw-k" data-page-node-id="i5MvawIRNLYtpSOuIWHqGf">供电</span><h5 data-page-node-id="woAfzvJxRBFuMbUzCA1RNP">18650 ×2</h5><p data-page-node-id="Mfn6HFdH1ECoDXHrrfoSRe">LM2596 降压至 5V 稳压，续航按 6 小时设计</p></div>

@@ -48,9 +48,8 @@
 
   /* ---------------- 状态 ---------------- */
   function stateCopy(f) {
-    const T = f.thr || { warn: 75, crit: 30, side: 40, down: 40 };
+    const T = f.thr || { warn: 75, crit: 30, side: 40 };
     if (f.fallPhase) return { s: 'danger', t: '检测到跌倒' };
-    if (f.down > T.down) return { s: 'danger', t: '前方有台阶' };
     if (f.front < T.crit) return { s: 'danger', t: '正前方有障碍' };
     if (f.front < T.warn) return { s: 'warn', t: '前方有障碍' };
     return { s: 'safe', t: '安全通行' };

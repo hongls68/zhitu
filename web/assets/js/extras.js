@@ -2,9 +2,8 @@
    知途 · 功能补全模块（按页面自动挂载）
    ------------------------------------------------------------
    1) 使用者端 / 家属端：YOLOv8n 四类场景识别结果展示
-   2) 使用者端：台阶/坑洞显式警示条
-   3) 家属端：接收 SOS 联动（告警横幅 + 语音播报 + 位置）
-   4) connect.html：接入方式配置化
+   2) 家属端：接收 SOS 联动（告警横幅 + 语音播报 + 位置）
+   3) connect.html：接入方式配置化
    数据全部来自 core.js 的 Sim 帧，不改现有业务逻辑。
    ============================================================ */
 (function () {
@@ -63,32 +62,7 @@
     });
   }
 
-  /* ---------------- 2) 台阶/坑洞警示条 ---------------- */
-  function mountStep(anchor) {
-    if (!anchor || $('#stepAlert')) return;
-    var el = document.createElement('div');
-    el.className = 'step-alert';
-    el.id = 'stepAlert';
-    el.setAttribute('role', 'alert');
-    el.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
-      '<path d="M12 3 2 20h20L12 3z"/><path d="M12 9v5M12 17.5v.5"/></svg>' +
-      '<div><span id="stepTitle">注意脚下 · 台阶或坑洞</span><small id="stepSub">地面距离突变，请停下用杖尖探路</small></div>';
-    anchor.parentNode.insertBefore(el, anchor.nextSibling);
-  }
-
-  function paintStep(f) {
-    var el = $('#stepAlert');
-    if (!el) return;
-    var T = f.thr || {}, down = f.down;
-    var hot = down !== null && down !== undefined && typeof T.down === 'number' && down > T.down;
-    el.classList.toggle('on', !!hot);
-    if (hot) {
-      $('#stepTitle').textContent = '注意脚下 · 台阶或坑洞';
-      $('#stepSub').textContent = '朝下探头读数 ' + Math.round(down) + ' cm（阈值 ' + Math.round(T.down) + ' cm），请停下用杖尖探路';
-    }
-  }
-
-  /* ---------------- 3) 家属端 SOS 联动 ---------------- */
+  /* ---------------- 2) 家属端 SOS 联动 ---------------- */
   function mountGuardianSOS() {
     var main = $('#gMain');
     if (!main || $('#sosBanner')) return;
@@ -181,14 +155,11 @@
     var path = location.pathname.split('/').pop() || 'index.html';
 
     if (path === 'user.html') {
-      // 台阶条紧跟状态卡（危险提示要显眼），AI 卡片放在读数列表之后，
-      // 不能插在「传感器读数」标题后面，否则会把读数列表挤下去。
-      mountStep($('#statusHero'));
+      // AI 识别卡片放在读数列表之后
       mountAI($('.read-list'));
       Sim.warmup && Sim.warmup(1);
-      Sim.onFrame(function (f) { paintAI(f); paintStep(f); });
+      Sim.onFrame(paintAI);
       paintAI(Sim.snapshot());
-      paintStep(Sim.snapshot());
     }
 
     if (path === 'guardian.html') {

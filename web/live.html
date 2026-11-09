@@ -42,8 +42,6 @@
 
   <div class="live-foot">
     <span>状态 <b id="fState">—</b></span>
-    <span>朝下 <b id="fDown">—</b></span>
-    <span>台阶 <b id="fStep">无</b></span>
     <span>环境光 <b id="fLux">—</b></span>
     <span>电量 <b id="fBat">—</b></span>
     <span>帧数 <b id="fFrames">0</b></span>
@@ -82,27 +80,21 @@
   }
 
   function paint(f) {
-    var T = f.thr || { warn: 75, crit: 30, side: 40, down: 40 };
+    var T = f.thr || { warn: 75, crit: 30, side: 40 };
     setCell('#cellF', f.front, '#vF', T.warn, T.crit);
     setCell('#cellL', f.left, '#vL', T.side, T.side * 0.6);
     setCell('#cellR', f.right, '#vR', T.side, T.side * 0.6);
 
-    // 以三路实测距离为准算状态：模拟帧的 state 可能因台阶事件置 danger，
-    // 但三路距离其实很宽裕，直接显示会让评委以为数据自相矛盾。
+    // 以三路实测距离为准算状态
     var minD = Math.min(f.front == null ? 999 : f.front,
                         f.left == null ? 999 : f.left,
                         f.right == null ? 999 : f.right);
-    var stepHot = f.down != null && typeof T.down === 'number' && f.down > T.down;
     var st = f.fallPhase ? '跌倒报警'
            : (f.front != null && f.front < T.crit) ? '危险 · 请停'
-           : (minD < T.warn || stepHot) ? '注意障碍'
+           : (minD < T.warn) ? '注意障碍'
            : (f.lux != null && f.lux < 80) ? '夜间模式'
            : '安全通行';
     $('#fState').textContent = st;
-    $('#fDown').textContent = f.down == null ? '未接' : Math.round(f.down) + ' cm';
-    var hot = f.down != null && typeof T.down === 'number' && f.down > T.down;
-    $('#fStep').textContent = hot ? '⚠ 台阶/坑洞' : '无';
-    $('#fStep').style.color = hot ? '#E4604F' : '';
     $('#fLux').textContent = f.lux == null ? '—' : f.lux;
     $('#fBat').textContent = f.bat == null ? '—' : Math.round(f.bat) + '%';
     $('#fFrames').textContent = f.frames || 0;

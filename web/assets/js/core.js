@@ -201,7 +201,7 @@ window.ZT = (function () {
   /* ---------------- 设备遥测模拟器 ----------------
      忠实复刻文档里的硬件行为：
      3×HC-SR04 前方/左侧/朝下、MPU6050 六轴、光敏电阻、
-     ESP32-CAM CNN 4 分类、DFPlayer 语音、18650 供电。
+     ESP32-CAM YOLOv8n 4 分类、DFPlayer 语音、18650 供电。
   ---------------------------------------------- */
   const AI_CLASSES = [
     { key: 'wall',   name: '墙体',   code: 'WALL' },

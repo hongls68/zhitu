@@ -46,7 +46,6 @@
     <div class="xp-card xp-stat"><div class="k">累计帧数</div><div class="v" id="sTotal">—</div></div>
     <div class="xp-card xp-stat"><div class="k">平均帧率</div><div class="v" id="sFps">—<small>fps</small></div></div>
     <div class="xp-card xp-stat"><div class="k">近距告警</div><div class="v warn" id="sNear">—</div></div>
-    <div class="xp-card xp-stat"><div class="k">台阶/坑洞</div><div class="v warn" id="sStep">—</div></div>
     <div class="xp-card xp-stat"><div class="k">本地账号数</div><div class="v" id="sUsers">—</div></div>
     <div class="xp-card xp-stat"><div class="k">当前状态</div><div class="v ok" id="sState">—</div></div>
   </div>
@@ -62,9 +61,9 @@
     <table class="xp-table">
       <thead><tr>
         <th>时间</th><th>来源</th><th>前方 cm</th><th>左侧 cm</th><th>右侧 cm</th>
-        <th>朝下 cm</th><th>状态</th><th>AI 识别</th><th>电量</th>
+        <th>状态</th><th>AI 识别</th><th>电量</th>
       </tr></thead>
-      <tbody id="rows"><tr><td colspan="9" style="text-align:center;padding:26px;color:var(--tx-3)">正在加载…</td></tr></tbody>
+      <tbody id="rows"><tr><td colspan="8" style="text-align:center;padding:26px;color:var(--tx-3)">正在加载…</td></tr></tbody>
     </table>
   </div>
 
@@ -123,17 +122,15 @@
     var rows = all.slice(-n);
     if (!rows.length) rows = [Sim.snapshot()];
 
-    var near = 0, step = 0, fps = 0;
+    var near = 0, fps = 0;
     rows.forEach(function (f) {
       if (f.front != null && f.front < 40) near++;
-      if (f.down != null && f.thr && typeof f.thr.down === 'number' && f.down > f.thr.down) step++;
       fps += f.fps || 0;
     });
 
     $('#sTotal').textContent = all.length;
     $('#sFps').innerHTML = (rows.length ? (fps / rows.length).toFixed(1) : '0.0') + '<small>fps</small>';
     $('#sNear').textContent = near;
-    $('#sStep').textContent = step;
     $('#sUsers').textContent = window.ZTAuth ? ZTAuth.usersCount() : '—';
     $('#sState').textContent = stateName(Sim.snapshot().state);
     $('#sState').className = 'v ' + (Sim.snapshot().state === 'danger' ? 'danger' : 'ok');
@@ -147,7 +144,6 @@
         '<td>' + (f.front == null ? '—' : Math.round(f.front)) + '</td>' +
         '<td>' + (f.left == null ? '—' : Math.round(f.left)) + '</td>' +
         '<td>' + (f.right == null ? '—' : Math.round(f.right)) + '</td>' +
-        '<td>' + (f.down == null ? '—' : Math.round(f.down)) + '</td>' +
         '<td>' + stateName(f.state) + '</td>' +
         '<td>' + aiName(f) + '</td>' +
         '<td>' + (f.bat == null ? '—' : Math.round(f.bat) + '%') + '</td>' +
@@ -171,11 +167,11 @@
   function exportCSV() {
     var n = parseInt($('#range').value, 10) || 180;
     var rows = (Sim.history(0) || []).slice(-n);
-    var head = ['时间', '来源', '前方cm', '左侧cm', '右侧cm', '朝下cm', '状态', 'AI识别', '光照', '电量', '心率'];
+    var head = ['时间', '来源', '前方cm', '左侧cm', '右侧cm', '状态', 'AI识别', '光照', '电量', '心率'];
     var lines = [head.join(',')];
     rows.forEach(function (f) {
       lines.push([
-        new Date(f.ts).toISOString(), f.src, f.front, f.left, f.right, f.down,
+        new Date(f.ts).toISOString(), f.src, f.front, f.left, f.right,
         stateName(f.state), aiName(f), f.lux, f.bat, f.hr
       ].map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','));
     });

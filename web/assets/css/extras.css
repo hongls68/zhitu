@@ -68,13 +68,6 @@
 .ai-row.is-top .bar i{background:var(--amber);}
 .ai-row:last-child{color:var(--tx-4);text-align:right;grid-column:1/-1;font-size:11px;}
 
-/* ---------- 台阶/坑洞警示条 ---------- */
-.step-alert{display:none;align-items:center;gap:10px;margin:12px 0 0;padding:12px 14px;
-  border-radius:11px;background:var(--danger-bg);border:1px solid rgba(175,55,43,.22);color:var(--danger);font-size:13px;font-weight:600;}
-.step-alert.on{display:flex;}
-.step-alert svg{flex:none;}
-.step-alert small{display:block;font-weight:400;color:var(--tx-2);margin-top:2px;}
-
 /* ---------- 家属端：SOS 告警 ---------- */
 .sos-banner{display:none;margin:0 0 18px;padding:16px 18px;border-radius:14px;
   background:var(--danger-bg);border:1px solid rgba(175,55,43,.28);color:var(--danger);}

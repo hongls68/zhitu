@@ -329,13 +329,11 @@
   function setText(el, t) { if (el && el.textContent !== t) el.textContent = t; }
 
   function stateCopy(f) {
-    const T = f.thr || { warn: 75, crit: 30, side: 40, down: 40 };
+    const T = f.thr || { warn: 75, crit: 30, side: 40 };
     const fs = f.faults || {};
     if (f.fallPhase === 1) return { s: 'danger', t: '检测到跌倒', sub: Math.ceil(f.fallLeft) + ' 秒后呼叫联系人' };
     if (f.fallPhase === 2) return { s: 'danger', t: '正在求助', sub: '已通知紧急联系人' };
     if (fs.ultra) return { s: 'warn', t: '超声波异常', sub: '避障可能不准，请放慢' };
-    const hasDown = !f.caps || f.caps.down !== false;
-    if (hasDown && f.down !== null && f.down > T.down) return { s: 'danger', t: '注意脚下', sub: '前方有台阶或坑洞' };
     if (f.front < T.crit) return { s: 'danger', t: '请立即停下', sub: '正前方 ' + dist(f.front) };
     if (f.front < T.warn) return { s: 'warn', t: '前方有障碍', sub: dist(f.front) + '，请放慢' };
     /* 侧向：两侧同时变窄先说一句合并的，避免「向左」「向右」互相打架。
@@ -379,7 +377,7 @@
     setText($('#shSub'), c.sub);
 
     /* ---- 读数表：文字是主通道，读屏逐个朗读 ---- */
-    const T = f.thr || { warn: 75, crit: 30, side: 40, down: 40 };
+    const T = f.thr || { warn: 75, crit: 30, side: 40 };
     const fs = f.faults || {};
 
     const rFront = $('#rdFront');
@@ -397,14 +395,6 @@
       /* 没装探头不是故障，别标黄；真读不到才提示 */
       rRight.parentElement.dataset.lv = (!rightOn || fs.ultra) ? '' : f.right < T.side ? 'warn' : '';
     }
-
-    const rDown = $('#rdDown');
-    const downOn = !f.caps || f.caps.down !== false;
-    /* 没装探头必须说「未装」，不能说「平坦」——
-       「平坦」是一句安全承诺，而我们并没有测过 */
-    setText(rDown, !downOn || f.down === null ? '未装探头'
-      : f.down > T.down ? '台阶 ' + Math.round(f.down) + ' 厘米' : '平坦');
-    rDown.parentElement.dataset.lv = (downOn && f.down !== null && f.down > T.down) ? 'danger' : '';
 
     setText($('#rdTilt'), Math.round(Math.abs(f.pitch)) + ' 度');
     /* 血氧/心率三种状态必须分清，不能混成 0%：

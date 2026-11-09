@@ -5,23 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="RybEspwPmfd7J6r1Cy5xhW">
 <meta name="theme-color" content="#F7F6F3" data-page-node-id="ZV4PUFyO2BS82TDmErZZEn">
 <title>知途 · 家属端</title>
-<link rel="stylesheet" href="assets/css/base.css" data-page-node-id="iX8h8S41sQITYlvQNiZTG9">
-<link rel="stylesheet" href="assets/css/guardian.css" data-page-node-id="SlEfeeTAtBX4pr1ddx8cL6">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#B4562E">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<script src="assets/js/pwa.js"></script>
-<script>
-/* 登录拦截：没登录就跳登录页，登录后跳回来 */
-(function(){
-  try{
-    if (!localStorage.getItem('zt_token') || !localStorage.getItem('zt_user')) {
-      var back = location.pathname.split('/').pop();
-      location.replace('login.html?next=' + encodeURIComponent(back));
-    }
-  }catch(e){}
-})();
-</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="知途">
+<link rel="stylesheet" href="assets/css/base.css" data-page-node-id="iX8h8S41sQITYlvQNiZTG9">
+<link rel="stylesheet" href="assets/css/extras.css">
+<link rel="stylesheet" href="assets/css/guardian.css" data-page-node-id="SlEfeeTAtBX4pr1ddx8cL6">
+<!-- 登录守卫：没登录先去登录页，登录后再回到这里 -->
+<script src="assets/js/auth.js"></script>
+<script>ZTAuth.guard();</script>
 </head>
 <body class="gapp" data-page-node-id="W4wNzqESZXqMQMwDjOwBrJ">
 
@@ -38,8 +32,10 @@
     知途 <em data-page-node-id="8v2Je5cKzkKwtk2ESV6OLS">家属端</em>
   </a>
   <nav class="g-nav" aria-label="页面导航" data-page-node-id="KqFHhHG8vnwVRhb5rigjAf">
+    <span class="g-user" data-zt-account data-page-node-id="gUserAcct">—</span>
     <a href="user.html" data-page-node-id="9v0OxexecQsU0Q9DHZbgVp">用户端</a>
     <a href="connect.html" data-page-node-id="ylHBfB2PU5V5kWo1v53ckO">接入说明</a>
+    <a href="#" data-zt-logout data-page-node-id="gLogoutLink">退出</a>
   </nav>
 </header>
 
@@ -151,7 +147,7 @@
       </li>
       <li class="ev" data-lv="warn" data-page-node-id="O8RlF8205gKhbpVDKuAjVG">
         <i aria-hidden="true" data-page-node-id="uiriWBlUsCMMKF59UZ8iSu"></i>
-        <div data-page-node-id="HJBVTv2OWrlaanoabD4ILM"><b data-page-node-id="OHh8Mwj4ODUJZv1z09KinW">台阶提醒 2 次</b><span data-page-node-id="zUlhIPYgqBY5DmcDjxZgfc">今天 08:47 · 建国路地铁口</span></div>
+        <div data-page-node-id="HJBVTv2OWrlaanoabD4ILM"><b data-page-node-id="OHh8Mwj4ODUJZv1z09KinW">避障提醒 2 次</b><span data-page-node-id="zUlhIPYgqBY5DmcDjxZgfc">今天 08:47 · 建国路地铁口</span></div>
       </li>
       <li class="ev" data-lv="ok" data-page-node-id="bovdrkvSo6fqBMGQF5spqc">
         <i aria-hidden="true" data-page-node-id="Nj84pQqRcloN6tRKGHv36A"></i>
@@ -230,7 +226,10 @@
 <div class="toast" id="toast" hidden data-page-node-id="RTa5T5BC2XI8zay2C9mYSL"></div>
 
 <script src="assets/js/core.js"></script>
+<script src="assets/js/sos.js"></script>
 <script src="assets/js/charts.js"></script>
 <script src="assets/js/guardian.js"></script>
+<script src="assets/js/extras.js"></script>
+<script src="assets/js/pwa.js"></script>
 </body>
 </html>

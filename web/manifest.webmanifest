@@ -7,11 +7,18 @@
   "start_url": "./user.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#F7F6F3",
   "theme_color": "#B4562E",
-  "categories": ["health", "accessibility", "utilities"],
+  "categories": [
+    "health",
+    "accessibility",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "assets/icons/icon-192.png",
@@ -37,19 +44,56 @@
       "name": "用户端",
       "short_name": "用户端",
       "url": "./user.html",
-      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "家属端",
       "short_name": "家属端",
       "url": "./guardian.html",
-      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "开发者端",
       "short_name": "开发者端",
       "url": "./dev.html",
-      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "数据后台",
+      "short_name": "后台",
+      "url": "./admin.html",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "实时大屏",
+      "short_name": "大屏",
+      "url": "./live.html",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

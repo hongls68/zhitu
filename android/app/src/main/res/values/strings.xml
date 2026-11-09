@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">知途引路杖</string>
+    <string name="connect">连接导盲杖</string>
+    <string name="disconnect">断开</string>
+    <string name="scan_ble">用蓝牙连接</string>
+    <string name="scan_ble_desc">扫描附近的导盲杖，需要先打开手机蓝牙</string>
+    <string name="connect_wifi">连导盲杖热点</string>
+    <string name="connect_wifi_desc">先让导盲杖开机，手机 WiFi 连上 ZhituCane 开头的热点</string>
+    <string name="connect_server">连服务器</string>
+    <string name="connect_server_desc">通过家里的路由器或公网服务器查看，适合家属远程看</string>
+    <string name="demo">先用演示数据</string>
+    <string name="front">正前方</string>
+    <string name="left">左前方</string>
+    <string name="right">右前方</string>
+    <string name="sos">紧急求助</string>
+    <string name="speak_on">语音播报 已开</string>
+    <string name="speak_off">语音播报 已关</string>
+</resources>

@@ -11,7 +11,7 @@
   const C = {};                 // 图表实例
   const inited = {};
   const hist = [];              // 前方距离历史（用于调参仿真）
-  let eventCount = { crit: 0, step: 0, total: 0 };
+  let eventCount = { crit: 0, total: 0 };
   let paused = false;
 
   /* ---------------- Toast ---------------- */
@@ -55,8 +55,7 @@
         series: [
           { key: 'front', color: '#161615' },
           { key: 'left', color: '#B4562E' },
-          { key: 'right', color: '#3F6B57' },
-          { key: 'down', color: '#A8A39A' }
+          { key: 'right', color: '#3F6B57' }
         ],
         points: 150, min: 0, max: 250, filled: false
       });
@@ -77,8 +76,7 @@
         series: [
           { key: 'front', color: '#161615' },
           { key: 'left', color: '#B4562E' },
-          { key: 'right', color: '#3F6B57' },
-          { key: 'down', color: '#A8A39A' }
+          { key: 'right', color: '#3F6B57' }
         ],
         points: 140, min: 0, max: 250, filled: false
       });
@@ -277,7 +275,6 @@
       $('#roL').textContent = f.left.toFixed(1);
       /* 旧固件 / 未接右路时不要显示 NaN */
       if ($('#roR')) $('#roR').textContent = f.right == null ? '--' : f.right.toFixed(1);
-      $('#roD').textContent = f.down == null ? '--' : f.down.toFixed(1);
       $('#roLux').textContent = f.lux;
       const st = $('#roState');
       st.textContent = f.state.toUpperCase();
@@ -327,7 +324,6 @@
 
     $('#kAlarm').textContent = eventCount.total;
     $('#kCrit').textContent = eventCount.crit;
-    $('#kStep').textContent = eventCount.step;
     $('#kAlarmBar').style.width = Math.min(100, eventCount.total * 4) + '%';
   }
 
@@ -339,7 +335,6 @@
     if (ev.level === 'danger') {
       eventCount.total++;
       if (ev.kind === 'obstacle_crit' || ev.kind === 'fall_alarm') eventCount.crit++;
-      if (ev.kind === 'step') eventCount.step++;
     } else if (ev.level === 'warn') {
       eventCount.total++;
     }
@@ -355,8 +350,8 @@
     evList.prepend(el);
     while (evList.children.length > 8) evList.lastElementChild.remove();
 
-    if (ev.kind === 'step' || ev.kind === 'fall_alarm' || ev.kind === 'fall') {
-      pushLog(`[${U.hhmmss(new Date(ev.ts))}] WARN  ${ev.kind}: F=${ev.snapshot.front} L=${ev.snapshot.left} R=${ev.snapshot.right} D=${ev.snapshot.down}`, 'warn');
+    if (ev.kind === 'fall_alarm' || ev.kind === 'fall') {
+      pushLog(`[${U.hhmmss(new Date(ev.ts))}] WARN  ${ev.kind}: F=${ev.snapshot.front} L=${ev.snapshot.left} R=${ev.snapshot.right}`, 'warn');
     }
   });
 
@@ -366,13 +361,11 @@
   const sensors = [
     { id: 'front', name: 'HC-SR04 前方', sub: 'TRIG D2 / ECHO D3', health: 96, noise: 1.8, bias: 0.0, status: 'ok', unit: 'cm', get: f => f.front, nominal: '20 – 450 cm' },
     { id: 'left', name: 'HC-SR04 左侧', sub: 'TRIG D4 / ECHO D7', health: 94, noise: 2.1, bias: 0.0, status: 'ok', unit: 'cm', get: f => f.left, nominal: '20 – 450 cm' },
-    { id: 'right', name: 'HC-SR04 右侧（未装）', sub: 'D8 / D9 预留', health: 93, noise: 2.3, bias: 0.0, status: 'off', unit: 'cm', get: f => f.right, nominal: '20 – 450 cm' },
-    /* 数字口已被两路超声波占满，朝下改为可选的 I²C 激光测距 */
-    { id: 'down', name: '向下测距（可选）', sub: 'VL53L0X · I²C 0x29', health: 91, noise: 2.4, bias: 1.2, status: 'optional', unit: 'cm', get: f => f.down, nominal: '10 – 120 cm' },
+    { id: 'right', name: 'HC-SR04 右侧', sub: 'TRIG D8 / ECHO D9', health: 93, noise: 2.3, bias: 0.0, status: 'ok', unit: 'cm', get: f => f.right, nominal: '20 – 450 cm' },
     { id: 'imu', name: 'MPU6050', sub: 'I²C 0x68 · 6 轴', health: 98, noise: 0.04, bias: 0.01, status: 'ok', unit: 'g', get: f => Math.sqrt(f.ax ** 2 + f.ay ** 2 + f.az ** 2), nominal: '±2 g' },
-    { id: 'spo2', name: 'MAX30102 血氧', sub: 'I²C 0x57 · 本固件未驱动', health: 95, noise: 0.4, bias: 0.2, status: 'ok', unit: '%', get: f => f.spo2, nominal: '70 – 100 %' },
-    { id: 'hr', name: 'MAX30102 心率', sub: 'PPG 同芯片 · 本固件未驱动', health: 95, noise: 0.8, bias: 0, status: 'ok', unit: 'bpm', get: f => f.hr, nominal: '30 – 200 bpm' },
-    { id: 'lux', name: '光敏电阻', sub: '模拟 A0 · GL5528', health: 89, noise: 3.2, bias: -12, status: 'ok', unit: 'lx', get: f => f.lux, nominal: '10 – 700 lx' },
+    { id: 'spo2', name: 'MAX30102 血氧', sub: 'I²C 0x57 · 100Hz PPG', health: 95, noise: 0.4, bias: 0.2, status: 'ok', unit: '%', get: f => f.spo2, nominal: '70 – 100 %' },
+    { id: 'hr', name: 'MAX30102 心率', sub: 'PPG 同芯片 · 峰值间隔', health: 95, noise: 0.8, bias: 0, status: 'ok', unit: 'bpm', get: f => f.hr, nominal: '30 – 200 bpm' },
+    { id: 'lux', name: '光敏电阻', sub: '模拟 A0 · GL5528 · 控灯', health: 89, noise: 3.2, bias: -12, status: 'ok', unit: 'lx', get: f => f.lux, nominal: '10 – 700 lx' },
     { id: 'bat', name: '18650 ×2 电池组', sub: 'A3 分压（未接）', health: 92, noise: 0.1, bias: 0, status: 'off', unit: '%', get: f => f.bat, nominal: '6.0 – 8.4 V' }
   ];
 
@@ -415,9 +408,14 @@
       const card = document.querySelector(`.sen-card[data-sid="${s.id}"]`);
       if (!card) return;
       const v = s.get(f);
-      /* null 表示这颗探头没装：显示「未接入」，不要 toFixed 崩溃，也不要填 0 */
+      const isPulse = (s.id === 'spo2' || s.id === 'hr');
+      const boardOff = isPulse && f.caps && f.caps.spo2 === false;
+      /* 未装探头 / 血氧板不在 / 板在但手没盖好，三种状态分开说，
+         不要 toFixed 崩溃，也不要用 0 冒充真实读数 */
       card.querySelector('[data-role="val"]').textContent =
-        (v === null || v === undefined || isNaN(v)) ? '未接入'
+        boardOff ? '未接入'
+        : (v === null || v === undefined || isNaN(v)) ? '未接入'
+        : (isPulse && v <= 0) ? '未采集'
         : (s.unit === 'g' ? v.toFixed(3) : Math.round(v)) + ' ' + s.unit;
     });
   }
@@ -439,7 +437,7 @@
   }
 
   // 硬件故障位与数据层的对应关系：注入后用户端会真的看到降级
-  const FAULT_MAP = { front: 'ultra', left: 'ultra', right: 'ultra', down: 'ultra', imu: 'imu', spo2: 'spo2', hr: 'spo2' };
+  const FAULT_MAP = { front: 'ultra', left: 'ultra', right: 'ultra', imu: 'imu', spo2: 'spo2', hr: 'spo2' };
 
   function injectFault(id) {
     const s = sensors.find(x => x.id === id);
@@ -467,12 +465,11 @@
   /* ============================================================
      算法调参
      ============================================================ */
-  const DEFAULTS = { stopDist: 30, warnDist: 75, sideDist: 40, stepDrop: 40, fallG: 2.0, fallSec: 3, nightLux: 300 };
+  const DEFAULTS = { stopDist: 30, warnDist: 75, sideDist: 40, fallG: 2.0, fallSec: 3, nightLux: 300 };
   const params = [
     { k: 'stopDist', label: '前方急停距离', unit: 'cm', min: 15, max: 60, step: 1, hint: '双马达强震 + 语音「紧急停止」' },
     { k: 'warnDist', label: '前方预警距离', unit: 'cm', min: 45, max: 150, step: 1, hint: '双侧轻震 + 语音「前方有障碍」' },
     { k: 'sideDist', label: '左侧避让距离', unit: 'cm', min: 20, max: 80, step: 1, hint: '右侧马达振动，引导右转' },
-    { k: 'stepDrop', label: '台阶高度差阈值', unit: 'cm', min: 20, max: 80, step: 1, hint: '仅在装了向下探头时生效；未装则不判台阶' },
     { k: 'fallG', label: '摔倒加速度阈值', unit: 'g', min: 1.2, max: 3.2, step: 0.1, hint: '结合倾角翻转共同判定' },
     { k: 'fallSec', label: '摔倒报警倒计时', unit: 's', min: 1, max: 10, step: 1, hint: '留出取消窗口，越短越不易误报' },
     { k: 'nightLux', label: '夜间 LED 阈值', unit: 'lx', min: 50, max: 600, step: 10, hint: '低于该照度自动点亮警示灯' }
@@ -747,7 +744,7 @@
     const now = Date.now();
     if (now - lastRawAt < 1200) return;
     lastRawAt = now;
-    pushLog(`[${U.hhmmss(new Date())}] RX    F=${Math.round(f.front)} L=${Math.round(f.left)} R=${f.right == null ? '--' : Math.round(f.right)} D=${f.down == null ? '--' : Math.round(f.down)} `
+    pushLog(`[${U.hhmmss(new Date())}] RX    F=${Math.round(f.front)} L=${Math.round(f.left)} R=${f.right == null ? '--' : Math.round(f.right)} `
       + `SPO2=${f.spo2}% HR=${f.hr} LUX=${f.lux} BAT=${f.bat} AX=${f.ax} PITCH=${f.pitch} AI=${f.aiTop}`, 'sys');
   });
 
@@ -975,14 +972,12 @@
       [-131, 'sys',  'MPU6050 init ok @0x68 · ±2g / ±250dps'],
       [-131, 'sys',  'GL5528 photoresistor on A0, threshold 300 lx'],
       [-130, 'sys',  'DFPlayer ready · 12 voice clips mounted'],
-      [-129, 'sys',  'CNN model loaded: mobilenetv2-int8 (412 KB)'],
+      [-129, 'sys',  'YOLOv8n-nano loaded: int8 (412 KB)'],
       [-129, 'sys',  'BLE NUS advertising as "ZhituCane-A7K3"'],
       [-128, 'sys',  'Battery 87.4% · est. 4.3h remaining'],
-      [-126, 'sys',  '[EKF] 3 sonar channels fused, w = F.5 / L.2 / D.3'],
+      [-126, 'sys',  '[EKF] 3 sonar channels fused, w = F.5 / L.2 / R.3'],
       [-96,  'warn', 'obstacle_warn  F=68cm → dual motor 40% duty'],
       [-74,  'sys',  'clear          F=174cm · state back to SAFE'],
-      [-51,  'warn', 'step detected  D=52cm (nominal 20cm) · pulse 3Hz'],
-      [-50,  'sys',  'step resolved  user stopped, D=21cm'],
       [-22,  'sys',  'telemetry tx 10Hz · rssi -58dBm · loss 0.02%'],
       [-8,   'sys',  'night mode: lux=42 → LED ring ON (500ms ramp)']
     ];
@@ -994,7 +989,6 @@
   (function seedEvents() {
     const now = Date.now();
     const seeds = [
-      { t: 1000 * 60 * 46, kind: 'step', level: 'danger', label: '地面高度突变，判定台阶/坑洞' },
       { t: 1000 * 60 * 44, kind: 'obstacle_crit', level: 'danger', label: '前方 30cm 内障碍，双侧急停震动' },
       { t: 1000 * 60 * 31, kind: 'side_left', level: 'warn', label: '左侧障碍，右侧马达引导右转' },
       { t: 1000 * 60 * 29, kind: 'side_right', level: 'warn', label: '右侧障碍，左侧马达引导左转' },

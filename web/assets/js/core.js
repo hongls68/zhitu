@@ -201,7 +201,7 @@ window.ZT = (function () {
   /* ---------------- 设备遥测模拟器 ----------------
      忠实复刻文档里的硬件行为：
      3×HC-SR04 前方/左侧/朝下、MPU6050 六轴、光敏电阻、
-     ESP32-CAM CNN 4 分类、DFPlayer 语音、18650 供电。
+     ESP32-CAM YOLOv8n 4 分类、DFPlayer 语音、18650 供电。
   ---------------------------------------------- */
   const AI_CLASSES = [
     { key: 'wall',   name: '墙体',   code: 'WALL' },
@@ -242,8 +242,10 @@ window.ZT = (function () {
       spo2: 97.4, hr: 74,          // MAX30102 血氧 / 心率
       faults: { ultra: false, imu: false, spo2: false },
       /* 能力位：没装向下探头时，down 是 null 而不是 0。
-         0 会被当成「贴地」，反过来误报台阶；null 只会显示「未装」。 */
-      caps: { down: true, right: true },
+         0 会被当成「贴地」，反过来误报台阶；null 只会显示「未装」。
+         spo2 同理：false = 没接血氧板，UI 说「未接入」；
+         true 但读数为 0 = 板在、手没盖好，UI 说「未采集」。 */
+      caps: { down: true, right: true, spo2: true },
       /* 预警阈值：设置页改的是这里，不是 UI 上的假开关 */
       thr: { warn: 75, crit: 30, side: 40, down: 40 },
       ai: { wall: .72, person: .11, stair: .08, door: .09 },
@@ -469,7 +471,14 @@ window.ZT = (function () {
       take('lux', 0, 5000); take('bat', 0, 100);
       take('temp', -20, 90); take('fps', 0, 120);
       take('latency', 0, 5000); take('cpu', 0, 100);
-      take('spo2', 0, 100); take('hr', 0, 240);
+      /* SP=0：血氧板没接或没认出来。这时 caps.spo2 关掉，页面显示「未接入」，
+         而不是「未采集」——两者对用户的含义完全不同。 */
+      if (raw.sp !== undefined) S.caps.spo2 = !!Number(raw.sp);
+      if (S.caps.spo2) {
+        take('spo2', 0, 100); take('hr', 0, 240);
+      } else {
+        S.spo2 = null; S.hr = null;
+      }
 
       // AI 四分类概率
       if (raw.ai && typeof raw.ai === 'object') {
@@ -567,7 +576,9 @@ window.ZT = (function () {
         ax: +S.ax.toFixed(3), ay: +S.ay.toFixed(3), az: +S.az.toFixed(3),
         pitch: +S.pitch.toFixed(1), roll: +S.roll.toFixed(1),
         lux: Math.round(S.lux), bat: +S.bat.toFixed(1), temp: +S.temp.toFixed(1),
-        spo2: +S.spo2.toFixed(1), hr: Math.round(S.hr),
+        /* caps.spo2=false 时这两个是 null，直接 toFixed 会抛错把整帧渲染打断 */
+        spo2: S.spo2 == null ? null : +S.spo2.toFixed(1),
+        hr: S.hr == null ? null : Math.round(S.hr),
         faults: { ...S.faults },
         thr: { ...S.thr },
         ai: { ...S.ai }, aiTop: Object.entries(S.ai).sort((a, b) => b[1] - a[1])[0][0],

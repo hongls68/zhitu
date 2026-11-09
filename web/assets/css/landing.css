@@ -30,7 +30,7 @@
   font-style:normal;font-size:9px;letter-spacing:.22em;color:var(--tx-3);
   font-weight:500;font-family:var(--mono);
 }
-.nav-links{display:flex;gap:30px;}
+.nav-links{display:flex;gap:30px;position:relative;}
 .nav-links a{
   font-size:13px;color:var(--tx-2);position:relative;padding:4px 0;
   transition:color .2s;
@@ -65,21 +65,7 @@
 /* ---------- HERO ---------- */
 .hero{position:relative;overflow:hidden;background:var(--bg-0);}
 .hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
-.glow{
-  display:block;position:absolute;border-radius:50%;filter:blur(64px);
-  opacity:.55;pointer-events:none;
-}
-.glow-a{
-  width:440px;height:440px;top:-130px;right:-40px;
-  background:radial-gradient(circle at 50% 50%, rgba(180,86,46,.16), transparent 68%);
-  animation:glow-float 9s ease-in-out infinite;
-}
-.glow-b{
-  width:380px;height:380px;bottom:-110px;left:8%;
-  background:radial-gradient(circle at 50% 50%, rgba(46,107,94,.13), transparent 68%);
-  animation:glow-float 11s ease-in-out infinite reverse;
-}
-@keyframes glow-float{0%,100%{transform:translate3d(0,0,0);}50%{transform:translate3d(0,-26px,0);}}
+.glow{display:none;}
 
 /* 极淡方格，只在右侧视觉区显现 */
 .grid-lines{
@@ -143,13 +129,10 @@
   letter-spacing:-.03em;line-height:1.15;
   font-variant-numeric:tabular-nums;
 }
-.hero-stats dt .stat-unit{
+.hero-stats dt span{
   font-size:10.5px;color:var(--tx-3);margin-left:3px;font-weight:400;
   letter-spacing:.02em;
-  transition:opacity .3s var(--ease-out);
 }
-/* 数字滚动期间先藏单位，滚完再淡入 */
-.hero-stats dt.counting .stat-unit{opacity:0;}
 .hero-stats dd{
   margin:7px 0 0;font-size:10px;color:var(--tx-3);
   letter-spacing:.08em;
@@ -176,18 +159,7 @@
 .radar-ring.r1{inset:0;}
 .radar-ring.r2{inset:17%;border-style:dashed;border-color:rgba(20,19,15,.055);}
 .radar-ring.r3{inset:34.5%;border-color:rgba(20,19,15,.06);}
-.radar-sweep{
-  display:block;position:absolute;inset:0;border-radius:50%;
-  background:conic-gradient(from 0deg,
-    rgba(180,86,46,.18) 0deg,
-    rgba(180,86,46,.05) 22deg,
-    transparent 60deg 360deg);
-  -webkit-mask:radial-gradient(circle, #000 0 99%, transparent 100%);
-  mask:radial-gradient(circle, #000 0 99%, transparent 100%);
-  animation:radar-spin 5.5s linear infinite;
-  mix-blend-mode:multiply;
-}
-@keyframes radar-spin{to{transform:rotate(360deg);}}
+.radar-sweep{display:none;}
 
 .radar-blip{
   position:absolute;width:5px;height:5px;border-radius:50%;
@@ -268,7 +240,7 @@
   transition:border-color .24s,box-shadow .24s,transform .24s var(--ease-out);
   overflow:hidden;
 }
-/* 边框流光见文末「高端化特效层」 */
+.duo-card::before{display:none;}
 .duo-card::after{
   content:'';position:absolute;left:0;right:0;top:0;height:2px;
   background:var(--tx);transform:scaleX(0);transform-origin:left;
@@ -404,135 +376,6 @@
   font-family:var(--mono);
 }
 
-/* ============================================================
-   高端化特效层（2026-11 增补）
-   原则：只用 transform / opacity；移动端降级；reduced-motion 兜底。
-   注意：本站是「暖白 + 陶土」浅色主题，粒子/暗角配色按浅色调整，
-        没有照抄深色主题的白色粒子与 rgba(0,0,0,.4) 暗角。
-   ============================================================ */
-
-/* ---- 1. Hero 动态粒子画布 ---- */
-.hero-particles{
-  position:absolute;inset:0;width:100%;height:100%;
-  display:block;pointer-events:none;
-}
-
-/* ---- 2. 手杖悬浮 + LED 呼吸 + 地面阴影联动 ---- */
-.cane{
-  animation:cane-float 4s ease-in-out infinite;
-  will-change:transform;
-}
-@keyframes cane-float{
-  0%,100%{transform:translateY(0);}
-  50%{transform:translateY(-6px);}
-}
-.cane .led{animation:led-pulse 2s ease-in-out infinite;}
-@keyframes led-pulse{
-  0%,100%{filter:drop-shadow(0 0 1px rgba(44,116,82,.35));opacity:.72;}
-  50%{filter:drop-shadow(0 0 7px rgba(44,116,82,.9));opacity:1;}
-}
-.cane .cane-shadow{
-  transform-box:fill-box;transform-origin:center;
-  animation:cane-shadow 4s ease-in-out infinite;
-}
-@keyframes cane-shadow{
-  0%,100%{transform:scale(1);opacity:1;}
-  50%{transform:scale(.86);opacity:.5;}
-}
-
-/* ---- 4. 三端卡片 3D 倾斜 + 玻璃拟态 + 边框流光 ---- */
-.duo-card{
-  transform-style:preserve-3d;
-  background:var(--bg-glass);
-  -webkit-backdrop-filter:blur(20px) saturate(1.25);
-  backdrop-filter:blur(20px) saturate(1.25);
-  will-change:transform;
-  transition:transform .3s cubic-bezier(.23,1,.32,1),
-             box-shadow .3s cubic-bezier(.23,1,.32,1),
-             border-color .3s;
-}
-.duo-card:hover{
-  border-color:var(--line-hard);
-  box-shadow:0 30px 60px -30px rgba(20,19,15,.30), 0 1px 2px rgba(20,19,15,.04);
-}
-.duo-card::before{
-  content:'';display:block;position:absolute;inset:0;border-radius:inherit;
-  padding:1px;pointer-events:none;
-  background:radial-gradient(160px circle at var(--mx,50%) var(--my,0%),
-    rgba(180,86,46,.75), rgba(180,86,46,.12) 45%, transparent 70%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;
-  opacity:0;transition:opacity .3s var(--ease-out);
-}
-.duo-card:hover::before{opacity:1;}
-
-/* ---- 5. 安全卡片微交互 + 图标呼吸光环 ---- */
-.trust-card{
-  transition:background .24s, transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
-  will-change:transform;
-}
-.trust-card:hover{
-  background:var(--bg-0);
-  transform:translateY(-8px);
-  box-shadow:0 22px 40px -26px rgba(20,19,15,.28);
-  z-index:2;
-}
-.trust-card h4{transition:color .24s;}
-.trust-card:hover h4{color:#000;}
-.tc-ico{position:relative;}
-.tc-ico::before{
-  content:'';position:absolute;inset:0;border-radius:inherit;
-  border:1px solid var(--c,var(--amber));
-  opacity:0;pointer-events:none;
-}
-.trust-card:hover .tc-ico::before{animation:ico-ring 2s ease-out infinite;}
-@keyframes ico-ring{
-  0%{transform:scale(1);opacity:.6;}
-  100%{transform:scale(1.55);opacity:0;}
-}
-
-/* ---- 7. 导航滚动态 + 磁吸按钮 ---- */
-.nav{transition:background .3s, box-shadow .3s, border-color .3s;}
-.nav.scrolled{
-  background:rgba(247,246,243,.72);
-  -webkit-backdrop-filter:blur(16px) saturate(1.5);
-  backdrop-filter:blur(16px) saturate(1.5);
-  box-shadow:0 1px 0 var(--line), 0 12px 30px -24px rgba(20,19,15,.6);
-}
-.nav-cta .btn{will-change:transform;}
-
-/* ---- 6. 视差层：glow 由 JS 用 translate 属性驱动（与 float 动画的 transform 不冲突） ---- */
-.hero-bg .glow{will-change:translate;}
-
-/* ---- 8. 全局噪点 + 暗角（浅色主题：极淡，不压暗内容） ---- */
-body.landing::before{
-  content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
-  opacity:.04;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size:140px 140px;
-}
-body.landing::after{
-  content:'';position:fixed;inset:0;z-index:9997;pointer-events:none;
-  background:radial-gradient(ellipse 88% 78% at 50% 42%,
-    transparent 56%, rgba(20,19,15,.055) 100%);
-}
-
-/* ---- 移动端 / 触屏降级 ---- */
-@media (max-width:767px){
-  .hero-particles{display:none;}
-  .cane,.cane .led,.cane .cane-shadow{animation:none;}
-  .duo-card{
-    background:var(--bg-1);
-    -webkit-backdrop-filter:none;backdrop-filter:none;
-    transform-style:flat;
-  }
-  .trust-card:hover{transform:none;box-shadow:none;}
-}
-@media (hover:none){
-  .duo-card:hover,.trust-card:hover{transform:none;}
-  .duo-card::before{display:none;}
-}
-
 /* ---------- 响应式 ---------- */
 @media (max-width:1020px){
   .hero-in{grid-template-columns:1fr;gap:24px;padding-top:56px;}
@@ -549,6 +392,8 @@ body.landing::after{
   .nav-in{padding:0 20px;height:60px;gap:16px;}
   .nav-links{display:none;}
   .nav-cta .btn-ghost{display:none;}
+  /* 登录是入口级动作，窄屏也留一个 */
+  .nav-cta .btn-ghost[href="login.html"]{display:inline-flex;}
   .hero-in,.sec-head,.duo-grid,.trust-grid,.trust-bar,.hw-grid,.foot-in{padding-left:20px;padding-right:20px;}
   .hero h1{font-size:38px;letter-spacing:-.028em;}
   .hero-in{padding-top:40px;padding-bottom:60px;}
@@ -571,3 +416,649 @@ body.landing::after{
   .t3{left:-3%;top:46%;}
 }
 
+
+/* ============================================================
+   动效层
+   规矩：
+   1) 只动 opacity / translate / scale，不碰 width/height，不引起重排；
+   2) 入场用独立属性 translate、scale，给 hover 的 transform 留干净的手；
+   3) html.fx 由脚本加，脚本没跑起来就什么都不藏（另加 2.5s 兜底）；
+   4) 系统开了「减少动态效果」就整层失效，页面回到静态。
+   ============================================================ */
+
+/* ---------- 滚动进度 ---------- */
+.fx-bar{
+  position:fixed;left:0;top:0;height:2px;width:100%;z-index:60;
+  background:linear-gradient(90deg,var(--amber),var(--amber-2));
+  transform:scaleX(0);transform-origin:0 50%;
+  opacity:0;transition:opacity .3s,transform .12s linear;
+  pointer-events:none;
+}
+html.fx .fx-bar{opacity:.9;}
+
+/* ---------- 导航滚动态 ---------- */
+.nav{transition:height .3s var(--ease-out),box-shadow .3s,background .3s;}
+.nav.is-stuck{
+  background:rgba(247,246,243,.92);
+  box-shadow:0 1px 0 rgba(20,19,15,.04),0 12px 28px -24px rgba(20,19,15,.4);
+}
+.nav.is-stuck .nav-in{height:56px;}
+
+/* ---------- 首屏 ---------- */
+html.fx .fx-line{display:block;overflow:hidden;padding-bottom:.10em;margin-bottom:-.10em;}
+html.fx .fx-line-in{
+  display:inline-block;
+  transform:translateY(112%);
+  transition:transform .82s var(--ease-reveal);
+}
+html.fx.fx-ready .fx-line-in{transform:translateY(0);}
+
+html.fx .fx-rise{opacity:0;translate:0 16px;}
+html.fx.fx-ready .fx-rise{
+  opacity:1;translate:0 0;
+  transition:opacity .85s var(--ease-reveal) var(--d,0ms),
+             translate .85s var(--ease-reveal) var(--d,0ms);
+}
+
+/* 首屏视觉：杖先立起来，雷达再展开 */
+html.fx .cane{opacity:0;translate:0 30px;scale:.975;}
+html.fx.fx-ready .cane{
+  opacity:1;translate:0 0;scale:1;
+  transition:opacity 1s var(--ease-reveal) .1s,
+             translate 1s var(--ease-reveal) .1s,
+             scale 1.15s var(--ease-reveal) .1s;
+}
+html.fx .radar{opacity:0;scale:.94;}
+html.fx.fx-ready .radar{
+  opacity:1;scale:1;
+  transition:opacity .95s var(--ease-reveal) .26s,scale 1.2s var(--ease-reveal) .26s;
+}
+html.fx .float-tag{opacity:0;translate:0 8px;}
+html.fx.fx-ready .float-tag{
+  opacity:1;translate:0 0;
+  transition:opacity .8s var(--ease-reveal) .75s,translate .8s var(--ease-reveal) .75s;
+}
+
+/* 雷达扫描头：一颗小点沿圆周走，9s 一圈。浅底上放扇形一定显廉价，一个点就够了 */
+@media (min-width:1021px){
+  .radar-sweep{
+    display:block;position:absolute;inset:0;border-radius:50%;
+    background:none;pointer-events:none;
+    animation:fx-sweep 9s linear infinite;
+  }
+  .radar-sweep::after{
+    content:'';position:absolute;top:0;left:50%;
+    width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 0 4px rgba(180,86,46,.10), 0 0 12px 2px rgba(180,86,46,.14);
+  }
+  @keyframes fx-sweep{to{transform:rotate(360deg);}}
+  /* 虚线内环极慢自转，几乎察觉不到，但让它看着是活的 */
+  .radar-ring.r2{animation:fx-ring 46s linear infinite;}
+  @keyframes fx-ring{to{transform:rotate(360deg);}}
+}
+/* 正前方那颗障碍点周期性亮一下，像仪表在采样 */
+@keyframes fx-blip{
+  0%,68%,100%{box-shadow:0 0 0 4px rgba(180,86,46,.13);}
+  74%{box-shadow:0 0 0 10px rgba(180,86,46,.03);}
+}
+.radar-blip.b2{animation:fx-blip 6.5s ease-out 1.4s infinite;}
+
+/* ---------- 滚动揭示 ---------- */
+html.fx [data-fx]{opacity:0;translate:0 18px;}
+html.fx [data-fx].in{
+  opacity:1;translate:0 0;
+  transition:opacity .85s var(--ease-reveal) var(--d,0ms),
+             translate .85s var(--ease-reveal) var(--d,0ms);
+}
+
+/* 卡片额外带一点纵深：从 98.5% 长回 100%，比纯位移更有"落位"感 */
+html.fx .duo-card[data-fx]{scale:.985;}
+html.fx .duo-card[data-fx].in{
+  scale:1;
+  transition:opacity .85s var(--ease-reveal) var(--d,0ms),
+             translate .85s var(--ease-reveal) var(--d,0ms),
+             scale .95s var(--ease-reveal) var(--d,0ms);
+}
+
+/* 章节标题：编号先来，标题压着上，正文最后 */
+html.fx .sec-head [data-fx]{translate:0 12px;}
+
+/* ---------- 卡片：指针倾斜 + 光斑 ---------- */
+.duo-card::before{
+  content:'';position:absolute;inset:0;display:block;pointer-events:none;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),
+             rgba(180,86,46,.075),transparent 64%);
+  opacity:0;transition:opacity .32s;
+}
+.duo-card:hover::before{opacity:1;}
+.duo-card.dev::before{
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),
+             rgba(180,86,46,.10),transparent 64%);
+}
+.duo-card.guardian::before{
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),
+             rgba(46,107,94,.085),transparent 64%);
+}
+@media (hover:hover) and (pointer:fine){
+  .duo-card{
+    transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+    transition:border-color .24s,box-shadow .24s,transform .3s var(--ease-out);
+  }
+  .duo-card:hover{
+    border-color:var(--line-hard);
+    box-shadow:0 30px 60px -34px rgba(20,19,15,.32),0 1px 2px rgba(20,19,15,.04);
+    transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px);
+  }
+  .trust-card::after{
+    content:'';position:absolute;left:0;right:0;top:0;height:1px;
+    background:var(--amber);opacity:.45;
+    transform:scaleX(0);transform-origin:left;
+    transition:transform .55s var(--ease-out);
+  }
+  .trust-card:hover::after{transform:scaleX(1);}
+}
+
+/* 数字滚动时单位别跟着跳 */
+.hero-stats dt{font-variant-numeric:tabular-nums;}
+
+/* ---------- 移动端收着点 ---------- */
+@media (max-width:720px){
+  html.fx .fx-line-in{transition-duration:.8s;}
+  html.fx [data-fx]{translate:0 14px;}
+  html.fx.fx-ready .fx-rise,
+  html.fx [data-fx].in{transition-duration:.65s;}
+}
+
+/* ---------- 降级：系统要求减少动态 ---------- */
+@media (prefers-reduced-motion: reduce){
+  .fx-bar{display:none;}
+  html.fx .cane,html.fx .radar,html.fx .float-tag,
+  html.fx .fx-rise,html.fx [data-fx],html.fx .fx-line-in{
+    opacity:1 !important;translate:0 0 !important;scale:1 !important;transform:none !important;
+  }
+  .radar-sweep{display:none !important;}
+  .radar-blip.b2{animation:none !important;}
+  .t1,.t3{animation:none !important;}
+  .duo-card,.duo-card:hover{transform:none !important;}
+  .nav{transition:none;}
+}
+
+/* ============================================================
+   动效层 II —— 质感与结构
+   这一层不加"更多动画"，只做四件事：
+   ① 把首屏标题从"整行推入"升级成"逐字遮罩"（编辑排版的signature手法）；
+   ② 给整页压一层肉眼几乎看不见的纸纹，白色不再像屏幕；
+   ③ 右侧立一条章节轨道，让长页面有"目录感"，滚到哪里一目了然；
+   ④ 交互手感：按钮磁吸 + 指针光斑 + 雷达刻度。
+   全部依赖 html.fx，脚本不跑就等于没有。
+   ============================================================ */
+
+/* 锚点/轨道点击走平滑滚动：动效少的时候，"滚过去"本身就是主镜头。
+   减少动态时由下面各层统一关掉。 */
+html{scroll-behavior:smooth;}
+
+/* ---------- ① 标题逐字 ---------- */
+html.fx .fx-glyph .fx-line-in{transform:none;transition:none;}
+html.fx .fx-g{
+  display:inline-block;overflow:hidden;vertical-align:bottom;
+  padding-bottom:.16em;margin-bottom:-.16em;
+}
+html.fx .fx-g-in{
+  display:inline-block;transform:translateY(115%);
+  transition:transform .82s var(--ease-reveal);
+}
+html.fx.fx-ready .fx-g-in{transform:translateY(0);}
+html.fx .fx-glyph em .fx-g-in{transition-timing-function:cubic-bezier(.16,1,.3,1);}
+
+/* ---------- ② 纸纹 ---------- */
+.fx-grain{
+  position:fixed;inset:0;z-index:56;pointer-events:none;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.62'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+}
+@media (max-width:720px){.fx-grain{display:none;}}
+
+/* ---------- ③ 章节轨道 ---------- */
+.fx-rail{
+  position:fixed;right:20px;top:50%;z-index:58;
+  display:none;flex-direction:column;align-items:flex-end;gap:15px;
+  translate:0 -50%;opacity:0;pointer-events:none;
+  transition:opacity .55s var(--ease-out);
+}
+.fx-rail.is-live{opacity:1;pointer-events:auto;}
+@media (min-width:1240px){.fx-rail{display:flex;}}
+.fx-rail a{
+  position:relative;display:flex;align-items:center;justify-content:flex-end;
+  width:26px;height:16px;border-radius:99px;
+}
+.fx-rail::before{
+  content:'';position:absolute;right:3px;top:-7px;bottom:-7px;width:1px;
+  background:linear-gradient(to bottom,transparent,var(--line-hard) 12%,var(--line-hard) 88%,transparent);
+  opacity:.5;
+}
+.fx-rail .d{
+  width:7px;height:7px;border-radius:50%;
+  border:1px solid rgba(20,19,15,.24);background:var(--bg-0);
+  transition:background .4s,border-color .4s,box-shadow .4s,transform .4s var(--ease-out);
+}
+.fx-rail a.on .d{
+  background:var(--amber);border-color:var(--amber);transform:scale(1.15);
+  box-shadow:0 0 0 4px rgba(180,86,46,.13);
+}
+.fx-rail .t{
+  position:absolute;right:22px;white-space:nowrap;
+  padding:5px 9px;border-radius:5px;
+  background:rgba(255,255,255,.94);border:1px solid var(--line);
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--tx-2);
+  opacity:0;translate:5px 0;transition:opacity .28s,translate .28s var(--ease-out);
+  pointer-events:none;
+}
+.fx-rail a:hover .t,
+.fx-rail a:focus-visible .t{opacity:1;translate:0 0;}
+.fx-rail a:focus-visible{outline:2px solid var(--amber);outline-offset:4px;}
+
+/* 当前章节：编号前的短线伸长、转陶土色 */
+html.fx .sec-idx::before{transition:width .8s var(--ease-reveal),background .5s;}
+html.fx section.is-current .sec-idx::before{width:44px;background:var(--amber);}
+html.fx section.is-current .sec-idx{color:var(--tx-2);}
+
+/* ---------- ④ 交互手感 ---------- */
+/* 磁吸按钮：位移走 translate，不和 hover 的 transform 打架 */
+.btn.is-mag{
+  position:relative;overflow:hidden;
+  transition:background .2s,border-color .2s,color .2s,box-shadow .2s,
+             transform .2s var(--ease-out),translate .18s var(--ease-out);
+}
+.btn.is-mag::after{
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(88px circle at var(--mx,50%) var(--my,50%),
+             rgba(255,255,255,.26),transparent 68%);
+  opacity:0;transition:opacity .3s;
+}
+.btn.is-mag:hover::after{opacity:1;}
+.btn-line.is-mag::after{
+  background:radial-gradient(88px circle at var(--mx,50%) var(--my,50%),
+             rgba(180,86,46,.10),transparent 68%);
+}
+
+/* 首屏指针光：一团极淡的陶土色雾，跟着指针走 */
+.fx-spot{
+  position:absolute;left:0;top:0;width:560px;height:560px;
+  border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgba(180,86,46,.10),rgba(180,86,46,.055) 30%,
+             rgba(180,86,46,.022) 50%,rgba(180,86,46,0) 70%);
+  transition:opacity .8s var(--ease-reveal);
+  will-change:transform;
+}
+.fx-spot.on{opacity:1;}
+
+/* 雷达外圈刻度 */
+.radar-ticks{
+  position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,
+    rgba(20,19,15,.26) 0deg .32deg,transparent .32deg 6deg);
+  /* closest-side：百分比才对得上圆的半径。默认 farthest-corner 会把刻度环丢到圆外 */
+  -webkit-mask:radial-gradient(circle closest-side,transparent 96.2%,#000 96.8%);
+  mask:radial-gradient(circle closest-side,transparent 96.2%,#000 96.8%);
+  opacity:.55;
+}
+
+/* 在线状态的呼吸点 */
+.fx-live .live-dot{animation:fx-live 3.6s ease-out infinite;}
+@keyframes fx-live{
+  0%{box-shadow:0 0 0 0 rgba(44,116,82,.22);}
+  68%{box-shadow:0 0 0 7px rgba(44,116,82,0);}
+  100%{box-shadow:0 0 0 0 rgba(44,116,82,0);}
+}
+
+/* ---------- 降级 ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  .fx-grain,.fx-rail,.fx-spot,.radar-ticks{display:none !important;}
+  html.fx .fx-g-in{transform:none !important;transition:none !important;}
+  .fx-live .live-dot{animation:none !important;}
+  .btn.is-mag::after{display:none !important;}
+}
+
+/* ============================================================
+   动效层 III —— 让动作有"质地"
+   ① 二级标题改成遮罩揭开（clip-path），不是淡入；
+   ② 正文关键词下划一道极细的陶土线；
+   ③ 主 CTA 入场后扫过一道高光，只扫一次；
+   ④ 雷达三颗点持续发涟漪；
+   ⑤ 信任卡从底部裁切揭开；
+   ⑥ 页脚压一行描边巨字，随滚动走视差；
+   ⑦ 导航当前章节下划线常亮。
+   ============================================================ */
+
+/* ① 标题遮罩
+   注意：遮罩必须加在内层 span 上。若直接裁 h2 本身，可见区域变 0，
+   IntersectionObserver 会一直判定"没进视口"，元素就永远不出现了。 */
+html.fx .sec-head h2[data-fx]{opacity:1;translate:0 18px;clip-path:none;}
+html.fx .sec-head h2[data-fx].in{
+  opacity:1;translate:0 0;
+  transition:translate .85s var(--ease-reveal) var(--d,0ms);
+}
+html.fx .sec-head h2 .fx-mask{
+  display:block;clip-path:inset(-8% 0 100% 0);
+  transition:clip-path .85s var(--ease-reveal) var(--d,0ms);
+}
+html.fx .sec-head h2.in .fx-mask{clip-path:inset(-8% 0 -8% 0);}
+
+/* ② 关键词划线 */
+/* 只在宽屏画：窄屏关键词会折行，逐行片段的线会落在行间，反而脏 */
+@media (min-width:721px){
+  html.fx .lede .hl{
+    background-image:linear-gradient(rgba(180,86,46,.38),rgba(180,86,46,.38));
+    background-repeat:no-repeat;background-size:0 1px;background-position:0 96%;
+    transition:background-size .95s var(--ease-reveal) 1.15s;
+  }
+  html.fx.fx-ready .lede .hl{background-size:100% 1px;}
+}
+
+/* ③ CTA 单次高光 */
+.btn.is-shine{position:relative;overflow:hidden;}
+.btn.is-shine::before{
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(102deg,transparent 34%,rgba(255,255,255,.20) 48%,transparent 62%);
+  transform:translateX(-130%);
+  animation:fx-shine 1.35s var(--ease-out) 1.15s 1 both;
+}
+@keyframes fx-shine{
+  0%{transform:translateX(-130%);}
+  100%{transform:translateX(130%);}
+}
+
+/* ④ 雷达涟漪 */
+.radar-blip::after{
+  content:'';position:absolute;left:50%;top:50%;width:100%;height:100%;
+  translate:-50% -50%;border-radius:50%;
+  border:1px solid rgba(20,19,15,.24);
+  animation:fx-ping 3.8s ease-out infinite;
+}
+.radar-blip.b1::after{animation-delay:.5s;}
+.radar-blip.b2::after{border-color:rgba(180,86,46,.42);animation-delay:1.4s;}
+.radar-blip.b3::after{animation-delay:2.3s;}
+@keyframes fx-ping{
+  0%{transform:scale(.8);opacity:0;}
+  18%{opacity:.5;}
+  75%,100%{transform:scale(3.2);opacity:0;}
+}
+
+/* ⑤ 信任卡裁切揭开 */
+html.fx .trust-card[data-fx]{clip-path:inset(0 0 15% 0);}
+html.fx .trust-card[data-fx].in{
+  clip-path:inset(0 0 0 0);
+  transition:opacity .7s var(--ease-reveal) var(--d,0ms),
+             translate .7s var(--ease-reveal) var(--d,0ms),
+             clip-path .9s var(--ease-reveal) var(--d,0ms);
+}
+
+/* ⑥ 页脚水印巨字
+   原来是 -webkit-text-stroke 的描边字：汉字笔画多，描边后每根笔画都成了一个空心框，
+   放大看像一堆乱线。改成 5% 实心 —— 该有的分量还在，但读得出是"知途"。 */
+.foot{position:relative;overflow:hidden;}
+.fx-mark{
+  position:absolute;right:clamp(16px,3.4vw,44px);bottom:-.06em;z-index:0;
+  font-size:clamp(84px,9vw,132px);line-height:1;font-weight:600;
+  letter-spacing:-.03em;color:rgba(20,19,15,.055);
+  pointer-events:none;user-select:none;white-space:nowrap;
+  will-change:transform;
+}
+.foot-in{position:relative;z-index:1;}
+
+/* ⑦ 导航当前章节 */
+.nav-links a.on{color:var(--tx);}
+.nav-links a.on::after{transform:scaleX(1);background:var(--amber);}
+
+@media (prefers-reduced-motion: reduce){
+  html.fx .sec-head h2[data-fx],
+  html.fx .sec-head h2 .fx-mask,
+  html.fx .trust-card[data-fx]{clip-path:none !important;}
+  .btn.is-shine::before{display:none !important;}
+  .radar-blip::after{display:none !important;}
+  html.fx .lede .hl{background-size:100% 1px !important;transition:none !important;}
+  .fx-mark{display:none !important;}
+}
+
+/* 区块分界线：进视口时从左划开，像翻页时压出的折线 */
+.duo,.trust,.hardware{position:relative;}
+.duo::after,.trust::after,.hardware::after{
+  content:'';position:absolute;left:0;right:0;top:-1px;height:1px;
+  background:linear-gradient(90deg,rgba(180,86,46,.52),rgba(180,86,46,.14));
+  transform:scaleX(0);transform-origin:left;opacity:.6;
+  pointer-events:none;transition:transform 1.6s cubic-bezier(.16,1,.3,1);
+}
+.is-seen.duo::after,.is-seen.trust::after,.is-seen.hardware::after{transform:scaleX(1);}
+@media (prefers-reduced-motion: reduce){
+  .duo::after,.trust::after,.hardware::after{transform:scaleX(1) !important;transition:none !important;}
+}
+
+/* ============================================================
+   动效层 IV —— 手感（常规版）
+   2026-11 收：这一层原来堆了几个"炫技"动作，实测反而像故障，已换回常规手感——
+   ① 指针环（自绘光标）→ 删除，系统指针保持不变；
+   ② 数字逐位滚轮 → 常规 count-up；
+   ③ 硬件格放射揭示 → 左到右普通错峰；
+   ④ 滚动惯性 skewY → 删除，滚动时正文不会再歪；
+   ⑤ 卡片循环扫描线 → 删除；
+   ⑥ 图标描边重绘 → 保留，只在指针进入时画一次；
+   ⑦ 进度条光点 → 保留（细，不抢眼）；
+   ⑧ 首屏网格视差 → 保留，幅度减到 6%。
+   仍然是：html.fx 不在就全不生效；reduced-motion 全关。
+   ============================================================ */
+
+/* ---------- ① 数字：等宽，跳数时不抖 ---------- */
+.fx-num{
+  font: inherit;
+  font-weight: inherit;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings:"tnum" 1;
+}
+
+/* ---------- ② 硬件格：普通上浮，按顺序错峰 ---------- */
+html.fx .hw-item[data-fx]{
+  translate:0 18px;
+}
+html.fx .hw-item[data-fx].in{
+  translate:0 0;
+  transition:opacity .8s var(--ease-reveal) var(--d,0ms),
+             translate .8s var(--ease-reveal) var(--d,0ms);
+}
+/* 指针进入时轻轻抬 2px —— 最常见、最不会出错的可点反馈 */
+@media (hover:hover) and (pointer:fine){
+  .hw-item{transition:border-color .25s,background .25s,translate .3s var(--ease-out),box-shadow .3s;}
+  .hw-item:hover{
+    translate:0 -2px;
+    border-color:var(--line-hard);
+    box-shadow:0 18px 36px -30px rgba(20,19,15,.34);
+  }
+}
+
+/* ---------- ③ 图标描边重绘 ---------- */
+.duo-card:hover .fx-drawable{
+  animation:fx-draw .92s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes fx-draw{
+  0%{stroke-dashoffset:1;}
+  100%{stroke-dashoffset:0;}
+}
+
+/* ---------- ④ 进度条光点 ---------- */
+.fx-bar-dot{
+  position:fixed;top:0;left:0;z-index:61;pointer-events:none;
+  width:7px;height:7px;margin:-2px 0 0 -3.5px;border-radius:50%;
+  background:var(--amber);
+  box-shadow:0 0 0 3px rgba(180,86,46,.10),0 0 12px rgba(180,86,46,.55);
+  opacity:0;transition:opacity .4s,transform .12s linear;
+  will-change:transform;
+}
+html.fx .fx-bar-dot{opacity:.9;}
+
+/* ---------- ⑤ 首屏网格第二层视差 ---------- */
+html.fx .grid-lines{will-change:transform;}
+/* 首屏图板每帧都在位移，不给合成层提示的话整张插图每帧重画一次；
+   首屏是第一个看见的画面，这里值得多占一层显存 */
+html.fx .hero-vis{will-change:translate;}
+
+/* ---------- 降级 ---------- */
+@media (prefers-reduced-motion: reduce){
+  .fx-bar-dot{display:none !important;}
+  .fx-rail{display:none !important;}
+  html.fx .hw-item[data-fx]{translate:0 0 !important;}
+  .hw-item:hover{translate:0 0 !important;box-shadow:none !important;}
+  .duo-card:hover .fx-drawable{animation:none !important;}
+}
+
+/* ============================================================
+   动效层 V —— 连续感
+   前四层调完"不奇怪"之后，页面从"一段一段地出现"变成"几乎不动"，
+   滚动起来反而显钝。这一层不加新花样，只补三件常规的事：
+   ① 一直在轻微运动的元素（手杖呼吸、第三个标签浮动）—— 停止滚动时也不是死图；
+   ② 一条会滑动的导航下划线 —— 换章是"线在走"，不是"线消失又出现"；
+   ③ 各处的 hover 过渡补齐（信任卡、页脚链接、图标）—— 指针划过有回应。
+   还有两处纯性能调整：纸纹去掉整屏混合模式、指针光去掉 blur。
+   ============================================================ */
+
+/* ---------- ① 首屏：手杖极缓呼吸 ---------- */
+/* 入场位移用的是 translate 过渡（1.3s 结束），动画从 1.9s 才开始，
+   两者不重叠；动画只写 translate，不碰 scale。 */
+html.fx.fx-ready .cane{
+  animation:cane-idle 7.5s ease-in-out 1.9s infinite;
+}
+@keyframes cane-idle{
+  0%,100%{translate:0 0;}
+  50%{translate:0 -7px;}
+}
+/* 第三个标签原来不动，补上，但相位错开，避免三点同频 */
+.t2{animation:tag-float 8s ease-in-out infinite 1.6s;}
+
+/* ---------- ② 导航滑动下划线 ---------- */
+html.fx .nav-links a::after{display:none;}   /* 交给那条会走的线 */
+.fx-nav-ind{
+  position:absolute;left:0;bottom:2px;height:1.5px;width:0;border-radius:2px;
+  background:var(--amber);opacity:0;pointer-events:none;
+  transform:translate3d(0,0,0);
+  transition:transform .34s cubic-bezier(.22,1,.36,1),
+             width .34s cubic-bezier(.22,1,.36,1),
+             opacity .22s;
+}
+
+/* ---------- ③ hover 过渡补齐 ---------- */
+@media (hover:hover) and (pointer:fine){
+  .trust-card{
+    transition:background .25s,translate .32s var(--ease-out),box-shadow .32s;
+  }
+  .trust-card:hover{
+    translate:0 -2px;
+    background:var(--bg-0);
+    box-shadow:0 22px 44px -40px rgba(20,19,15,.45);
+  }
+  .foot-links a{position:relative;padding-bottom:2px;}
+  .foot-links a::after{
+    content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:currentColor;opacity:.55;
+    transform:scaleX(0);transform-origin:right;
+    transition:transform .3s var(--ease-out);
+  }
+  .foot-links a:hover::after{transform:scaleX(1);transform-origin:left;}
+  .trust-card:hover .tc-ico{translate:0 -1px;}
+  .tc-ico{transition:translate .3s var(--ease-out),color .25s,border-color .25s;}
+}
+
+/* ---------- 降级 ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  html.fx.fx-ready .cane{animation:none !important;}
+  .t1,.t2,.t3{animation:none !important;}
+  .fx-nav-ind{display:none !important;}
+  html.fx .nav-links a::after{display:block;}
+  .trust-card:hover{translate:0 0 !important;box-shadow:none !important;}
+  .foot-links a::after{display:none !important;}
+  .tc-ico{transition:none !important;}
+}
+
+/* ============================================================
+   动效层 VI —— 细节与呼应
+   骨架动作已经齐了，再往上加，唯一不容易出错的方向是"让已有元素各自有点反应"，
+   而不是再造一套新的运动。雷达涟漪、章节编号变色、按钮掠光在前几层已有，不重复。
+   仍然是：html.fx 不在就全不生效；reduced-motion 整层不启动。
+   ============================================================ */
+
+/* ---------- ① 首屏文案反向位移 ---------- */
+/* 数值由脚本写在行内 translate 上（左慢上、右慢下），这里只提示合成层 */
+html.fx .hero-copy{will-change:translate;}
+
+/* ---------- ② 卡片清单逐条落位 ---------- */
+/* 卡片进场后，条目按 55ms 依次排好；只用透明度与 9px 位移，不动布局 */
+html.fx .duo-list li[data-fx]{translate:0 9px;}
+html.fx .duo-list li[data-fx].in{
+  translate:0 0;
+  transition:opacity .5s var(--ease-out) var(--d,0ms),
+             translate .5s var(--ease-out) var(--d,0ms);
+}
+
+/* ---------- ③ 导航：落下 + 划过时其余项退后 ---------- */
+html.fx .nav{animation:nav-in .6s var(--ease-out) both;}
+@keyframes nav-in{
+  from{opacity:0;translate:0 -9px;}
+  to{opacity:1;translate:0 0;}
+}
+@media (hover:hover) and (pointer:fine){
+  .nav-links a{transition:color .2s,opacity .26s;}
+  .nav-links:hover a{opacity:.52;}
+  .nav-links:hover a:hover,
+  .nav-links a.on{opacity:1;}
+}
+
+/* ---------- ④ 硬件格：标签转色 ---------- */
+@media (hover:hover) and (pointer:fine){
+  .hw-k,.hw-item h5{transition:color .26s var(--ease-out),letter-spacing .3s var(--ease-out);}
+  .hw-item:hover .hw-k{color:var(--amber);}
+  .hw-item:hover h5{letter-spacing:-.006em;}
+}
+
+/* ---------- ⑤ 信任卡顶部细线 ---------- */
+/* 压在网格上边线上，指针进入时从左展开，宽度用 scaleX 不动布局 */
+.trust-card::before{
+  content:'';position:absolute;left:0;right:0;top:-1px;height:1.5px;
+  background:var(--amber);transform:scaleX(0);transform-origin:left;
+  transition:transform .4s var(--ease-out);
+  pointer-events:none;
+}
+@media (hover:hover) and (pointer:fine){
+  .trust-card:hover::before{transform:scaleX(1);}
+}
+
+/* ---------- ⑥ 首屏 LIVE 点呼吸 ---------- */
+/* 5px 的点，"活着"比"亮着"更贴语义；扩散环只动 transform/opacity */
+.live-dot{position:relative;}
+.live-dot::after{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  border:1px solid rgba(44,116,82,.5);
+  transform:scale(1);opacity:0;
+  animation:live-ping 3.4s cubic-bezier(.2,.6,.4,1) infinite;
+}
+@keyframes live-ping{
+  0%{transform:scale(1);opacity:0;}
+  10%{opacity:.7;}
+  70%,100%{transform:scale(2.6);opacity:0;}
+}
+
+/* ---------- ⑦ 按下反馈 ---------- */
+/* 只缩 2%，松手立刻回来；不做回弹，不做波纹 */
+.btn:active{scale:.98;}
+
+/* ---------- 降级 ---------- */
+@media (prefers-reduced-motion: reduce){
+  html.fx .nav{animation:none !important;translate:none !important;opacity:1 !important;}
+  .nav-links:hover a{opacity:1 !important;}
+  .trust-card::before{display:none !important;}
+  .live-dot::after{display:none !important;}
+  .btn:active{scale:1 !important;}
+  .hw-k,.hw-item h5{transition:none !important;}
+  html.fx .duo-list li[data-fx]{translate:0 0 !important;}
+}

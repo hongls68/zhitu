@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  颜色直接对应网页版 assets/css/base.css 的 :root 变量，
+  名字也照搬（bg-0 → bg0），方便两边对照着改。
+-->
+<resources>
+    <!-- 表面层级 -->
+    <color name="bg0">#F7F6F3</color>
+    <color name="bg1">#FFFFFF</color>
+    <color name="bg2">#FBFAF8</color>
+    <color name="bg3">#F1EFEB</color>
+
+    <!-- 线：三档 -->
+    <color name="line">#E7E4DE</color>
+    <color name="line_soft">#F0EEEA</color>
+    <color name="line_hard">#D8D3CA</color>
+
+    <!-- 文字：四级灰 -->
+    <color name="tx">#14130F</color>
+    <color name="tx2">#5C584F</color>
+    <color name="tx3">#6E6960</color>
+    <color name="tx4">#A8A399</color>
+
+    <!-- 强调 -->
+    <color name="amber">#B4562E</color>
+    <color name="amber_dim">#F9F1EC</color>
+
+    <!-- 功能色 -->
+    <color name="teal">#2E6B5E</color>
+    <color name="green">#2C7452</color>
+    <color name="green_dim">#EDF4F0</color>
+    <color name="red">#AF372B</color>
+    <color name="red_dim">#FBEDEA</color>
+    <color name="warn">#8A5D10</color>
+    <color name="warn_bg">#FBF3E4</color>
+    <color name="blue">#45618B</color>
+    <color name="blue_dim">#EEF1F6</color>
+
+    <!-- 状态卡三态底色 -->
+    <color name="hero_safe">#FBFAF8</color>
+    <color name="hero_warn">#FCF7EC</color>
+    <color name="hero_danger">#FDF1ED</color>
+
+    <!-- 旧名字保留，避免还有引用没清干净 -->
+    <color name="clay">#B4562E</color>
+    <color name="clay_dark">#8E4020</color>
+    <color name="moss">#2E6B5E</color>
+    <color name="ink">#14130F</color>
+    <color name="ink_soft">#5C584F</color>
+    <color name="paper">#F7F6F3</color>
+    <color name="card">#FFFFFF</color>
+    <color name="danger">#AF372B</color>
+</resources>

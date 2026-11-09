@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 登录 / 注册：左边品牌陈述在手机上没有空间，直接做成一张卡片 -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg0"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="22dp"
+        android:paddingRight="22dp"
+        android:paddingTop="26dp"
+        android:paddingBottom="28dp">
+
+        <!-- 品牌 -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_cane"
+                android:tint="@color/amber"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="7dp"
+                android:text="知途"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.06"
+                android:textColor="@color/tx" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="ZHI TU"
+                android:textSize="10sp"
+                android:letterSpacing="0.14"
+                android:textColor="@color/tx4" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvTitle"
+            style="@style/PageTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:textSize="26sp"
+            android:text="登录" />
+
+        <TextView
+            android:id="@+id/tvSub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="登录后同步设备状态和家人的提醒"
+            android:textSize="12.5sp"
+            android:lineSpacingExtra="3dp"
+            android:textColor="@color/tx3" />
+
+        <!-- 登录 / 注册切换 -->
+        <LinearLayout
+            android:id="@+id/segBox"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_seg"
+            android:orientation="horizontal"
+            android:padding="3dp">
+
+            <TextView
+                android:id="@+id/segLogin"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_seg_on"
+                android:gravity="center"
+                android:text="登录"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/tx"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="切换到登录" />
+
+            <TextView
+                android:id="@+id/segReg"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="注册"
+                android:textSize="13sp"
+                android:textColor="@color/tx3"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="切换到注册" />
+        </LinearLayout>
+
+        <!-- 表单卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <!-- 账号 -->
+            <TextView
+                style="@style/FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="账号" />
+
+            <EditText
+                android:id="@+id/etAccount"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_input"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:hint="3–20 位字母、数字或下划线"
+                android:textSize="15sp"
+                android:textColor="@color/tx"
+                android:textColorHint="@color/tx4"
+                android:singleLine="true"
+                android:inputType="text"
+                android:maxLength="20"
+                android:imeOptions="actionNext"
+                android:contentDescription="账号输入框" />
+
+            <TextView
+                android:id="@+id/errAcc"
+                style="@style/FieldErr"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <!-- 密码 -->
+            <TextView
+                style="@style/FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="密码" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp">
+
+                <EditText
+                    android:id="@+id/etPwd"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_input"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="54dp"
+                    android:hint="8–32 位，需含字母和数字"
+                    android:textSize="15sp"
+                    android:textColor="@color/tx"
+                    android:textColorHint="@color/tx4"
+                    android:singleLine="true"
+                    android:inputType="textPassword"
+                    android:maxLength="32"
+                    android:imeOptions="actionNext"
+                    android:contentDescription="密码输入框" />
+
+                <TextView
+                    android:id="@+id/btnEye"
+                    android:layout_width="52dp"
+                    android:layout_height="44dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="2dp"
+                    android:gravity="center"
+                    android:text="显示"
+                    android:textSize="11.5sp"
+                    android:textColor="@color/tx3"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="显示或隐藏密码" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvStrength"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:text="强度：弱"
+                android:textSize="11sp"
+                android:textColor="@color/tx4"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/errPwd"
+                style="@style/FieldErr"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <!-- 再次输入密码（只在注册时出现） -->
+            <TextView
+                android:id="@+id/lblPwd2"
+                style="@style/FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="再次输入密码"
+                android:visibility="gone" />
+
+            <EditText
+                android:id="@+id/etPwd2"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_input"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:hint="再输一遍，确认没打错"
+                android:textSize="15sp"
+                android:textColor="@color/tx"
+                android:textColorHint="@color/tx4"
+                android:singleLine="true"
+                android:inputType="textPassword"
+                android:maxLength="32"
+                android:imeOptions="actionNext"
+                android:contentDescription="再次输入密码"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/hintPwd2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textSize="11sp"
+                android:textColor="@color/tx4"
+                android:visibility="gone" />
+
+            <!-- 验证码 -->
+            <TextView
+                style="@style/FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="图形验证码" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <EditText
+                    android:id="@+id/etCap"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_input"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
+                    android:hint="4 位"
+                    android:textSize="16sp"
+                    android:letterSpacing="0.24"
+                    android:textColor="@color/tx"
+                    android:textColorHint="@color/tx4"
+                    android:singleLine="true"
+                    android:inputType="textCapCharacters"
+                    android:maxLength="4"
+                    android:imeOptions="actionDone"
+                    android:contentDescription="验证码输入框" />
+
+                <com.zhitu.cane.CaptchaView
+                    android:id="@+id/capView"
+                    android:layout_width="108dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="10dp"
+                    android:contentDescription="图形验证码，点按换一张" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnNewCap"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:gravity="center_vertical"
+                    android:text="换一张"
+                    android:textSize="11.5sp"
+                    android:paddingRight="18dp"
+                    android:textColor="@color/amber"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <TextView
+                    android:id="@+id/btnSpeakCap"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:gravity="center_vertical"
+                    android:text="听一遍"
+                    android:textSize="11.5sp"
+                    android:paddingRight="18dp"
+                    android:textColor="@color/tx3"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="把验证码念出来" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/errCap"
+                style="@style/FieldErr"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <!-- 保持登录 -->
+            <CheckBox
+                android:id="@+id/cbRemember"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:minHeight="44dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:checked="true"
+                android:text="保持登录，下次不用再输密码"
+                android:textSize="12.5sp"
+                android:textColor="@color/tx2"
+                android:contentDescription="保持登录，下次打开不用再输密码。建议保持勾选"
+                android:buttonTint="@color/tx" />
+
+            <TextView
+                android:id="@+id/tvRememberNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="0dp"
+                android:layout_marginBottom="6dp"
+                android:textSize="12sp"
+                android:textColor="@color/tx3"
+                android:lineSpacingExtra="2dp"
+                android:text="勾上后一直有效，只有你点「退出登录」才会失效。" />
+
+            <!-- 全局错误 -->
+            <TextView
+                android:id="@+id/tvErr"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:padding="10dp"
+                android:background="@drawable/bg_fill"
+                android:textSize="12sp"
+                android:textColor="@color/red"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnSubmit"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_btn_amber"
+                android:stateListAnimator="@null"
+                android:text="登 录"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF" />
+
+            <TextView
+                android:id="@+id/tvSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:textSize="12.5sp"
+                android:textColor="@color/tx3"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvDemo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:lineSpacingExtra="3dp"
+            android:text="演示账号 demo · 密码 Zhitu2026\n账号只存在这台手机上，换设备需重新注册"
+            android:textSize="10.5sp"
+            android:textColor="@color/tx4" />
+    </LinearLayout>
+</ScrollView>

@@ -112,7 +112,8 @@ window.ZT.link = (function () {
     const out = {};
     ['front', 'left', 'right', 'down', 'hasDown', 'hasRight', 'ax', 'ay', 'az', 'pitch', 'roll',
      'lux', 'bat', 'temp', 'fps', 'latency', 'cpu', 'rssi', 'fallPhase',
-     'spo2', 'hr'].forEach(k => {
+     /* sp：血氧板在不在（SP=0 表示没接/没认出来），区别于「板在但手没盖」 */
+     'sp', 'spo2', 'hr'].forEach(k => {
       const v = toNum(pick(k));
       if (v !== null) out[k] = v;
     });
@@ -464,34 +465,6 @@ window.ZT.link = (function () {
     return { kind: 'sim' };
   }
 
-  /* HTTP 轮询：从 VPS 服务器读实时数据（演示用，不经过浏览器串口） */
-  let httpTimer = null;
-  function openHttp(baseUrl) {
-    close(true);
-    st.kind = 'http';
-    st.label = '服务器 ' + baseUrl;
-    setStatus('idle', '连接中');
-
-    const tick = async () => {
-      try {
-        const r = await fetch(baseUrl + '/data', { cache: 'no-store' });
-        const d = await r.json();
-        // 拼成和固件一样的帧，复用 handleLine
-        const frame = 'F=' + d.F + ',L=' + d.L + ',RT=' + d.RT + ',RN=' + d.RN +
-                      ',AX=' + d.AX + ',AY=' + d.AY + ',AZ=' + d.AZ +
-                      ',P=' + d.P + ',R=' + d.R + ',LUX=' + d.LUX;
-        handleLine(frame);
-        if (d.online) setStatus('ok', '在线 ' + d.age + 's');
-        else setStatus('warn', d.ts ? '离线 ' + Math.round(d.age) + 's' : '等待数据');
-      } catch (e) {
-        setStatus('err', '连不上服务器');
-      }
-    };
-    tick();
-    httpTimer = setInterval(tick, 500);
-    return { kind: 'http' };
-  }
-
   /* ------------------------------------------------------------
      统一入口
      ------------------------------------------------------------ */
@@ -503,7 +476,6 @@ window.ZT.link = (function () {
       case 'ws': return openWs(opts && opts.url);
       case 'ble': return openBle();
       case 'sim': return openSim();
-      case 'http': return openHttp(opts && opts.url || 'http://10.1.88.112:8001');
       default: throw new Error('未知链路类型: ' + kind);
     }
   }
@@ -511,7 +483,6 @@ window.ZT.link = (function () {
   function close(silent) {
     st.manualClose = true;
     clearTimeout(st.retryTimer);
-    if (httpTimer) { clearInterval(httpTimer); httpTimer = null; }
     try { if (st.reader) st.reader.cancel(); } catch (e) {}
     try { if (st.port) st.port.close(); } catch (e) {}
     try { if (st.ws && st.ws.readyState <= 1) st.ws.close(); } catch (e) {}
@@ -544,8 +515,7 @@ window.ZT.link = (function () {
   const caps = () => ({
     serial: serialSupported(),
     ws: !!window.WebSocket,
-    ble: !!(ZT.ble && ZT.ble.supported()),
-    http: !!window.fetch
+    ble: !!(ZT.ble && ZT.ble.supported())
   });
 
   return {

@@ -1,150 +1,148 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>登录 · 知途</title>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#B4562E">
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/base.css">
-<style>
-  .auth{
-    min-height:100vh;display:grid;place-items:center;padding:40px 24px;
-    background:
-      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(180,86,46,.05), transparent 65%),
-      var(--bg-0);
-  }
-  .auth-card{
-    width:100%;max-width:420px;
-    background:var(--bg-1);border:1px solid var(--line);
-    border-radius:var(--r-lg);padding:44px 40px 36px;
-    box-shadow:var(--sh-2);
-  }
-  .auth-brand{
-    display:flex;align-items:center;gap:10px;
-    font-size:15px;font-weight:600;letter-spacing:.16em;
-    margin-bottom:32px;color:var(--tx);
-  }
-  .auth-brand .mark{
-    width:26px;height:26px;border-radius:7px;
-    background:var(--amber);display:grid;place-items:center;
-    color:#fff;font-size:13px;font-weight:700;letter-spacing:0;
-  }
-  .auth-card h1{font-size:24px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px}
-  .auth-sub{font-size:14px;color:var(--tx-3);margin:0 0 30px;line-height:1.7}
-
-  .f{margin-bottom:18px}
-  .f > label{
-    display:block;font-size:11.5px;font-weight:500;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--tx-3);margin-bottom:8px;
-  }
-  .inp{
-    width:100%;height:46px;padding:0 14px;
-    background:var(--bg-2);border:1px solid var(--line);
-    border-radius:var(--r-sm);color:var(--tx);
-    font-size:15px;transition:all .18s var(--ease);
-  }
-  .inp:focus{outline:none;border-color:var(--amber);background:var(--bg-1);box-shadow:0 0 0 3px var(--amber-glow)}
-  .inp::placeholder{color:var(--tx-4)}
-
-  .submit{
-    width:100%;height:48px;margin-top:10px;
-    background:var(--tx);color:#fff;border-radius:var(--r-sm);
-    font-size:15px;font-weight:500;letter-spacing:.02em;
-    transition:all .18s var(--ease);
-  }
-  .submit:hover{background:#000;box-shadow:0 6px 18px -6px rgba(20,19,15,.4);transform:translateY(-1px)}
-  .submit:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
-
-  .msg{margin-top:14px;font-size:13.5px;text-align:center;min-height:20px;color:var(--tx-3)}
-  .msg.err{color:var(--red)}
-  .msg.ok{color:var(--green)}
-
-  .alt{
-    margin-top:24px;padding-top:20px;border-top:1px solid var(--line);
-    text-align:center;font-size:13.5px;color:var(--tx-3);
-  }
-  .alt a{color:var(--amber);font-weight:500}
-
-  .back{
-    display:inline-flex;align-items:center;gap:6px;
-    font-size:13px;color:var(--tx-3);margin-top:20px;
-    transition:color .18s;
-  }
-  .back:hover{color:var(--tx)}
-</style>
+<html lang="zh-CN" data-page-node-id="5BOdlaxAiroDtprxmkX0iL">
+<head data-page-node-id="LDZakr7noM85ODFj3kmRI9">
+<meta charset="UTF-8" data-page-node-id="Mo2ZcFLHlXqYNZ4Niquk0S">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-page-node-id="bni2oXYaQ3N41lEiKuAQ8I">
+<meta name="theme-color" content="#F7F6F3" data-page-node-id="aePM6yFzJf2J2VBWqOiFxZ">
+<title>知途 · 登录</title>
+<link rel="manifest" href="manifest.webmanifest" data-page-node-id="ZS4N9cmVwhTCoUcGBK40lC">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" data-page-node-id="W3BvkkuGO8MTkFivEj57RF">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" data-page-node-id="IW3utGlPsPUleb8EQpJLW1">
+<meta name="apple-mobile-web-app-capable" content="yes" data-page-node-id="Vei6pc5C93prz7rosljmPG">
+<meta name="apple-mobile-web-app-title" content="知途" data-page-node-id="Clr9rYHoXforsWMCL0KIIM">
+<link rel="stylesheet" href="assets/css/base.css" data-page-node-id="7zTMXJ6dcoRyyeQqZM53Jj">
+<link rel="stylesheet" href="assets/css/auth.css" data-page-node-id="pbhg7Py6KP8CXlye1HXiX1">
 </head>
-<body>
+<body class="auth-body" data-page-node-id="xbo8sQeCaRgm7fEe9uorTy">
 
-<div class="auth">
-  <div class="auth-card">
+<a class="skip" href="#auForm" data-page-node-id="sdDPzCzemfqOXAtbH7UYKa">跳到主要内容</a>
 
-    <div class="auth-brand">
-      <span class="mark">知</span>
-      <span>知途 ZHI TU</span>
+<div class="auth" data-page-node-id="gshS4OLAKRIV9iAWMB1lDY">
+
+  <!-- ============ 左：品牌陈述 ============ -->
+  <section class="auth-left" aria-label="关于知途" data-page-node-id="n49aQWgKHcYc4QT0uzOe5I">
+    <a class="au-brand" href="index.html" data-page-node-id="tKSAQKNc1wxCWHf91eYD3I">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" data-page-node-id="ahNJ4X5ie1EHvBdNotVXJe">
+        <path d="M11 3.5a1.6 1.6 0 1 1 3.2 0v1.2h.8A1.6 1.6 0 0 1 16.6 6.3v1.2H9.4V6.3A1.6 1.6 0 0 1 11 4.7z" fill="currentColor" data-page-node-id="z0q1A6JILTyn4CS8yltBvZ"/>
+        <path d="M12.6 8.6v11.2a1.4 1.4 0 0 1-2.8 0V8.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" data-page-node-id="h49mFt2dHYVwkIjHcsTpwi"/>
+      </svg>
+      知途 <em data-page-node-id="vB5XcTGdjy1MSqJRKP4ff0">ZHI TU</em>
+    </a>
+
+    <div class="au-hero" data-page-node-id="tT58UgiSWceKyjguNMqqEB">
+      <p class="au-kicker" data-page-node-id="m7HvgNgCJEjhbCoYQo8Lw0"><i aria-hidden="true" data-page-node-id="KRMEVYRnDi0O8EONuOJwzd"></i>智能引路杖 · 三端系统</p>
+      <h1 class="au-title" data-page-node-id="w4cvKGQWzpA5OcJziEogNO">
+        让每一步<br data-page-node-id="9FCEReX14vzp2jbKgR4S4b">都被看见
+        <span data-page-node-id="BLlpQR4vLoEs0x5J0XABdo">用户端负责提醒，家属端负责安心。<br data-page-node-id="r1CqyvrDOkhvzjMpiSp8bv">登录后同步设备状态、位置与健康数据。</span>
+      </h1>
+      <ul class="au-points" data-page-node-id="l0dzicVkU5fa8A46i7iUNt">
+        <li data-page-node-id="CMD3hOSu9W7GBtBbIKR4LK">三路超声波 · 前方 1.5 米开始预警</li>
+        <li data-page-node-id="eHN11ELG5DsFITXaTvlJeH">心率血氧 · 异常时自动通知家属</li>
+        <li data-page-node-id="2iOHK2LWlBZZwkAoHZpdhS">跌倒检测 · 5 秒倒计时自动呼叫</li>
+      </ul>
     </div>
 
-    <h1>登录</h1>
-    <p class="auth-sub">用账号密码登录，查看设备状态与出行记录</p>
-
-    <div class="f">
-      <label for="account">账号</label>
-      <input class="inp" id="account" type="text" placeholder="注册时填的账号" maxlength="20" autocomplete="username">
+    <div class="au-meta" data-page-node-id="BZSl0NHs5aKs6gSSsQYty5">
+      <span data-page-node-id="gRw6dQ1B7HOFtVRD00UCZk">© 2026 知途 · 毕业设计演示系统</span>
+      <a href="index.html" data-page-node-id="jQJPHn09lDAI5UlEbaGpyx">← 返回首页</a>
     </div>
+  </section>
 
-    <div class="f">
-      <label for="password">密码</label>
-      <input class="inp" id="password" type="password" placeholder="注册时填的密码" maxlength="32" autocomplete="current-password">
+  <!-- ============ 右：表单 ============ -->
+  <section class="auth-right" aria-label="账号登录与注册" data-page-node-id="W0UDHbmlAujcUycxwe0eXb">
+    <div class="au-card" data-page-node-id="KIeu50tXviaXGR0LRAmicg">
+
+      <div class="au-tabs" role="tablist" aria-label="登录或注册" data-page-node-id="8wTOdIdrD1kXHYp0ZqI3Ww">
+        <button type="button" role="tab" id="tabLogin" aria-selected="true" aria-controls="auForm" data-mode="login" data-page-node-id="R3RUBv6Hpth8wXOM6BoPe3">登录</button>
+        <button type="button" role="tab" id="tabReg" aria-selected="false" aria-controls="auForm" data-mode="reg" data-page-node-id="frEV2CQdGHmTlhTADEPWKZ">注册</button>
+      </div>
+
+      <p class="au-lead" id="auLead" data-page-node-id="9t6A6bWr0Wtqi6xA74MgfY">用已有账号登录，继续查看设备和家人状态。</p>
+
+      <p class="au-msg" id="auMsg" role="alert" aria-live="assertive" data-page-node-id="7kJXaMCqHm8aosmHPLuXp1"></p>
+
+      <form id="auForm" novalidate data-page-node-id="zhY4cwAgIA4W8pgc309fq0">
+
+        <!-- 账号 -->
+        <div class="au-field" data-page-node-id="kqM7T2nse1LC3U7gZwGIuJ">
+          <label for="acc" id="lblAcc" data-page-node-id="zx3HeDCujR3KYu0VicKwHZ">账号</label>
+          <input class="au-input" id="acc" name="account" type="text" inputmode="text"
+                 autocomplete="username" spellcheck="false" maxlength="20"
+                 placeholder="3–20 位字母、数字或下划线" aria-describedby="errAcc" data-page-node-id="oSQjnhpC2P6rFriH0DlNQy">
+          <p class="au-err" id="errAcc" role="alert" data-page-node-id="X1Gtf746K5OLccRi5xOVi1"></p>
+        </div>
+
+        <!-- 密码 -->
+        <div class="au-field" data-page-node-id="ZECBdhT6WjTUKxxcrVtCv5">
+          <label for="pwd" id="lblPwd" data-page-node-id="IViHunov0oEndP95MeXZvS">密码</label>
+          <div class="au-pwd" data-page-node-id="NpZlNvvygd9y7dSKZminyH">
+            <input class="au-input" id="pwd" name="password" type="password"
+                   autocomplete="current-password" maxlength="32"
+                   placeholder="8–32 位，需含字母和数字" aria-describedby="errPwd meterTip" data-page-node-id="dVYjpC1W6Z4BcN2jcgho3O">
+            <button class="au-eye" type="button" id="eye" aria-label="显示密码" aria-pressed="false" data-page-node-id="XqjhD0dYVsJCXhGSCp9NCV">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" data-page-node-id="wkWI7Ix4UF1v4r4sCxliz5">
+                <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" data-page-node-id="nHHrVhh202Vd3alX6g5moI"/>
+                <circle cx="12" cy="12" r="2.6" data-page-node-id="MsXn5e7BjdGWDHKouK5BmR"/>
+              </svg>
+            </button>
+          </div>
+          <div class="au-meter" id="meter" data-level="0" hidden aria-hidden="true" data-page-node-id="kE99fZwHM6CxXn1IbJnO6P">
+            <i data-page-node-id="9RGXMOF1h2B668UtZjl6xc"></i><i data-page-node-id="AFNy4pbjtrlODPaVmIyPqo"></i><i data-page-node-id="T3gFvmIkDozS8y5GTfbffO"></i><em id="meterTip" data-page-node-id="c05MS6nNFWG6dvKmDHIXTQ">弱</em>
+          </div>
+          <p class="au-err" id="errPwd" role="alert" data-page-node-id="CdUq1W02fwCL4HPD6ozFfs"></p>
+        </div>
+
+        <!-- 再次输入密码（仅注册） -->
+        <div class="au-field" id="fieldPwd2" hidden data-page-node-id="rscapnnHYqlgf76m6cmDF6">
+          <label for="pwd2" data-page-node-id="FRJBDBNDxkkvY3H4rA4pwq">再次输入密码</label>
+          <input class="au-input" id="pwd2" name="password2" type="password"
+                 autocomplete="new-password" maxlength="32"
+                 placeholder="再输一遍，确认没打错" aria-describedby="hintPwd2" data-page-node-id="iUR4oEhrSVsCJQ6Zi4uuRc">
+          <p class="au-hint" id="hintPwd2" data-page-node-id="v5uApNWEJIeeCVAgiBb4vK"></p>
+        </div>
+
+        <!-- 验证码 -->
+        <div class="au-field" data-page-node-id="dnNAviqeMnm1lG9e1hc4Bh">
+          <label for="cap" data-page-node-id="w4kLh1R7vBZEbeA0eJbfMB">图形验证码</label>
+          <div class="au-cap-row" data-page-node-id="Bwl49SBuCthjp2yl021H97">
+            <input class="au-input" id="cap" name="captcha" type="text" inputmode="latin"
+                   autocomplete="off" spellcheck="false" maxlength="4"
+                   placeholder="4 位" aria-describedby="errCap" data-page-node-id="1v83CkAInq08d8j2r7lGYd">
+            <button class="au-cap" type="button" id="capBtn" aria-label="看不清？换一张验证码" data-page-node-id="yyOUB3zm006gZAQ4xt530C">
+              <canvas id="capCanvas" width="132" height="48" data-page-node-id="FwtFzBPiotinPUl1SFA10i"></canvas>
+            </button>
+          </div>
+          <p class="au-err" id="errCap" role="alert" data-page-node-id="BL9ZpT8bL4m1YeRCyHd6YU"></p>
+        </div>
+
+        <!-- 保持登录 -->
+        <div class="au-row" id="rowRemember" data-page-node-id="vVzE3Fg2U1LFTD5Lwk7JG3">
+          <label class="au-check" data-page-node-id="NA3zK0Li0tgK9zaKGCXjlY">
+            <input type="checkbox" id="remember" checked data-page-node-id="EJjO7Q9C8kfjcriHLlLVBv">
+            <span data-page-node-id="LScEGNJdzDecURkcC2fgZZ">保持登录（下次不用再输密码）</span>
+          </label>
+          <button class="au-link" type="button" id="btnForgot" data-page-node-id="9rDxZPW1f7oNzd4YrwdDr5">忘记密码？</button>
+        </div>
+        <p class="au-note" id="rememberNote" data-page-node-id="Rm7dQ2xLpV8sTn3bKw5cYe">
+          勾上后一直保持登录，只有你点「退出登录」才会失效。读屏用户建议保持勾选。
+        </p>
+
+        <button class="au-submit" type="submit" id="auSubmit" data-page-node-id="OUxR0N0uNHHl8EmRj2Es3m">登 录</button>
+      </form>
+
+      <p class="au-switch" id="auSwitch" data-page-node-id="OVRtDI9V8al7qJrWUUrDcu">
+        还没有账号？<a href="#" id="lnkReg" data-mode="reg" role="button" data-page-node-id="U1tpKsPuKkZVgFb9IBfnZD">立即注册</a>
+      </p>
+
+      <p class="au-demo" data-page-node-id="3evcolJqv9w1oxQw4vA2nh">
+        演示账号 <code data-page-node-id="YhzhRqfZAHP7aQK1IGXE1C">demo</code> · 密码 <code data-page-node-id="EzPFDJ0bcYnCRga2hPmFwL">Zhitu2026</code><br data-page-node-id="PAO4bisobUutnCMN1TpSA4">
+        账号数据只存在本机浏览器，换设备需重新注册
+      </p>
     </div>
-
-    <button class="submit" id="submit">登 录</button>
-    <div class="msg" id="msg"></div>
-
-    <p class="alt">还没有账号？<a href="register.html">去注册</a></p>
-
-    <a class="back" href="index.html">← 返回首页</a>
-  </div>
+  </section>
 </div>
 
-<script>
-const API = location.protocol === 'file:' ? 'http://10.1.88.112:8001' : '';
-const $ = id => document.getElementById(id);
-const msg = (t, c) => { const m = $('msg'); m.textContent = t; m.className = 'msg ' + (c||''); };
-
-$('submit').onclick = async () => {
-  const account  = $('account').value.trim();
-  const password = $('password').value;
-
-  if (!account || !password) { msg('账号和密码都要填', 'err'); return; }
-
-  $('submit').disabled = true;
-  msg('登录中…');
-
-  try {
-    const r = await fetch(API + '/login', {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ account, password })
-    });
-    const d = await r.json();
-    if (!d.ok) { msg(d.error || '登录失败', 'err'); return; }
-
-    localStorage.setItem('zt_token', d.token);
-    localStorage.setItem('zt_user', JSON.stringify(d.user));
-    msg('登录成功，跳转中…', 'ok');
-
-    const next = new URLSearchParams(location.search).get('next');
-    const byRole = d.user.role === 'guardian' ? 'guardian.html' : 'user.html';
-    setTimeout(() => location.href = next || byRole, 600);
-  } catch(e) {
-    msg('连不上服务器', 'err');
-  } finally {
-    $('submit').disabled = false;
-  }
-};
-
-document.addEventListener('keydown', e => { if (e.key === 'Enter') $('submit').click(); });
-</script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/login.js"></script>
 </body>
 </html>

@@ -5,23 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-page-node-id="BuhrsQ7FDkiJJ5Xm4ShnVE">
 <meta name="theme-color" content="#F7F6F3" data-page-node-id="Y0ZAFjxmIRCnQYzJzvpJ1U">
 <title>知途 · 用户端</title>
-<link rel="stylesheet" href="assets/css/base.css" data-page-node-id="MMPHqu2T04IjVfxqU1z0nb">
-<link rel="stylesheet" href="assets/css/user.css" data-page-node-id="fwks1h95VpvdRGgBJ7HVfR">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#B4562E">
+<link rel="manifest" href="manifest.webmanifest" data-page-node-id="mfstUser021">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<script src="assets/js/pwa.js"></script>
-<script>
-/* 登录拦截：没登录就跳登录页，登录后跳回来 */
-(function(){
-  try{
-    if (!localStorage.getItem('zt_token') || !localStorage.getItem('zt_user')) {
-      var back = location.pathname.split('/').pop();
-      location.replace('login.html?next=' + encodeURIComponent(back));
-    }
-  }catch(e){}
-})();
-</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="知途">
+<link rel="stylesheet" href="assets/css/base.css" data-page-node-id="MMPHqu2T04IjVfxqU1z0nb">
+<link rel="stylesheet" href="assets/css/extras.css">
+<link rel="stylesheet" href="assets/css/user.css" data-page-node-id="fwks1h95VpvdRGgBJ7HVfR">
+<!-- 登录守卫：没登录先去登录页，登录后再回到这里 -->
+<script src="assets/js/auth.js"></script>
+<script>ZTAuth.guard();</script>
 </head>
 <body class="uapp" data-page-node-id="xGizk16Psuf7H67vrY9iCZ">
 
@@ -117,7 +112,6 @@
             <li data-page-node-id="FAZjWbemh3ebBMAi7R1yOP"><span data-page-node-id="1H3P3TeMh1WV7cbmgFhEa0">正前方</span><b id="rdFront" data-page-node-id="pkeEChVJJuwdALZbL3CRQj">1.6 米</b></li>
             <li data-page-node-id="Dy7oliGZxb9u8qA0yFiyNI"><span data-page-node-id="bpSR5HFaiVG1GskWJE9IFO">左前方</span><b id="rdLeft" data-page-node-id="rhiIWFCh5PU2EAw0Nm8DFE">1.2 米</b></li>
             <li data-page-node-id="Rb9kQx2NvTz7LmW4cHsJdA"><span data-page-node-id="8Yq3LxVbNfR2sKp6dWtZmC">右前方</span><b id="rdRight" data-page-node-id="5nJvPq7XtLw9MkR3bGzYhD">1.3 米</b></li>
-            <li data-page-node-id="Si7xQgOot1GrjRIE6aq67E"><span data-page-node-id="2xL5cuDMwb2jURFXcf4ZVw">地面</span><b id="rdDown" data-page-node-id="SlJFwuMxBVAdHJ8B0Om9KW">平坦</b></li>
             <li data-page-node-id="mWUSHGWHPFBxcHMfy5YvJ9"><span data-page-node-id="1HLsb8g6AzEGdXT5XK4ewo">杖身倾斜</span><b id="rdTilt" data-page-node-id="q4dDIU0Alqw749bPOoUSrX">3 度</b></li>
             <li data-page-node-id="msCjXbDz1XaYcTWrZq0sxy"><span data-page-node-id="6fVEA1roQXf6UTXnlgvR9a">血氧</span><b id="rdSpo2" data-page-node-id="BY6Bl8C6zU7F74OtH5No2n">97%</b></li>
             <li data-page-node-id="U3gas8AG99XSJpqF0CpDbf"><span data-page-node-id="AvZ4avBntkeVlygU44whQh">心率</span><b id="rdHr" data-page-node-id="QWNLGXHvO4adUZ0Rtye1ni">74 次每分</b></li>
@@ -226,7 +220,7 @@
                 <input type="range" min="0.7" max="1.5" value="1" step="0.1" class="rng" id="rateRange" aria-labelledby="rateLbl" data-page-node-id="3CUEMle3i2pZdRfOIXjhne">
               </div>
               <div class="set set-col" data-page-node-id="Tn9ikQocTVXqBhzCWOjOll">
-                <div class="s-txt" data-page-node-id="2hrLEg7p00XJpukvu4FMYs"><b id="vibLbl" data-page-node-id="F5bHXPFItMeFNGgoacqjmN">震动强度</b><span id="vibLabel" data-page-node-id="2JJxnGKPf5xGyPZPSaDJUE">强</span></div>
+                <div class="s-txt" data-page-node-id="2hrLEg7p00XJpukvu4FMYs"><b id="vibLbl" data-page-node-id="F5bHXPFItMeFNGgoacqjmN">手机震动强度</b><span id="vibLabel" data-page-node-id="2JJxnGKPf5xGyPZPSaDJUE">强</span></div>
                 <input type="range" min="1" max="3" value="3" step="1" class="rng" id="vibRange" aria-labelledby="vibLbl" data-page-node-id="nxZBxVzQnlRXHHfGXxrHMz">
               </div>
               <div class="set" data-page-node-id="nTQFBTuTC5GYHEdyB8Zd4m">
@@ -311,6 +305,17 @@
                 <div class="s-txt" data-page-node-id="E5cCrJjGEkamWQGtg69jNb"><b data-page-node-id="SmJ8CzgqBj4HtwDUPkGw09">清除全部本地数据</b><span data-page-node-id="jtdQfMr7vZ9B5vGeCvWWY9">不可恢复，需二次确认</span></div>
                 <span class="chev" aria-hidden="true" data-page-node-id="jxf1c60uiUuaBmCLtSR6yD">›</span>
               </button>
+            </div>
+          </div>
+
+          <!-- 账号 -->
+          <div class="grp" role="group" aria-labelledby="gAcct" data-page-node-id="grpAcct001">
+            <h3 class="grp-h" id="gAcct" data-page-node-id="grpAcct002">账号</h3>
+            <div class="set-group" data-page-node-id="grpAcct003">
+              <div class="set" data-page-node-id="grpAcct004">
+                <div class="s-txt" data-page-node-id="grpAcct005"><b data-page-node-id="grpAcct006">当前登录</b><span data-zt-account id="acctLine" data-page-node-id="grpAcct007">—</span></div>
+                <button class="mini-btn" type="button" data-zt-logout data-page-node-id="grpAcct008">退出登录</button>
+              </div>
             </div>
           </div>
 
@@ -402,10 +407,13 @@
 </div>
 
 <script src="assets/js/core.js"></script>
+<script src="assets/js/sos.js"></script>
 <script src="assets/js/ble.js"></script>
 <script src="assets/js/link.js"></script>
 <script src="assets/js/a11y.js"></script>
 <script src="assets/js/agent.js"></script>
+<script src="assets/js/pwa.js"></script>
 <script src="assets/js/user.js"></script>
+<script src="assets/js/extras.js"></script>
 </body>
 </html>

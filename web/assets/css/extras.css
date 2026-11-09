@@ -1,0 +1,119 @@
+/* ============================================================
+   知途 · 扩展页面与组件样式
+   复用 base.css 的设计变量，不改动原有样式文件。
+   ============================================================ */
+
+/* ---------- 通用：内页骨架 ---------- */
+.xp-body{min-height:100vh;background:var(--bg-0);color:var(--tx);}
+.xp-wrap{max-width:1180px;margin:0 auto;padding:28px 24px 64px;}
+.xp-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px;}
+.xp-brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.04em;color:var(--tx);text-decoration:none;}
+.xp-brand svg{color:var(--amber);}
+.xp-top .sp{flex:1;}
+.xp-h1{font-size:clamp(24px,3.4vw,36px);line-height:1.25;margin:0 0 8px;letter-spacing:-.02em;}
+.xp-sub{color:var(--tx-3);font-size:14px;margin:0 0 28px;}
+.xp-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--line-hard);
+  border-radius:9px;background:var(--bg-1);color:var(--tx-2);font-size:13px;text-decoration:none;transition:.2s;}
+.xp-link:hover{border-color:var(--amber);color:var(--amber);}
+.xp-link.primary{background:var(--amber);border-color:var(--amber);color:#fff;}
+.xp-link.primary:hover{background:var(--amber-2);color:#fff;}
+.xp-who{font-size:13px;color:var(--tx-3);}
+
+/* ---------- 卡片网格 ---------- */
+.xp-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+.xp-card{background:var(--bg-1);border:1px solid var(--line);border-radius:14px;padding:20px;
+  box-shadow:0 1px 2px rgba(20,19,15,.03);}
+.xp-card h2,.xp-card h3{margin:0 0 14px;font-size:14px;font-weight:600;color:var(--tx-2);letter-spacing:.02em;}
+.xp-stat .k{font-size:12px;color:var(--tx-3);margin-bottom:8px;}
+.xp-stat .v{font-size:30px;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;}
+.xp-stat .v small{font-size:13px;font-weight:500;color:var(--tx-3);margin-left:4px;}
+.xp-stat .v.warn{color:var(--warn);}
+.xp-stat .v.danger{color:var(--danger);}
+.xp-stat .v.ok{color:var(--green);}
+
+/* ---------- 表格 ---------- */
+.xp-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;}
+.xp-table th{text-align:left;font-weight:600;color:var(--tx-3);padding:10px 12px;border-bottom:1px solid var(--line-hard);white-space:nowrap;}
+.xp-table td{padding:10px 12px;border-bottom:1px solid var(--line-soft);color:var(--tx-2);white-space:nowrap;}
+.xp-table tr:hover td{background:var(--bg-2);}
+.xp-scroll{overflow-x:auto;background:var(--bg-1);border:1px solid var(--line);border-radius:14px;}
+
+/* ---------- 控件 ---------- */
+.xp-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px;}
+.xp-ctl label{font-size:13px;color:var(--tx-2);}
+.xp-sel,.xp-input{height:36px;padding:0 10px;border:1px solid var(--line-hard);border-radius:9px;
+  background:var(--bg-1);color:var(--tx);font-size:13px;font-family:inherit;}
+.xp-input{min-width:230px;}
+.xp-btn{height:36px;padding:0 16px;border:1px solid var(--line-hard);border-radius:9px;background:var(--bg-1);
+  color:var(--tx);font-size:13px;font-family:inherit;cursor:pointer;transition:.2s;}
+.xp-btn:hover{border-color:var(--amber);color:var(--amber);}
+.xp-btn.primary{background:var(--amber);border-color:var(--amber);color:#fff;}
+.xp-btn.primary:hover{background:var(--amber-2);color:#fff;}
+.xp-btn:disabled{opacity:.45;cursor:not-allowed;}
+.xp-note{font-size:12px;color:var(--tx-3);margin:10px 0 0;line-height:1.7;}
+
+/* ---------- 使用者端：AI 识别结果 ---------- */
+.ai-card{margin:14px 0 0;background:var(--bg-1);border:1px solid var(--line);border-radius:14px;padding:16px;}
+.ai-head{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;}
+.ai-head b{font-size:13px;font-weight:600;color:var(--tx-2);}
+.ai-head em{font-style:normal;font-size:11px;color:var(--tx-4);margin-left:auto;}
+.ai-top{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--bg-2);margin-bottom:12px;}
+.ai-top .tag{font-size:11px;padding:3px 8px;border-radius:5px;background:var(--blue-dim);color:var(--blue);font-weight:600;}
+.ai-top .name{font-size:16px;font-weight:700;}
+.ai-top .conf{margin-left:auto;font-size:13px;color:var(--tx-3);font-variant-numeric:tabular-nums;}
+.ai-row{display:grid;grid-template-columns:52px 1fr 42px;gap:8px;align-items:center;margin:7px 0;font-size:12px;}
+.ai-row span:first-child{color:var(--tx-3);}
+.ai-row .bar{height:6px;border-radius:4px;background:var(--bg-3);overflow:hidden;}
+.ai-row .bar i{display:block;height:100%;border-radius:4px;background:var(--blue);transition:width .4s ease;}
+.ai-row.is-top .bar i{background:var(--amber);}
+.ai-row:last-child{color:var(--tx-4);text-align:right;grid-column:1/-1;font-size:11px;}
+
+/* ---------- 家属端：SOS 告警 ---------- */
+.sos-banner{display:none;margin:0 0 18px;padding:16px 18px;border-radius:14px;
+  background:var(--danger-bg);border:1px solid rgba(175,55,43,.28);color:var(--danger);}
+.sos-banner.on{display:block;animation:sosPulse 1.6s ease-in-out infinite;}
+@keyframes sosPulse{0%,100%{box-shadow:0 0 0 0 rgba(175,55,43,.16);}50%{box-shadow:0 0 0 8px rgba(175,55,43,0);}}
+.sos-banner h3{margin:0 0 6px;font-size:16px;}
+.sos-banner p{margin:0 0 12px;font-size:13px;color:var(--tx-2);line-height:1.6;}
+.sos-banner .xp-btn{margin-right:8px;}
+
+/* ---------- 接入配置面板 ---------- */
+.cfg-panel{background:var(--bg-1);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 20px;}
+.cfg-panel h2{margin:0 0 4px;font-size:15px;}
+.cfg-panel .xp-note{margin:0 0 14px;}
+.cfg-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;}
+.cfg-row label{min-width:88px;font-size:13px;color:var(--tx-2);}
+.cfg-row .xp-input{flex:1;min-width:200px;}
+.cfg-status{font-size:12px;color:var(--tx-3);padding:6px 0 0;}
+.cfg-status.ok{color:var(--green);}
+.cfg-status.err{color:var(--danger);}
+.cfg-presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.cfg-presets button{font-size:12px;padding:6px 10px;border:1px dashed var(--line-hard);border-radius:7px;
+  background:var(--bg-2);color:var(--tx-3);cursor:pointer;}
+.cfg-presets button:hover{border-color:var(--amber);color:var(--amber);}
+
+/* ---------- 实时大屏 ---------- */
+.live-body{min-height:100vh;background:#14130F;color:#F7F6F3;display:flex;flex-direction:column;}
+.live-top{display:flex;align-items:center;gap:16px;padding:18px 32px;border-bottom:1px solid rgba(255,255,255,.1);}
+.live-top b{font-size:18px;letter-spacing:.06em;}
+.live-top .dot{width:9px;height:9px;border-radius:50%;background:#C4693F;box-shadow:0 0 12px #C4693F;}
+.live-top .sp{flex:1;}
+.live-top .clock{font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:.04em;}
+.live-main{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(255,255,255,.08);}
+.live-cell{background:#14130F;padding:36px 28px;display:flex;flex-direction:column;justify-content:center;}
+.live-cell .k{font-size:16px;color:rgba(247,246,243,.55);letter-spacing:.2em;margin-bottom:18px;}
+.live-cell .v{font-size:clamp(64px,10vw,150px);font-weight:700;line-height:.95;letter-spacing:-.05em;
+  font-variant-numeric:tabular-nums;transition:color .3s;}
+.live-cell .u{font-size:20px;color:rgba(247,246,243,.5);margin-top:12px;}
+.live-cell[data-lv="warn"] .v{color:#E0A33C;}
+.live-cell[data-lv="danger"] .v{color:#E4604F;}
+.live-foot{display:flex;gap:32px;flex-wrap:wrap;padding:18px 32px;border-top:1px solid rgba(255,255,255,.1);
+  font-size:14px;color:rgba(247,246,243,.65);font-variant-numeric:tabular-nums;}
+.live-foot b{color:#F7F6F3;}
+.live-ai{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:6px;
+  background:rgba(196,105,63,.18);color:#EFA076;font-size:13px;}
+@media (max-width:760px){.live-main{grid-template-columns:1fr;}.live-cell{padding:22px;}.live-cell .v{font-size:72px;}}
+
+@media (prefers-reduced-motion: reduce){
+  .sos-banner.on{animation:none;}
+}

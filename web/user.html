@@ -5,23 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-page-node-id="BuhrsQ7FDkiJJ5Xm4ShnVE">
 <meta name="theme-color" content="#F7F6F3" data-page-node-id="Y0ZAFjxmIRCnQYzJzvpJ1U">
 <title>知途 · 用户端</title>
+<link rel="manifest" href="manifest.webmanifest" data-page-node-id="mfstUser021">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="知途">
 <link rel="stylesheet" href="assets/css/base.css" data-page-node-id="MMPHqu2T04IjVfxqU1z0nb">
 <link rel="stylesheet" href="assets/css/user.css" data-page-node-id="fwks1h95VpvdRGgBJ7HVfR">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#B4562E">
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<script src="assets/js/pwa.js"></script>
-<script>
-/* 登录拦截：没登录就跳登录页，登录后跳回来 */
-(function(){
-  try{
-    if (!localStorage.getItem('zt_token') || !localStorage.getItem('zt_user')) {
-      var back = location.pathname.split('/').pop();
-      location.replace('login.html?next=' + encodeURIComponent(back));
-    }
-  }catch(e){}
-})();
-</script>
+<!-- 登录守卫：没登录先去登录页，登录后再回到这里 -->
+<script src="assets/js/auth.js"></script>
+<script>ZTAuth.guard();</script>
 </head>
 <body class="uapp" data-page-node-id="xGizk16Psuf7H67vrY9iCZ">
 
@@ -226,7 +220,7 @@
                 <input type="range" min="0.7" max="1.5" value="1" step="0.1" class="rng" id="rateRange" aria-labelledby="rateLbl" data-page-node-id="3CUEMle3i2pZdRfOIXjhne">
               </div>
               <div class="set set-col" data-page-node-id="Tn9ikQocTVXqBhzCWOjOll">
-                <div class="s-txt" data-page-node-id="2hrLEg7p00XJpukvu4FMYs"><b id="vibLbl" data-page-node-id="F5bHXPFItMeFNGgoacqjmN">震动强度</b><span id="vibLabel" data-page-node-id="2JJxnGKPf5xGyPZPSaDJUE">强</span></div>
+                <div class="s-txt" data-page-node-id="2hrLEg7p00XJpukvu4FMYs"><b id="vibLbl" data-page-node-id="F5bHXPFItMeFNGgoacqjmN">手机震动强度</b><span id="vibLabel" data-page-node-id="2JJxnGKPf5xGyPZPSaDJUE">强</span></div>
                 <input type="range" min="1" max="3" value="3" step="1" class="rng" id="vibRange" aria-labelledby="vibLbl" data-page-node-id="nxZBxVzQnlRXHHfGXxrHMz">
               </div>
               <div class="set" data-page-node-id="nTQFBTuTC5GYHEdyB8Zd4m">
@@ -311,6 +305,17 @@
                 <div class="s-txt" data-page-node-id="E5cCrJjGEkamWQGtg69jNb"><b data-page-node-id="SmJ8CzgqBj4HtwDUPkGw09">清除全部本地数据</b><span data-page-node-id="jtdQfMr7vZ9B5vGeCvWWY9">不可恢复，需二次确认</span></div>
                 <span class="chev" aria-hidden="true" data-page-node-id="jxf1c60uiUuaBmCLtSR6yD">›</span>
               </button>
+            </div>
+          </div>
+
+          <!-- 账号 -->
+          <div class="grp" role="group" aria-labelledby="gAcct" data-page-node-id="grpAcct001">
+            <h3 class="grp-h" id="gAcct" data-page-node-id="grpAcct002">账号</h3>
+            <div class="set-group" data-page-node-id="grpAcct003">
+              <div class="set" data-page-node-id="grpAcct004">
+                <div class="s-txt" data-page-node-id="grpAcct005"><b data-page-node-id="grpAcct006">当前登录</b><span data-zt-account id="acctLine" data-page-node-id="grpAcct007">—</span></div>
+                <button class="mini-btn" type="button" data-zt-logout data-page-node-id="grpAcct008">退出登录</button>
+              </div>
             </div>
           </div>
 
@@ -406,6 +411,7 @@
 <script src="assets/js/link.js"></script>
 <script src="assets/js/a11y.js"></script>
 <script src="assets/js/agent.js"></script>
+<script src="assets/js/pwa.js"></script>
 <script src="assets/js/user.js"></script>
 </body>
 </html>

@@ -830,15 +830,7 @@
   background:var(--tx);
 }
 
-/* ---- 3. 跳转链接 ---- */
-.skip{
-  position:absolute;left:10px;top:-70px;z-index:999;
-  padding:11px 18px;border-radius:9px;
-  background:var(--tx);color:#fff;
-  font-size:13px;font-weight:500;
-  transition:top .2s var(--ease);
-}
-.skip:focus{top:10px;outline:3px solid var(--amber);outline-offset:2px;}
+/* ---- 3. 跳转链接（样式统一在 base.css 的 .skip） ---- */
 
 /* ---- 4. 高对比模式加强到 7:1 ---- */
 .screen.hc{
@@ -887,8 +879,7 @@
   transform:translateY(-50%);height:44px;
 }
 
-/* 跳转链接留足触控高度 */
-.skip{min-height:44px;display:inline-flex;align-items:center;}
+/* 跳转链接的触控高度见 base.css 的 .skip */
 
 /* ============================================================
    第三轮：按无障碍清单重构的区块

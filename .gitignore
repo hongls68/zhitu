@@ -21,3 +21,19 @@ __pycache__/
 
 # 工作区数据（不提交）
 .workbuddy-ai/
+
+# 安卓：本机 SDK 路径与签名密钥（绝不提交）
+android/local.properties
+android/debug.keystore
+*.jks
+*.keystore
+android/.gradle/
+android/build/
+android/app/build/
+
+# 构建产物与测试截图（不提交）
+deploy/*.apk
+deploy/*.idsig
+deploy/*.zip
+_*.png
+_*.html

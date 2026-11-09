@@ -151,9 +151,17 @@ python main.py
 ### 5. 打开网页
 
 ```
-http://你的地址:8001/web/          首页（三端入口）
-http://你的地址:8001/web/live.html 现场演示大屏
-http://你的地址:8001/web/login.html 登录（账号 + 密码）
+http://你的地址:8001/web/            首页（三端入口）
+http://你的地址:8001/web/login.html  登录 / 注册（同一页切换，纯前端账号）
+http://你的地址:8001/web/connect.html 接入硬件（蓝牙 / WebSocket / 模拟数据）
+```
+
+**账号说明**：2026-11 换版后账号改为纯前端实现（`assets/js/auth.js`，密码加盐 SHA-256 存浏览器 localStorage），登录与注册在同一个 `login.html` 里切换，带图形验证码。换浏览器或清缓存需重新注册。`server/main.py` 里旧的 `/login`、`/register` 接口保留但网页已不再调用。
+
+**另两套启动方式**（纯静态，无需 Python）：
+```bash
+node deploy/server.js                              # 静态站，默认 8080，自动识别 web/
+DEVICE_TOKEN=你的口令 node server/relay.js          # 静态站 + WebSocket 数据中转
 ```
 
 ---
@@ -215,7 +223,9 @@ http://你的地址:8001/web/login.html 登录（账号 + 密码）
 - **硬件标定**：三路超声波全通、光敏 400、握持 20000、摔倒 1.81g
 - **固件 v9**：三路避障 + TTC 分档 + 节奏编码 + 摔倒检测 + 握持检测 + 夜间警示
 - **服务器**：FastAPI + SQLite（每 10 秒存一条历史）+ YOLOv8n 推理
-- **三端网页**：使用者 / 家属 / 管理后台 + 登录 + 实时大屏
+- **三端网页**：首页 / 使用者 / 家属 / 开发者 / 接入硬件 + 登录注册（纯前端账号）
+- **安卓 APP**：`android/` 原生 Java 源码（蓝牙 / WebSocket / 语音播报 / 地图）
+- **部署脚本**：`deploy/` nginx + HTTPS 一键部署；`server/relay.js` WebSocket 中转
 - **内网穿透**：Cloudflare Tunnel，任何 WiFi 都能演示
 
 ### 未完成（答辩时照实说）
@@ -240,8 +250,12 @@ http://你的地址:8001/web/login.html 登录（账号 + 密码）
 │   ├── zhitu_bridge_ws/    ← ESP32 热点桥（局域网备用）
 │   ├── cam_uploader/       ← 摄像头拍照识别
 │   └── guide_cane_s3/      ← ESP32-S3 版
-├── web/                    三端网页 + PWA + APK
-├── server/                 FastAPI + SQLite + YOLOv8n
+├── web/                    三端网页 + PWA + APK（2026-11 换为纯前端账号版）
+├── server/
+│   ├── main.py             FastAPI + SQLite + YOLOv8n
+│   └── relay.js            静态站 + WebSocket 中转（零依赖 Node）
+├── android/                安卓 APP 原生源码
+├── deploy/                 nginx / HTTPS 一键部署脚本
 ├── docs/                   文档（编号 00–09，按用途分组）
 ├── tools/                  调试脚本（读串口、测抖动、生成 PPT）
 ├── assets/                 产品图

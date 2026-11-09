@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 对应网页版「手机内屏」：白底、无标题栏、状态栏融进顶栏 -->
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/bg1</item>
+        <item name="android:colorPrimaryDark">@color/bg1</item>
+        <item name="android:colorAccent">@color/tx</item>
+        <item name="android:statusBarColor">@color/bg1</item>
+        <item name="android:navigationBarColor">@color/bg1</item>
+        <item name="android:windowBackground">@color/bg0</item>
+        <item name="android:textColorPrimary">@color/tx</item>
+        <item name="android:textColorSecondary">@color/tx2</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <!-- 顶部小节标题：11sp、字距拉开、灰色 -->
+    <style name="SecTitle">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/tx3</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:layout_marginTop">26dp</item>
+    </style>
+
+    <!-- 页面大标题 -->
+    <style name="PageTitle">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/tx</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.026</item>
+    </style>
+
+    <!-- 设置项主标题 -->
+    <style name="SetTitle">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/tx</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- 设置项说明 -->
+    <style name="SetDesc">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">@color/tx3</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+        <item name="android:layout_marginTop">3dp</item>
+    </style>
+
+    <!-- 登录页：字段名 -->
+    <style name="FieldLabel">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/tx2</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <!-- 登录页：字段错误提示 -->
+    <style name="FieldErr">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/red</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+</resources>

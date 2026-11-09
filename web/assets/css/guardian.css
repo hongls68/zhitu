@@ -30,12 +30,22 @@ body.gapp{
   font-style:normal;font-weight:400;font-size:12px;
   color:var(--tx-3);letter-spacing:.02em;
 }
-.g-nav{display:flex;gap:18px;}
+.g-nav{display:flex;align-items:center;gap:18px;}
 .g-nav a{
   font-size:12.5px;color:var(--tx-2);min-height:44px;
   display:inline-flex;align-items:center;
 }
 .g-nav a:hover{color:var(--tx);}
+/* 当前登录的家属账号，只在宽屏显示，避免窄屏挤掉导航 */
+.g-user{
+  display:none;
+  font-size:12px;color:var(--tx-3);
+  padding:3px 9px;border-radius:99px;background:var(--bg-3);
+  max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.g-nav a[data-zt-logout]{color:var(--tx-3);}
+.g-nav a[data-zt-logout]:hover{color:var(--amber);}
+@media (min-width:720px){ .g-user{display:inline-block;} }
 
 /* ---------------- 主体 ---------------- */
 .g-main{

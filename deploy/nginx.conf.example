@@ -1,0 +1,75 @@
+# 知途 AI 引路杖 —— Nginx 站点配置示例
+#
+# 放到 /etc/nginx/conf.d/zhitu.conf ，然后：
+#   sudo nginx -t && sudo systemctl reload nginx
+#
+# 把 example.com 换成你自己的域名。
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name example.com www.example.com;
+
+    # certbot 会自动改写这一段为 HTTPS 跳转，先留着
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name example.com www.example.com;
+
+    # certbot --nginx -d example.com 会自动填好下面四行
+    ssl_certificate     /etc/letsencrypt/live/example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+
+    # 站点根目录：把 zhitu/ 整个传到这里
+    root /var/www/zhitu;
+    index index.html;
+
+    charset utf-8;
+
+    # PWA 清单必须是 json 类型，否则手机不给「安装到桌面」
+    location = /manifest.webmanifest {
+        default_type application/manifest+json;
+    }
+
+    # service worker 不缓存，改了立刻生效
+    location = /sw.js {
+        add_header Cache-Control "no-cache";
+        try_files $uri =404;
+    }
+
+    # HTML 不缓存，改完刷新就生效
+    location ~* \.html$ {
+        add_header Cache-Control "no-cache";
+        try_files $uri =404;
+    }
+
+    location ~* \.(css|js|svg|png|jpg|jpeg|webp|ico|woff2)$ {
+        expires 1h;
+        add_header Cache-Control "public, max-age=3600";
+        try_files $uri =404;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # 可选：如果你在后面跑了 server/agent-proxy.js（AI 陪伴的云端代理）
+    # 取消注释，前端「AI 设置」里把接口填成 https://example.com/chat
+    # location = /chat {
+    #     proxy_pass http://127.0.0.1:8790/chat;
+    #     proxy_set_header Host $host;
+    #     proxy_set_header X-Real-IP $remote_addr;
+    #     proxy_read_timeout 60s;
+    # }
+}

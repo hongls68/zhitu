@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 外壳：顶栏 + 三个页面 + 底栏，对应 user.html 的 .screen 结构 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg0">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- ============ 顶栏 ============ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@color/bg1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:importantForAccessibility="noHideDescendants">
+
+            <ImageView
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:src="@drawable/ic_cane"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="知途"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/tx"
+                android:letterSpacing="0.10" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="23dp"
+                    android:layout_height="11dp"
+                    android:background="@drawable/bg_bat_shell"
+                    android:padding="1.5dp">
+
+                    <View
+                        android:id="@+id/batFill"
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/green" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/batTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="未接"
+                    android:textSize="10.5sp"
+                    android:textColor="@color/tx2"
+                    android:fontFamily="monospace" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ============ 内容区 ============ -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <include layout="@layout/view_status" />
+
+            <include layout="@layout/view_trip" />
+
+            <include layout="@layout/view_settings" />
+        </FrameLayout>
+
+        <!-- ============ 底栏 ============ -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/line_soft" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:background="@color/bg1"
+            android:orientation="horizontal"
+            android:baselineAligned="false"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp">
+
+            <LinearLayout
+                android:id="@+id/tabStatus"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="状态页，当前">
+
+                <ImageView
+                    android:id="@+id/icTabStatus"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_tab_status"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/txTabStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="状态"
+                    android:textSize="10sp"
+                    android:textColor="@color/tx" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tabTrip"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="出行页">
+
+                <ImageView
+                    android:id="@+id/icTabTrip"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_tab_trip"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/txTabTrip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="出行"
+                    android:textSize="10sp"
+                    android:textColor="@color/tx3" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tabMe"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="设置页">
+
+                <ImageView
+                    android:id="@+id/icTabMe"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_tab_me"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/txTabMe"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="设置"
+                    android:textSize="10sp"
+                    android:textColor="@color/tx3" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tabSos"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="紧急求助，点两下确认">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_sos"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="求助"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/red"
+                    android:letterSpacing="0.06" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ============ 连接面板 ============ -->
+    <LinearLayout
+        android:id="@+id/sheetMask"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#4D14130F"
+        android:orientation="vertical"
+        android:gravity="bottom"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_sheet">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="22dp"
+                android:paddingEnd="22dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="26dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <View
+                    android:layout_width="34dp"
+                    android:layout_height="3dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="18dp"
+                    android:background="@color/bg3" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="连接导盲杖"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/tx" />
+
+                <TextView
+                    android:id="@+id/sheetDesc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="18dp"
+                    android:text="蓝牙和热点需要杖里装了 ESP32 模块。只接了 Arduino Uno 时这两项连不上，先用演示数据看界面。"
+                    android:textSize="11sp"
+                    android:textColor="@color/tx2"
+                    android:lineSpacingExtra="4dp" />
+
+                <Button
+                    android:id="@+id/btnBle"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_btn_primary"
+                    android:backgroundTint="@null"
+                    android:text="用蓝牙连接"
+                    android:textSize="14sp"
+                    android:textColor="#FFFFFF"
+                    android:textAllCaps="false"
+                    android:stateListAnimator="@null" />
+
+                <Button
+                    android:id="@+id/btnWifi"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_btn_ghost"
+                    android:backgroundTint="@null"
+                    android:text="连导盲杖热点"
+                    android:textSize="14sp"
+                    android:textColor="@color/tx"
+                    android:textAllCaps="false"
+                    android:stateListAnimator="@null" />
+
+                <Button
+                    android:id="@+id/btnServer"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_btn_ghost"
+                    android:backgroundTint="@null"
+                    android:text="连服务器"
+                    android:textSize="14sp"
+                    android:textColor="@color/tx"
+                    android:textAllCaps="false"
+                    android:stateListAnimator="@null" />
+
+                <EditText
+                    android:id="@+id/etServer"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_btn_ghost"
+                    android:hint="服务器地址，如 wss://example.com/ws"
+                    android:textSize="14sp"
+                    android:textColor="@color/tx"
+                    android:textColorHint="@color/tx3"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:singleLine="true"
+                    android:inputType="textUri"
+                    android:contentDescription="服务器地址" />
+
+                <Button
+                    android:id="@+id/btnSim"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_btn_danger"
+                    android:backgroundTint="@null"
+                    android:text="先用演示数据"
+                    android:textSize="13sp"
+                    android:textColor="@color/red"
+                    android:textAllCaps="false"
+                    android:stateListAnimator="@null" />
+
+                <Button
+                    android:id="@+id/btnCancel"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@android:color/transparent"
+                    android:backgroundTint="@null"
+                    android:text="取消"
+                    android:textSize="13sp"
+                    android:textColor="@color/tx3"
+                    android:textAllCaps="false"
+                    android:stateListAnimator="@null" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</FrameLayout>

@@ -366,13 +366,13 @@
   const sensors = [
     { id: 'front', name: 'HC-SR04 前方', sub: 'TRIG D2 / ECHO D3', health: 96, noise: 1.8, bias: 0.0, status: 'ok', unit: 'cm', get: f => f.front, nominal: '20 – 450 cm' },
     { id: 'left', name: 'HC-SR04 左侧', sub: 'TRIG D4 / ECHO D7', health: 94, noise: 2.1, bias: 0.0, status: 'ok', unit: 'cm', get: f => f.left, nominal: '20 – 450 cm' },
-    { id: 'right', name: 'HC-SR04 右侧（未装）', sub: 'D8 / D9 预留', health: 93, noise: 2.3, bias: 0.0, status: 'off', unit: 'cm', get: f => f.right, nominal: '20 – 450 cm' },
-    /* 数字口已被两路超声波占满，朝下改为可选的 I²C 激光测距 */
+    { id: 'right', name: 'HC-SR04 右侧', sub: 'TRIG D8 / ECHO D9', health: 93, noise: 2.3, bias: 0.0, status: 'ok', unit: 'cm', get: f => f.right, nominal: '20 – 450 cm' },
+    /* 数字口已被三路超声波占满，朝下改为可选的 I²C 激光测距 */
     { id: 'down', name: '向下测距（可选）', sub: 'VL53L0X · I²C 0x29', health: 91, noise: 2.4, bias: 1.2, status: 'optional', unit: 'cm', get: f => f.down, nominal: '10 – 120 cm' },
     { id: 'imu', name: 'MPU6050', sub: 'I²C 0x68 · 6 轴', health: 98, noise: 0.04, bias: 0.01, status: 'ok', unit: 'g', get: f => Math.sqrt(f.ax ** 2 + f.ay ** 2 + f.az ** 2), nominal: '±2 g' },
-    { id: 'spo2', name: 'MAX30102 血氧', sub: 'I²C 0x57 · 本固件未驱动', health: 95, noise: 0.4, bias: 0.2, status: 'ok', unit: '%', get: f => f.spo2, nominal: '70 – 100 %' },
-    { id: 'hr', name: 'MAX30102 心率', sub: 'PPG 同芯片 · 本固件未驱动', health: 95, noise: 0.8, bias: 0, status: 'ok', unit: 'bpm', get: f => f.hr, nominal: '30 – 200 bpm' },
-    { id: 'lux', name: '光敏电阻', sub: '模拟 A0 · GL5528', health: 89, noise: 3.2, bias: -12, status: 'ok', unit: 'lx', get: f => f.lux, nominal: '10 – 700 lx' },
+    { id: 'spo2', name: 'MAX30102 血氧', sub: 'I²C 0x57 · 100Hz PPG', health: 95, noise: 0.4, bias: 0.2, status: 'ok', unit: '%', get: f => f.spo2, nominal: '70 – 100 %' },
+    { id: 'hr', name: 'MAX30102 心率', sub: 'PPG 同芯片 · 峰值间隔', health: 95, noise: 0.8, bias: 0, status: 'ok', unit: 'bpm', get: f => f.hr, nominal: '30 – 200 bpm' },
+    { id: 'lux', name: '光敏电阻', sub: '模拟 A0 · GL5528 · 控灯', health: 89, noise: 3.2, bias: -12, status: 'ok', unit: 'lx', get: f => f.lux, nominal: '10 – 700 lx' },
     { id: 'bat', name: '18650 ×2 电池组', sub: 'A3 分压（未接）', health: 92, noise: 0.1, bias: 0, status: 'off', unit: '%', get: f => f.bat, nominal: '6.0 – 8.4 V' }
   ];
 
@@ -415,9 +415,14 @@
       const card = document.querySelector(`.sen-card[data-sid="${s.id}"]`);
       if (!card) return;
       const v = s.get(f);
-      /* null 表示这颗探头没装：显示「未接入」，不要 toFixed 崩溃，也不要填 0 */
+      const isPulse = (s.id === 'spo2' || s.id === 'hr');
+      const boardOff = isPulse && f.caps && f.caps.spo2 === false;
+      /* 未装探头 / 血氧板不在 / 板在但手没盖好，三种状态分开说，
+         不要 toFixed 崩溃，也不要用 0 冒充真实读数 */
       card.querySelector('[data-role="val"]').textContent =
-        (v === null || v === undefined || isNaN(v)) ? '未接入'
+        boardOff ? '未接入'
+        : (v === null || v === undefined || isNaN(v)) ? '未接入'
+        : (isPulse && v <= 0) ? '未采集'
         : (s.unit === 'g' ? v.toFixed(3) : Math.round(v)) + ' ' + s.unit;
     });
   }

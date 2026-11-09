@@ -205,15 +205,27 @@
     // 预览窗格是 iframe，浏览器不给它串口权限，点了不会弹框
     const inFrame = window.top !== window.self;
 
+    /* 装到桌面：安卓走 beforeinstallprompt，iOS 只能手动「添加到主屏幕」 */
+    const P = window.ZT && ZT.pwa;
+    const standalone = !!(P && P.installed());
+    const canInstall = !!(P && P.canInstall());
+    const iosTip = !!(P && P.isIOS());
+    const installBtn = standalone ? ''
+      : canInstall ? '<button class="btn-2 b-ghost" data-act="install">安装到手机桌面</button>'
+      : iosTip ? '<button class="btn-2 b-ghost" data-act="install">安装到手机桌面</button>'
+      : '';
+
     openSheet(`
       <h3>连接导盲杖</h3>
       <p class="sh-desc">${canBle
         ? '请先打开手机蓝牙，并让导盲杖开机。'
         : '当前浏览器不支持蓝牙。请用手机 Chrome 打开，或用 USB 线连接电脑。'}</p>
       ${inFrame && canSerial ? '<p class="sh-desc">USB 串口只能在独立打开的页面里用。现在这个窗口是嵌套的，点下面按钮不会弹串口列表。</p>' : ''}
+      ${standalone ? '' : '<p class="sh-desc">把这个页面装到桌面，以后点图标就能打开，不用再找网址。</p>'}
       <div class="row" style="flex-direction:column">
         ${canBle ? '<button class="btn-2 b-primary" data-act="ble">扫描蓝牙设备</button>' : ''}
         ${canSerial ? `<button class="btn-2 b-primary" data-act="serial">${inFrame ? '用 USB 线连接（需单独打开页面）' : '用 USB 线连接'}</button>` : ''}
+        ${installBtn}
         <button class="btn-2 b-ghost" data-act="sim">先用演示数据</button>
       </div>
     `, sh => {
@@ -269,6 +281,23 @@
         ZT.Sim.goSim();
         setLink('sim');
         confirm('正在使用演示数据');
+      };
+
+      const insBtn = sh.querySelector('[data-act="install"]');
+      if (insBtn) insBtn.onclick = async () => {
+        if (!P) { confirm('当前浏览器不支持安装到桌面'); return; }
+        if (P.canInstall()) {
+          const r = await P.install();
+          if (r && r.ok) { closeSheet(); confirm('已安装，请到手机桌面找「知途」'); }
+          else confirm('已取消安装');
+          return;
+        }
+        if (P.isIOS()) {
+          confirm('点浏览器底部「分享」，再选「添加到主屏幕」');
+          return;
+        }
+        // 安卓 Chrome 有时要等一会儿才触发安装能力，给一条手动路径
+        confirm('点浏览器右上角菜单，选「安装应用」或「添加到主屏幕」');
       };
     });
   });
@@ -378,8 +407,21 @@
     rDown.parentElement.dataset.lv = (downOn && f.down !== null && f.down > T.down) ? 'danger' : '';
 
     setText($('#rdTilt'), Math.round(Math.abs(f.pitch)) + ' 度');
-    setText($('#rdSpo2'), fs.spo2 ? '无数据' : Math.round(f.spo2) + '%');
-    setText($('#rdHr'), fs.spo2 ? '无数据' : Math.round(f.hr) + ' 次每分');
+    /* 血氧/心率三种状态必须分清，不能混成 0%：
+         没接血氧板   → 未接入
+         接了但没盖好 → 未采集（固件发 0）
+         有效读数     → 97% / 74 次每分 */
+    const spo2On = !f.caps || f.caps.spo2 !== false;
+    if (!spo2On) {
+      setText($('#rdSpo2'), '未接入');
+      setText($('#rdHr'), '未接入');
+    } else if (fs.spo2) {
+      setText($('#rdSpo2'), '无数据');
+      setText($('#rdHr'), '无数据');
+    } else {
+      setText($('#rdSpo2'), f.spo2 > 0 ? Math.round(f.spo2) + '%' : '未采集');
+      setText($('#rdHr'), f.hr > 0 ? Math.round(f.hr) + ' 次每分' : '未采集');
+    }
     setText($('#rdLux'), f.lux < 60 ? '很暗' : f.lux < 300 ? '较暗' : '明亮');
     setText($('#rdBat'), Math.round(f.bat) + '%');
 

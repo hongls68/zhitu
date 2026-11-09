@@ -17,7 +17,6 @@
   const btnSerial = $('#btnSerial');
   const btnWs = $('#btnWs');
   const btnBle = $('#btnBle');
-  const btnHttp = $('#btnHttp');
 
   /* ---------------- 能力探测 ---------------- */
   const caps = link.caps();
@@ -154,17 +153,6 @@
     toggle('ws', btnWs);
   };
   btnBle.onclick = () => toggle('ble', btnBle);
-  if (btnHttp) btnHttp.onclick = async () => {
-    btnHttp.textContent = '连接中…';
-    try {
-      await link.open('http', { url: 'http://10.1.88.112:8001' });
-      btnHttp.textContent = '已连接，跳转…';
-      setTimeout(() => { location.href = 'dev.html'; }, 600);
-    } catch (e) {
-      btnHttp.textContent = '连不上服务器';
-      setTimeout(() => { btnHttp.textContent = '连接服务器'; }, 2000);
-    }
-  };
 
   /* ---------------- 复制固件 ---------------- */
   const btnCopy = $('#btnCopy');

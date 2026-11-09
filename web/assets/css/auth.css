@@ -1,0 +1,292 @@
+/* ============================================================
+   知途 · 登录 / 注册页
+   沿用「白纸」系统：暖白底、细线、陶土色只用在关键动作上。
+   左侧是品牌陈述，右侧是表单卡片；窄屏折成单列。
+   ============================================================ */
+
+.auth-body{
+  background:var(--bg-0);
+  min-height:100vh;
+  min-height:100dvh;
+}
+
+/* ---------------- 骨架 ---------------- */
+.auth{
+  min-height:100vh;
+  min-height:100dvh;
+  display:grid;
+  grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+}
+
+/* ---------------- 左：品牌陈述 ---------------- */
+.auth-left{
+  position:relative;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:44px 52px 34px;
+  border-right:1px solid var(--line);
+  overflow:hidden;
+  background:var(--bg-0);
+}
+.auth-left::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(680px 420px at 12% -8%, var(--amber-glow), transparent 62%),
+    radial-gradient(520px 380px at 92% 108%, rgba(46,107,94,.10), transparent 64%);
+}
+.auth-left::after{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:
+    repeating-linear-gradient(to right, var(--line-soft) 0 1px, transparent 1px 88px),
+    repeating-linear-gradient(to bottom, var(--line-soft) 0 1px, transparent 1px 88px);
+  mask-image:radial-gradient(circle at 30% 20%, #000 30%, transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 30% 20%, #000 30%, transparent 78%);
+}
+.auth-left > *{position:relative;z-index:1;}
+
+.au-brand{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:15px;font-weight:600;letter-spacing:.06em;color:var(--tx);
+  text-decoration:none;width:fit-content;
+}
+.au-brand svg{color:var(--amber);}
+.au-brand em{
+  font-style:normal;font-weight:400;font-size:11.5px;
+  color:var(--tx-4);letter-spacing:.14em;
+}
+
+.au-hero{margin:auto 0;padding:40px 0 0;max-width:440px;}
+.au-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  margin:0 0 18px;padding:5px 11px 5px 9px;
+  font-size:11.5px;letter-spacing:.08em;color:var(--amber);
+  background:var(--amber-dim);border:1px solid rgba(180,86,46,.16);border-radius:99px;
+}
+.au-kicker i{width:5px;height:5px;border-radius:50%;background:var(--amber);}
+.au-title{
+  margin:0;font-size:44px;line-height:1.16;font-weight:520;letter-spacing:-.038em;color:var(--tx);
+}
+.au-title span{display:block;color:var(--tx-3);font-size:20px;font-weight:400;letter-spacing:-.01em;margin-top:14px;line-height:1.6;}
+.au-points{
+  margin:30px 0 0;padding:0;list-style:none;
+  display:flex;flex-direction:column;gap:12px;
+  font-size:13.5px;color:var(--tx-2);
+}
+.au-points li{display:flex;align-items:flex-start;gap:10px;}
+.au-points li::before{
+  content:'';flex:0 0 auto;width:14px;height:1.5px;margin-top:11px;
+  background:var(--amber);border-radius:2px;opacity:.75;
+}
+
+.au-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font-size:12px;color:var(--tx-4);
+}
+.au-meta a{color:var(--tx-3);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;}
+.au-meta a:hover{color:var(--tx);}
+
+/* ---------------- 右：表单 ---------------- */
+.auth-right{
+  display:flex;align-items:center;justify-content:center;
+  padding:44px 28px;
+}
+.au-card{
+  width:100%;max-width:424px;
+  background:var(--bg-1);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:30px 30px 26px;
+  box-shadow:var(--sh-2);
+}
+
+.au-tabs{
+  display:flex;gap:28px;margin-bottom:26px;
+  border-bottom:1px solid var(--line);
+}
+.au-tabs button{
+  position:relative;appearance:none;background:none;border:0;
+  padding:0 2px 13px;min-height:44px;
+  font:inherit;font-size:15px;color:var(--tx-3);cursor:pointer;
+  transition:color .18s var(--ease);
+}
+.au-tabs button:hover{color:var(--tx-2);}
+.au-tabs button[aria-selected="true"]{color:var(--tx);font-weight:600;}
+.au-tabs button[aria-selected="true"]::after{
+  content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:var(--tx);border-radius:2px;
+}
+.au-tabs button:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:4px;}
+
+.au-lead{margin:0 0 22px;font-size:13px;color:var(--tx-3);line-height:1.6;}
+
+.au-field{margin-bottom:16px;}
+.au-field > label,
+.au-field > .au-label{
+  display:block;margin-bottom:7px;
+  font-size:12.5px;font-weight:500;color:var(--tx-2);letter-spacing:.01em;
+}
+.au-input{
+  width:100%;height:50px;padding:0 14px;
+  font:inherit;font-size:15px;color:var(--tx);
+  background:#fff;border:1px solid var(--line-hard);border-radius:10px;
+  transition:border-color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.au-input::placeholder{color:var(--tx-4);font-size:14px;}
+.au-input:hover{border-color:#C9C3B8;}
+.au-input:focus{
+  outline:none;border-color:var(--amber);
+  box-shadow:0 0 0 3px var(--amber-glow);
+}
+.au-input[aria-invalid="true"]{border-color:var(--red);}
+.au-input[aria-invalid="true"]:focus{box-shadow:0 0 0 3px rgba(175,55,43,.12);}
+
+/* 密码 + 显示开关 */
+.au-pwd{position:relative;}
+.au-pwd .au-input{padding-right:56px;}
+.au-eye{
+  position:absolute;right:4px;top:3px;width:44px;height:44px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:none;border:0;border-radius:8px;cursor:pointer;
+  color:var(--tx-3);
+}
+.au-eye:hover{color:var(--tx);background:var(--bg-3);}
+.au-eye:focus-visible{outline:2px solid var(--amber);outline-offset:-3px;}
+.au-eye svg{width:18px;height:18px;}
+
+/* 强度条 */
+.au-meter{display:flex;align-items:center;gap:6px;margin-top:9px;height:14px;}
+.au-meter i{
+  display:block;flex:1;height:3px;border-radius:99px;background:var(--bg-3);
+  transition:background .2s var(--ease);
+}
+.au-meter em{
+  font-style:normal;font-size:11.5px;color:var(--tx-4);min-width:30px;text-align:right;
+  letter-spacing:.02em;
+}
+.au-meter[data-level="1"] i:nth-child(1){background:var(--red);}
+.au-meter[data-level="2"] i:nth-child(-n+2){background:var(--warn);}
+.au-meter[data-level="3"] i{background:var(--green);}
+.au-meter[data-level="1"] em{color:var(--red);}
+.au-meter[data-level="2"] em{color:var(--warn);}
+.au-meter[data-level="3"] em{color:var(--green);}
+
+/* 验证码 */
+.au-cap-row{display:flex;gap:10px;align-items:stretch;}
+.au-cap-row .au-input{flex:1 1 auto;min-width:0;letter-spacing:.24em;text-transform:uppercase;font-family:var(--mono);font-size:17px;}
+.au-cap{
+  flex:0 0 auto;padding:0;border:1px solid var(--line-hard);border-radius:10px;
+  background:#fff;cursor:pointer;overflow:hidden;line-height:0;
+  transition:border-color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.au-cap:hover{border-color:#C9C3B8;}
+.au-cap:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+.au-cap canvas{display:block;border-radius:9px;}
+
+/* 行内提示 */
+.au-err,
+.au-hint{
+  margin:6px 2px 0;font-size:12px;line-height:1.5;
+  min-height:0;
+}
+.au-err{color:var(--red);}
+.au-hint{color:var(--tx-4);}
+.au-hint.is-ok{color:var(--green);}
+
+/* 保持登录 */
+.au-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;row-gap:2px;
+  margin:4px 0 4px;
+}
+.au-note{
+  margin:0 2px 16px;font-size:11.5px;line-height:1.55;color:var(--tx-4);
+}
+.au-check{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:13px;color:var(--tx-2);cursor:pointer;min-height:44px;
+}
+.au-check input{
+  appearance:none;width:18px;height:18px;margin:0;
+  border:1px solid var(--line-hard);border-radius:5px;background:#fff;
+  display:inline-grid;place-content:center;cursor:pointer;
+  transition:border-color .15s var(--ease), background .15s var(--ease);
+}
+.au-check input:checked{background:var(--tx);border-color:var(--tx);}
+.au-check input:checked::after{
+  content:'';width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;
+  transform:rotate(-45deg) translate(1px,-1px);
+}
+.au-check input:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+.au-link{
+  background:none;border:0;padding:0;font:inherit;font-size:12.5px;
+  color:var(--tx-3);cursor:pointer;
+  min-height:44px;display:inline-flex;align-items:center;
+}
+.au-link:hover{color:var(--amber);text-decoration:underline;text-underline-offset:3px;}
+
+/* 全局消息 */
+.au-msg{
+  display:none;
+  margin:0 0 14px;padding:11px 13px;
+  font-size:12.5px;line-height:1.55;border-radius:9px;
+  border:1px solid transparent;
+}
+.au-msg.is-on{display:block;}
+.au-msg[data-tone="error"]{color:var(--red);background:var(--red-dim);border-color:rgba(175,55,43,.16);}
+.au-msg[data-tone="ok"]{color:var(--green);background:var(--green-dim);border-color:rgba(44,116,82,.16);}
+.au-msg[data-tone="info"]{color:var(--tx-2);background:var(--bg-2);border-color:var(--line);}
+
+/* 主按钮 */
+.au-submit{
+  width:100%;height:52px;border:0;border-radius:11px;
+  background:var(--amber);color:#fff;
+  font:inherit;font-size:15px;font-weight:600;letter-spacing:.02em;
+  cursor:pointer;
+  transition:background .18s var(--ease), transform .12s var(--ease), box-shadow .18s var(--ease);
+  box-shadow:0 1px 2px rgba(180,86,46,.18);
+}
+.au-submit:hover{background:var(--amber-2);}
+.au-submit:active{transform:translateY(1px);}
+.au-submit:focus-visible{outline:2px solid var(--tx);outline-offset:3px;}
+.au-submit[disabled]{opacity:.62;cursor:not-allowed;transform:none;}
+
+.au-switch{
+  margin:16px 0 0;font-size:13px;color:var(--tx-3);text-align:center;
+}
+.au-switch a{
+  color:var(--amber);text-decoration:none;font-weight:500;
+  padding:6px 2px;display:inline-block;
+}
+.au-switch a:hover{text-decoration:underline;text-underline-offset:3px;}
+
+.au-demo{
+  margin:22px 0 0;padding-top:16px;border-top:1px dashed var(--line);
+  font-size:12px;color:var(--tx-4);text-align:center;line-height:1.7;
+}
+.au-demo code{
+  font-family:var(--mono);font-size:11.5px;
+  padding:1px 6px;border-radius:5px;
+  background:var(--bg-3);color:var(--tx-2);
+}
+
+/* ---------------- 窄屏 ---------------- */
+@media (max-width:900px){
+  .auth{grid-template-columns:1fr;}
+  .auth-left{
+    border-right:0;border-bottom:1px solid var(--line);
+    padding:22px 22px 20px;
+    flex-direction:row;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .auth-left::after{display:none;}
+  .au-hero{display:none;}
+  .au-title{font-size:19px;letter-spacing:-.02em;line-height:1.4;}
+  .au-title span{display:none;}
+  .au-kicker,.au-points{display:none;}
+  .au-meta{display:none;}
+  .auth-right{padding:26px 20px 40px;align-items:flex-start;}
+  .au-card{max-width:440px;margin:0 auto;}
+}
+
+@media (max-width:420px){
+  .au-title{font-size:17px;}
+  .au-tabs{gap:22px;}
+}

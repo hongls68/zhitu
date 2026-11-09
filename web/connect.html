@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="noVfPn09VOeDXkfQszSf12">
 <meta name="theme-color" content="#F7F6F3" data-page-node-id="dk4hERRRWLsu1o8AoMXV7d">
 <title>知途 · 硬件接入向导</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/base.css" data-page-node-id="CaZVYPkxnajFVhpFgH2AVd">
 <link rel="stylesheet" href="assets/css/connect.css" data-page-node-id="2QaveMEiEmdumDv4JGzzcu">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#B4562E">
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<script src="assets/js/pwa.js"></script>
 </head>
 <body data-page-node-id="vxdLDJdbsCrrzhqSO36Rcm">
 
@@ -112,31 +111,6 @@
       <p class="cn-p-note" data-page-node-id="LqKzTUqOFNq7lEK7sEItNy">地址默认 <code data-page-node-id="8VNVY3tnu0Y0zfvFJwncLk">ws://192.168.4.1:81/</code>，可在固件里改成路由器网段。</p>
     </article>
 
-    <!-- D. 服务器 -->
-    <article class="cn-path">
-      <div class="cn-p-head">
-        <div class="cn-p-icon">
-          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.2" fill="currentColor" stroke="none"/><circle cx="8" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="8" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg>
-        </div>
-        <div class="cn-p-t">
-          <h3>服务器中转</h3>
-          <em>VPS · 演示用</em>
-        </div>
-      </div>
-      <p class="cn-p-desc">
-        ESP32 连路由器，把数据 POST 到 VPS，浏览器从服务器读。
-        数据不经过浏览器串口，评委看到的是服务器上的实时画面。
-      </p>
-      <dl class="cn-p-spec">
-        <dt>额外成本</dt><dd>¥0（复用 ESP32-CAM）</dd>
-        <dt>需要网络</dt><dd>ESP32 和浏览器都要能访问服务器</dd>
-        <dt>能拿着走</dt><dd>可以（走 WiFi）</dd>
-        <dt>延迟</dt><dd>约 1 秒</dd>
-      </dl>
-      <button class="cn-btn" id="btnHttp">连接服务器</button>
-      <p class="cn-p-note">默认地址 <code>http://10.1.88.112:8001</code>，连上后自动跳到开发者端。</p>
-    </article>
-
     <!-- C. BLE -->
     <article class="cn-path" data-off="1" data-page-node-id="VJZimzKNrCANE6utos0C7L">
       <div class="cn-p-head" data-page-node-id="f9lWRQXR9LRyo4YH27Rrbu">
@@ -185,7 +159,7 @@
           <tbody data-page-node-id="2wI58iO1j4CLH7naTGjmbX">
             <tr data-page-node-id="dhDOkEaHFHDhtlgYOvJX2j"><td data-page-node-id="lnEOVovlAS7ZiiCcaqNoEt">超声 · 前</td><td data-page-node-id="0ZBJKKM0CIDBtOCSK0hMc5">TRIG / ECHO</td><td class="pin" data-page-node-id="ATW82zfuIbMDsCIUKKwc8v">D2 / D3</td></tr>
             <tr data-page-node-id="v3u2SrAEXw289gJMbwWbCF"><td data-page-node-id="73IyA1kryBX8TAN7sJFEVg">超声 · 左</td><td data-page-node-id="JkDWFmA5EjssL5ElDX56Cx">TRIG / ECHO</td><td class="pin" data-page-node-id="zgmIzBHGn3nlVHatuzOFax">D4 / D7</td></tr>
-            <tr data-page-node-id="UWZNdBmbIdZ7XTSF2J1bD5"><td data-page-node-id="NwJqbgLARBU76FF0mXtA4I">超声 · 右（未装）</td><td data-page-node-id="nh6xaAJpFaDfllKkhOZVH3">预留，装了就发 RN=1</td><td class="pin" data-page-node-id="OmW8ScqjmrU3TDglW93Pns">D8 / D9</td></tr>
+            <tr data-page-node-id="UWZNdBmbIdZ7XTSF2J1bD5"><td data-page-node-id="NwJqbgLARBU76FF0mXtA4I">超声 · 右</td><td data-page-node-id="nh6xaAJpFaDfllKkhOZVH3">TRIG / ECHO（已装，RN=1）</td><td class="pin" data-page-node-id="OmW8ScqjmrU3TDglW93Pns">D8 / D9</td></tr>
             <tr data-page-node-id="aXBCG4letH6llCFo7w8HxS"><td data-page-node-id="G2j1fOZJ7YdVI1d685TpVC">振动马达 · 左</td><td data-page-node-id="dWEbyI3Yz4yVfSzitmcyhg">PWM</td><td class="pin" data-page-node-id="IHCbAuJrWJVTjbDePPOQAy">D5</td></tr>
             <tr data-page-node-id="oGMAZk2bWv7oJDMTIHnvOU"><td data-page-node-id="Crw7puTgwywJBAU32Bodxy">振动马达 · 右</td><td data-page-node-id="dFEkOeb1Jwpu7cub6z0Gec">只有开关，无 PWM</td><td class="pin" data-page-node-id="cVVOm01p2pZa5OeDCR45aD">D12</td></tr>
             <tr data-page-node-id="IfDQzOuJIAAcCGH7y4J7D5"><td data-page-node-id="PAxNsblwlujSETVBAsGxiJ">蜂鸣器</td><td data-page-node-id="VmAyIA4sS6Xv7mdEH6q402">数字</td><td class="pin" data-page-node-id="UUAsZgmyRh4hvk3ZDabb5k">D13</td></tr>
@@ -193,7 +167,7 @@
             <tr data-page-node-id="3EoK5V3sbPxCEJoDD9G8i7"><td data-page-node-id="Ppxo9pSZ0IYeMqUfmDUD0p">MPU6050</td><td data-page-node-id="4HsUHiI4WIsWzpF3N7GSVx">SDA / SCL</td><td class="pin" data-page-node-id="SzynxdmoYOEgvFQcjJmDFH">A4 / A5</td></tr>
             <tr data-page-node-id="FT5WIeVaPWc8aeJxwcqO12"><td data-page-node-id="AiuONZ1UYlNbY4Yqo0BHHy">光敏电阻</td><td data-page-node-id="EeEO2a9QOq0BBN1PpUX8eg">模拟</td><td class="pin" data-page-node-id="M7cRwg0vMLIsLbWs400NpM">A0</td></tr>
             <tr data-page-node-id="9YioDtlTEW8bsBP3QeXxu2"><td data-page-node-id="WZKKVsH8tue8UqiFcemcYq">电池分压</td><td data-page-node-id="0eO02yg3NSnWBgFq0yyPmF">模拟（未接）</td><td class="pin" data-page-node-id="Mh41xkrVz1EF0n96eUiZm5">A3</td></tr>
-            <tr data-page-node-id="SSoxRqTeQSNLgLlNnmxqUN"><td data-page-node-id="CEg3VkK4WNIB41Z8ZjeVM5">MAX30102</td><td data-page-node-id="sJi3D9xusJtLmACYZnusnc">软 I²C · 只读 IR 判握持</td><td class="pin" data-page-node-id="FktuAKkeovF9p0OxCqgtWB">A1 / A2</td></tr>
+            <tr data-page-node-id="SSoxRqTeQSNLgLlNnmxqUN"><td data-page-node-id="CEg3VkK4WNIB41Z8ZjeVM5">MAX30102 血氧板</td><td data-page-node-id="sJi3D9xusJtLmACYZnusnc">软 I²C · 100Hz PPG · 心率 / 血氧 / 握持</td><td class="pin" data-page-node-id="FktuAKkeovF9p0OxCqgtWB">A1 / A2</td></tr>
             <tr data-page-node-id="hGnJ7tne15ELe1BdYr3mQP"><td data-page-node-id="5BJEDeFcVpd0BkiHVPfJ9X">DFPlayer / ESP32</td><td data-page-node-id="h7nuZ0P8NwqINKyDpXJNK4">无空闲脚，暂不接</td><td class="pin" data-page-node-id="E6lmbh9KLidzoFeEEw2yJl">—</td></tr>
           </tbody>
         </table>
@@ -363,7 +337,7 @@
           <td data-page-node-id="RhGUUalFGtXaB907iffHW9">把页面放到手机上</td>
           <td data-page-node-id="lBQHK877VUoRooIbgWUHtF">
             手机浏览器打不开电脑上的 <code data-page-node-id="CnnDSfJE1YlDgsAIIiKlI5">file://</code>。两种办法：
-            <br data-page-node-id="vglHAqPcDYPKIdPvY22y5N">① 同一 WiFi 下，在 <code data-page-node-id="70UEZS9JcfBi2xWzp6WfR4">zhitu/</code> 目录执行 <code data-page-node-id="ttcThbSfAQCiwnJVgCeFCs">python -m http.server 8000</code>，
+            <br data-page-node-id="vglHAqPcDYPKIdPvY22y5N">① 同一 WiFi 下，在 <code data-page-node-id="70UEZS9JcfBi2xWzp6WfR4">web/</code> 目录执行 <code data-page-node-id="ttcThbSfAQCiwnJVgCeFCs">python -m http.server 8000</code>，
             手机访问 <code data-page-node-id="4OFBovzud3wXym6UXI5jrC">http://电脑局域网IP:8000/user.html</code>；
             <br data-page-node-id="abEVsHB2xtgleoLDGc5IqF">② 直接发布成在线链接，扫二维码打开。
           </td>
@@ -415,5 +389,6 @@
 <script src="assets/js/ble.js"></script>
 <script src="assets/js/link.js"></script>
 <script src="assets/js/connect.js"></script>
+<script src="assets/js/pwa.js"></script>
 </body>
 </html>

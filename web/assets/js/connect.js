@@ -143,8 +143,10 @@
   btnSerial.onclick = () => toggle('serial', btnSerial);
   btnWs.onclick = () => {
     if (!btnWs.dataset.armed) {
-      // 第一次点先要地址
-      const url = prompt('ESP32 的 WebSocket 地址', link.lastWsUrl());
+      // 地址优先取「接入配置」面板保存的值（store 的 link.ws），
+      // 面板不存在时才退回弹窗，避免用户填两遍。
+      const cfg = $('#cfgWs');
+      const url = (cfg && cfg.value.trim()) || link.lastWsUrl();
       if (!url) return;
       btnWs.dataset.armed = '1';
       link.open('ws', { url }).catch(e => pushLine('ERR   ' + e.message, 'sys'));
@@ -152,6 +154,9 @@
     }
     toggle('ws', btnWs);
   };
+
+  // 配置面板改了地址 → 允许下一次点击重新用新地址连接
+  ZT.bus.on('link:config', () => { delete btnWs.dataset.armed; });
   btnBle.onclick = () => toggle('ble', btnBle);
 
   /* ---------------- 复制固件 ---------------- */

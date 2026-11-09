@@ -1,0 +1,13 @@
+# 知途 · Python 后端依赖
+# 安装：pip install -r requirements.txt
+# 启动：cd server && python main.py
+
+fastapi>=0.104
+uvicorn[standard]>=0.24
+pydantic>=2.0
+
+# 说明：
+# - server/main.py 用标准库 sqlite3 存历史数据，不需要额外数据库驱动
+# - YOLOv8n 推理不是本站必需路径（摄像头识别可走 /see 的简化逻辑）。
+#   如果要在服务器上真跑 YOLO，另行安装 ultralytics 和 opencv-python，
+#   这里不列，避免答辩电脑上装不动。

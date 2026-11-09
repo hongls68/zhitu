@@ -18,11 +18,12 @@
 #include <HTTPClient.h>
 #include <WiFiClientSecure.h>
 
-// ==================== 要改这三行 ====================
-const char* WIFI_SSID  = "YOUR_WIFI_SSID";
-const char* WIFI_PASS  = "YOUR_WIFI_PASS";
-const char* SERVER_URL = "https://affects-found-developing-blacks.trycloudflare.com/telemetry";
-// ==================================================
+// 配置集中在 code/config.h，改完运行 python tools/sync_config.py
+#include "config.h"
+
+const char* WIFI_SSID  = ZT_WIFI_SSID;
+const char* WIFI_PASS  = ZT_WIFI_PASS;
+const char* SERVER_URL = ZT_TELEMETRY_URL;
 
 #define PIN_UNO_RX   13      // 接 Uno 的 D11（经分压）
 #define PIN_UNO_TX   14      // 接 Uno 的 A3

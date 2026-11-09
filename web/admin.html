@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F6F3">
+<title>知途 · 数据后台</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/extras.css">
+</head>
+<body class="xp-body">
+<div class="xp-wrap">
+
+  <div class="xp-top">
+    <a class="xp-brand" href="index.html">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <path d="M11 3.5a1.6 1.6 0 1 1 3.2 0v1.2h.8A1.6 1.6 0 0 1 16.6 6.3v1.2H9.4V6.3A1.6 1.6 0 0 1 11 4.7z"/>
+      </svg>知途 · 数据后台
+    </a>
+    <span class="sp"></span>
+    <span class="xp-who" id="who">—</span>
+    <a class="xp-link" href="live.html">实时大屏</a>
+    <a class="xp-link" href="dev.html">开发者端</a>
+    <a class="xp-link" href="logout.html">退出</a>
+    <a class="xp-link" href="index.html">← 首页</a>
+  </div>
+
+  <h1 class="xp-h1">设备数据后台</h1>
+  <p class="xp-sub">统计卡、历史曲线与原始帧记录。数据来自本机模拟引擎或已接入的设备，账号为浏览器本地账号。</p>
+
+  <div class="xp-ctl">
+    <label for="range">时间范围</label>
+    <select class="xp-sel" id="range">
+      <option value="60">最近 60 帧</option>
+      <option value="180" selected>最近 180 帧</option>
+      <option value="600">最近 600 帧</option>
+    </select>
+    <button class="xp-btn primary" id="refresh" type="button">刷新</button>
+    <button class="xp-btn" id="export" type="button">导出 CSV</button>
+    <span class="xp-who" id="info">—</span>
+  </div>
+
+  <div class="xp-grid" style="margin-bottom:20px">
+    <div class="xp-card xp-stat"><div class="k">累计帧数</div><div class="v" id="sTotal">—</div></div>
+    <div class="xp-card xp-stat"><div class="k">平均帧率</div><div class="v" id="sFps">—<small>fps</small></div></div>
+    <div class="xp-card xp-stat"><div class="k">近距告警</div><div class="v warn" id="sNear">—</div></div>
+    <div class="xp-card xp-stat"><div class="k">台阶/坑洞</div><div class="v warn" id="sStep">—</div></div>
+    <div class="xp-card xp-stat"><div class="k">本地账号数</div><div class="v" id="sUsers">—</div></div>
+    <div class="xp-card xp-stat"><div class="k">当前状态</div><div class="v ok" id="sState">—</div></div>
+  </div>
+
+  <div class="xp-card" style="margin-bottom:20px">
+    <h2>前方距离走势（cm）</h2>
+    <canvas id="cFront" width="1000" height="180" aria-label="前方距离历史曲线"
+            style="width:100%;height:180px;display:block"></canvas>
+    <p class="xp-note">曲线用 <code>ZT.charts.Stream</code> 绘制；浅色区为预警阈值（75cm）以下。</p>
+  </div>
+
+  <div class="xp-scroll">
+    <table class="xp-table">
+      <thead><tr>
+        <th>时间</th><th>来源</th><th>前方 cm</th><th>左侧 cm</th><th>右侧 cm</th>
+        <th>朝下 cm</th><th>状态</th><th>AI 识别</th><th>电量</th>
+      </tr></thead>
+      <tbody id="rows"><tr><td colspan="9" style="text-align:center;padding:26px;color:var(--tx-3)">正在加载…</td></tr></tbody>
+    </table>
+  </div>
+
+  <p class="xp-note" style="margin-top:18px">
+    说明：本页是纯前端实现，历史帧来自 <code>core.js</code> 的内存缓冲区，刷新页面会清空。
+    需要长期持久化时可接 <code>server/main.py</code> 的 <code>/history</code> 与 <code>/export.csv</code>。
+  </p>
+</div>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/sos.js"></script>
+<script src="assets/js/extras.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ZT = window.ZT, Sim = ZT.Sim, store = ZT.store;
+  var $ = function (s) { return document.querySelector(s); };
+
+  // 登录拦截：与三端页面保持一致
+  if (window.ZTAuth) {
+    var s = ZTAuth.current();
+    if (!s) { location.replace('login.html?next=admin.html'); return; }
+    $('#who').textContent = '当前账号：' + s.u;
+  }
+
+  var stream = null;
+  if (ZT.charts && ZT.charts.Stream) {
+    // charts.js 的 Stream 用 series[].key 从帧里取值，帧字段是 front
+    stream = new ZT.charts.Stream($('#cFront'), {
+      series: [{ key: 'front', color: '#B4562E', label: '前方距离' }],
+      min: 0, max: 250, unit: 'cm', points: 180
+    });
+  }
+
+  function fmtTime(ts) {
+    var d = new Date(ts);
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2);
+  }
+
+  function stateName(s) {
+    return ({ safe: '安全', warn: '提醒', danger: '危险', night: '夜间', fall: '跌倒' })[s] || s || '—';
+  }
+
+  function aiName(f) {
+    var map = { wall: '墙体', person: '行人', stair: '台阶', door: '门/通道' };
+    if (!f.ai) return '—';
+    var k = f.aiTop || Object.keys(f.ai).sort(function (a, b) { return f.ai[b] - f.ai[a]; })[0];
+    return (map[k] || k) + ' ' + Math.round((f.ai[k] || 0) * 100) + '%';
+  }
+
+  function render() {
+    var n = parseInt($('#range').value, 10) || 180;
+    var all = Sim.history(0) || [];
+    var rows = all.slice(-n);
+    if (!rows.length) rows = [Sim.snapshot()];
+
+    var near = 0, step = 0, fps = 0;
+    rows.forEach(function (f) {
+      if (f.front != null && f.front < 40) near++;
+      if (f.down != null && f.thr && typeof f.thr.down === 'number' && f.down > f.thr.down) step++;
+      fps += f.fps || 0;
+    });
+
+    $('#sTotal').textContent = all.length;
+    $('#sFps').innerHTML = (rows.length ? (fps / rows.length).toFixed(1) : '0.0') + '<small>fps</small>';
+    $('#sNear').textContent = near;
+    $('#sStep').textContent = step;
+    $('#sUsers').textContent = window.ZTAuth ? ZTAuth.usersCount() : '—';
+    $('#sState').textContent = stateName(Sim.snapshot().state);
+    $('#sState').className = 'v ' + (Sim.snapshot().state === 'danger' ? 'danger' : 'ok');
+    $('#info').textContent = '显示 ' + rows.length + ' / ' + all.length + ' 帧 · ' + fmtTime(Date.now());
+
+    var tb = $('#rows');
+    tb.innerHTML = rows.slice().reverse().slice(0, 200).map(function (f) {
+      return '<tr>' +
+        '<td>' + fmtTime(f.ts) + '</td>' +
+        '<td>' + (f.src === 'live' ? '设备' : '模拟') + '</td>' +
+        '<td>' + (f.front == null ? '—' : Math.round(f.front)) + '</td>' +
+        '<td>' + (f.left == null ? '—' : Math.round(f.left)) + '</td>' +
+        '<td>' + (f.right == null ? '—' : Math.round(f.right)) + '</td>' +
+        '<td>' + (f.down == null ? '—' : Math.round(f.down)) + '</td>' +
+        '<td>' + stateName(f.state) + '</td>' +
+        '<td>' + aiName(f) + '</td>' +
+        '<td>' + (f.bat == null ? '—' : Math.round(f.bat) + '%') + '</td>' +
+        '</tr>';
+    }).join('');
+
+    if (!stream) {
+      // charts.js 不可用时的极简降级：画一条折线，不让页面报错
+      var c = $('#cFront'), ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = '#B4562E'; ctx.lineWidth = 2; ctx.beginPath();
+      rows.forEach(function (f, i) {
+        var x = i / Math.max(1, rows.length - 1) * c.width;
+        var y = c.height - Math.min(1, (f.front || 0) / 250) * c.height;
+        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      });
+      ctx.stroke();
+    }
+  }
+
+  function exportCSV() {
+    var n = parseInt($('#range').value, 10) || 180;
+    var rows = (Sim.history(0) || []).slice(-n);
+    var head = ['时间', '来源', '前方cm', '左侧cm', '右侧cm', '朝下cm', '状态', 'AI识别', '光照', '电量', '心率'];
+    var lines = [head.join(',')];
+    rows.forEach(function (f) {
+      lines.push([
+        new Date(f.ts).toISOString(), f.src, f.front, f.left, f.right, f.down,
+        stateName(f.state), aiName(f), f.lux, f.bat, f.hr
+      ].map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','));
+    });
+    var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'zhitu-history-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    $('#info').textContent = '已导出 ' + rows.length + ' 行 CSV';
+  }
+
+  $('#refresh').addEventListener('click', render);
+  $('#range').addEventListener('change', render);
+  $('#export').addEventListener('click', exportCSV);
+  Sim.warmup(180);
+  Sim.start();
+  render();
+  // 用已有历史帧把曲线填满，避免刚进页面时左侧一大片空白
+  if (stream) {
+    var seed = (Sim.history(0) || []).slice(-180);
+    seed.forEach(function (f) { stream.push(f); });
+  }
+  setInterval(render, 3000);
+  Sim.onFrame(function (f) { if (stream) stream.push(f); });
+})();
+</script>
+</body>
+</html>

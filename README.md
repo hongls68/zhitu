@@ -164,6 +164,19 @@ node deploy/server.js                              # 静态站，默认 8080，�
 DEVICE_TOKEN=你的口令 node server/relay.js          # 静态站 + WebSocket 数据中转
 ```
 
+**演示账号**：`demo` / `Zhitu2026`（`login.html` 底部有写，`login.html?acc=demo` 会自动填好）。
+
+**改 WiFi 或服务器地址**：只改 `code/config.h`，然后跑 `python tools/sync_config.py` 同步到各固件目录，重新烧录即可。
+Cloudflare Tunnel 重启会换域名，演示前务必确认这一项。
+
+**安卓 APP 构建**：
+```bash
+python android/build_apk.py        # 需 Android SDK；debug.keystore 会自动生成
+```
+产出的 APK 在 `android/build/`。`local.properties` 与 `debug.keystore` 已加入 `.gitignore`，不要提交。
+
+**网站交接**：见 [`docs/交接单.md`](docs/交接单.md)（服务器、账号、数据链路、公网地址、答辩自查清单）。
+
 ---
 
 ## 硬件
@@ -245,19 +258,22 @@ DEVICE_TOKEN=你的口令 node server/relay.js          # 静态站 + WebSocket 
 ```
 知途/
 ├── code/
+│   ├── config.h            ← WiFi / 上报地址唯一真源，改这里
 │   ├── guide_cane_v9/      ← 主固件，烧这个
 │   ├── zhitu_uploader/     ← ESP32 上传到服务器（演示用）
 │   ├── zhitu_bridge_ws/    ← ESP32 热点桥（局域网备用）
 │   ├── cam_uploader/       ← 摄像头拍照识别
-│   └── guide_cane_s3/      ← ESP32-S3 版
-├── web/                    三端网页 + PWA + APK（2026-11 换为纯前端账号版）
+│   ├── guide_cane_s3/      ← ESP32-S3 版
+│   ├── i2c_scan/           ← I2C 扫描（MPU6050 排查用）
+│   └── test_*/             ← 单模块测试程序
+├── web/                    网页 + PWA + APK（2026-11 换为纯前端账号版）
 ├── server/
 │   ├── main.py             FastAPI + SQLite + YOLOv8n
 │   └── relay.js            静态站 + WebSocket 中转（零依赖 Node）
 ├── android/                安卓 APP 原生源码
 ├── deploy/                 nginx / HTTPS 一键部署脚本
-├── docs/                   文档（编号 00–09，按用途分组）
-├── tools/                  调试脚本（读串口、测抖动、生成 PPT）
+├── docs/                   文档（编号 00–43，按用途分组）
+├── tools/                  调试脚本、PPT 生成、配置同步
 ├── assets/                 产品图
 └── archive/                归档：旧固件、测试程序
 ```

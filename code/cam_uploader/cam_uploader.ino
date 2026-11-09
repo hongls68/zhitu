@@ -18,10 +18,12 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 
-// ==================== 要改这里 ====================
-const char* WIFI_SSID = "你的WiFi名称";
-const char* WIFI_PASS = "你的WiFi密码";
-const char* SERVER_URL = "http://10.1.88.112:8001/see";
+// 配置集中在 code/config.h，改完运行 python tools/sync_config.py
+#include "config.h"
+
+const char* WIFI_SSID  = ZT_WIFI_SSID;
+const char* WIFI_PASS  = ZT_WIFI_PASS;
+const char* SERVER_URL = ZT_VISION_URL;
 
 #define DBG 0          // 1 = 打印日志（会干扰 Uno，调试时才开）
 #define SEND_INTERVAL 1500   // 每隔多久拍一次（毫秒）

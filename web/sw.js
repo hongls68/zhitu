@@ -2,7 +2,7 @@
    只在 https / localhost 下注册，file:// 双击打开不生效，也不影响正常使用 */
 'use strict';
 
-const VERSION = 'zhitu-v14';
+const VERSION = 'zhitu-v15';
 const SHELL = [
   './',
   'index.html',
@@ -11,6 +11,10 @@ const SHELL = [
   'dev.html',
   'connect.html',
   'login.html',
+  'register.html',
+  'logout.html',
+  'admin.html',
+  'live.html',
   'manifest.webmanifest',
   'assets/css/base.css',
   'assets/css/landing.css',
@@ -19,7 +23,10 @@ const SHELL = [
   'assets/css/dev.css',
   'assets/css/connect.css',
   'assets/css/auth.css',
+  'assets/css/extras.css',
   'assets/js/auth.js',
+  'assets/js/sos.js',
+  'assets/js/extras.js',
   'assets/js/fx.js',
   'assets/js/login.js',
   'assets/js/a11y.js',

@@ -37,3 +37,6 @@ deploy/*.idsig
 deploy/*.zip
 _*.png
 _*.html
+
+# 本地运行配置（可含口令）
+.env

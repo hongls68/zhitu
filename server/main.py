@@ -307,7 +307,12 @@ def pw_hash(pw: str) -> str:
 
 @app.post("/register")
 async def register(request: Request):
-    """注册：账号 + 密码 + 用户名 + 角色"""
+    """注册：账号 + 密码 + 用户名 + 角色
+
+    历史接口：2026-11 网页换成纯前端账号（web/assets/js/auth.js 存 localStorage）
+    后，网页已不再调用本接口，accounts 表也不再由网页写入。
+    保留是为了兼容旧客户端和已有的 SQLite 数据；删掉不影响网页运行。
+    """
     try:
         body = await request.json()
     except Exception:
@@ -343,7 +348,7 @@ async def register(request: Request):
 
 @app.post("/login")
 async def login(request: Request):
-    """登录：账号 + 密码"""
+    """登录：账号 + 密码（历史接口，网页已改用纯前端 auth.js，见 /register 注释）"""
     try:
         body = await request.json()
     except Exception:

@@ -10,7 +10,7 @@
 # 前提：
 #   1. 域名已经解析到这台服务器的公网 IP（A 记录）
 #   2. 80 和 443 端口在安全组里放行
-#   3. zhitu-site.zip 和本脚本放在同一个目录
+#   3. 从仓库跑：脚本会自动读同级的 ../web/；也可把 zhitu-site.zip 放同目录
 #
 set -euo pipefail
 
@@ -56,7 +56,10 @@ fi
 
 echo "==> 2/6 放置站点文件到 $SITE_DIR"
 mkdir -p "$SITE_DIR"
-if [ -f "$SCRIPT_DIR/zhitu-site.zip" ]; then
+# 优先读仓库里的 web/（zip 是打包产物，已加入 .gitignore，不作为唯一来源）
+if [ -f "$SCRIPT_DIR/../web/index.html" ]; then
+  cp -r "$SCRIPT_DIR/../web/." "$SITE_DIR/"
+elif [ -f "$SCRIPT_DIR/zhitu-site.zip" ]; then
   TMP=$(mktemp -d)
   unzip -q "$SCRIPT_DIR/zhitu-site.zip" -d "$TMP"
   # zip 里多一层 zhitu-site/
@@ -72,8 +75,8 @@ elif [ -f "$SCRIPT_DIR/../index.html" ]; then
   # 本脚本在解压后的 deploy/ 里，站点在上一层
   cp -r "$SCRIPT_DIR/../." "$SITE_DIR/"
 else
-  echo "!! 没找到 zhitu-site.zip，也没找到 index.html"
-  echo "   请把 zip 和本脚本放同一目录，或先手动上传站点文件到 $SITE_DIR"
+  echo "!! 没找到 ../web/index.html，也没找到 zhitu-site.zip 或 index.html"
+  echo "   请把整个仓库（含 web/ 目录）和本脚本一起上传，或手动上传站点文件到 $SITE_DIR"
   exit 1
 fi
 

@@ -9,6 +9,7 @@
 <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/base.css" data-page-node-id="CaZVYPkxnajFVhpFgH2AVd">
+<link rel="stylesheet" href="assets/css/extras.css">
 <link rel="stylesheet" href="assets/css/connect.css" data-page-node-id="2QaveMEiEmdumDv4JGzzcu">
 </head>
 <body data-page-node-id="vxdLDJdbsCrrzhqSO36Rcm">
@@ -51,6 +52,35 @@
         <h4 data-page-node-id="NHWV3NgnuRMeFxjqCCL0WI">点下面的按钮</h4>
         <p data-page-node-id="mxUzwp8Jpf2AhLKWCakIyj">浏览器直接连硬件，不装驱动、不装 APP、不上云。数据只在你本机流通。</p>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= 接入配置（不用改代码） ================= -->
+  <section class="cfg-panel" id="cfgHost" aria-labelledby="cfgTitle">
+    <h2 id="cfgTitle">接入配置 · 不用改代码</h2>
+    <p class="xp-note">地址和数据来源都存在本机浏览器，刷新后仍然生效。没有硬件时选「模拟数据源」，各页面数字会自己跑，可直接演示。</p>
+
+    <div class="cfg-row">
+      <label for="cfgMode">数据来源</label>
+      <select class="xp-sel" id="cfgMode">
+        <option value="sim">模拟数据源（推荐，无需硬件）</option>
+        <option value="ws">WiFi WebSocket（设备热点）</option>
+        <option value="serial">USB 串口 / 蓝牙</option>
+      </select>
+    </div>
+
+    <div class="cfg-row">
+      <label for="cfgWs">WS 地址</label>
+      <input class="xp-input" id="cfgWs" type="text" spellcheck="false" autocomplete="off"
+             placeholder="ws://192.168.4.1:81/" aria-describedby="cfgStatus">
+      <button class="xp-btn primary" id="cfgSave" type="button">保存</button>
+    </div>
+    <p class="cfg-status" id="cfgStatus">点「连接 WiFi 设备」时会用这里填的地址。</p>
+
+    <div class="cfg-presets">
+      <button type="button" data-url="ws://192.168.4.1:81/">设备热点（默认）</button>
+      <button type="button" data-url="ws://localhost:8081/ws">本机 relay.js</button>
+      <button type="button" data-url="ws://10.1.88.112:81/">校园网固定 IP</button>
     </div>
   </section>
 
@@ -162,7 +192,7 @@
             <tr data-page-node-id="UWZNdBmbIdZ7XTSF2J1bD5"><td data-page-node-id="NwJqbgLARBU76FF0mXtA4I">超声 · 右</td><td data-page-node-id="nh6xaAJpFaDfllKkhOZVH3">TRIG / ECHO（已装，RN=1）</td><td class="pin" data-page-node-id="OmW8ScqjmrU3TDglW93Pns">D8 / D9</td></tr>
             <tr data-page-node-id="aXBCG4letH6llCFo7w8HxS"><td data-page-node-id="G2j1fOZJ7YdVI1d685TpVC">振动马达 · 左</td><td data-page-node-id="dWEbyI3Yz4yVfSzitmcyhg">PWM</td><td class="pin" data-page-node-id="IHCbAuJrWJVTjbDePPOQAy">D5</td></tr>
             <tr data-page-node-id="oGMAZk2bWv7oJDMTIHnvOU"><td data-page-node-id="Crw7puTgwywJBAU32Bodxy">振动马达 · 右</td><td data-page-node-id="dFEkOeb1Jwpu7cub6z0Gec">只有开关，无 PWM</td><td class="pin" data-page-node-id="cVVOm01p2pZa5OeDCR45aD">D12</td></tr>
-            <tr data-page-node-id="IfDQzOuJIAAcCGH7y4J7D5"><td data-page-node-id="PAxNsblwlujSETVBAsGxiJ">蜂鸣器</td><td data-page-node-id="VmAyIA4sS6Xv7mdEH6q402">数字</td><td class="pin" data-page-node-id="UUAsZgmyRh4hvk3ZDabb5k">D13</td></tr>
+            <tr data-page-node-id="IfDQzOuJIAAcCGH7y4J7D5"><td data-page-node-id="PAxNsblwlujSETVBAsGxiJ">蜂鸣器</td><td data-page-node-id="VmAyIA4sS6Xv7mdEH6q402">数字</td><td class="pin" data-page-node-id="UUAsZgmyRh4hvk3ZDabb5k">D9</td></tr>
             <tr data-page-node-id="ILEUrrB699IUqovOHN9vmR"><td data-page-node-id="yMgrMZdAwpkB6DMu4Y7Utx">RGB 灯</td><td data-page-node-id="qQc6TVyHvXL8GJND9moGBC">红 / 绿 / 蓝</td><td class="pin" data-page-node-id="7xjVcjsaFCdKAi40RB3L9U">D6 / D10 / D11</td></tr>
             <tr data-page-node-id="3EoK5V3sbPxCEJoDD9G8i7"><td data-page-node-id="Ppxo9pSZ0IYeMqUfmDUD0p">MPU6050</td><td data-page-node-id="4HsUHiI4WIsWzpF3N7GSVx">SDA / SCL</td><td class="pin" data-page-node-id="SzynxdmoYOEgvFQcjJmDFH">A4 / A5</td></tr>
             <tr data-page-node-id="FT5WIeVaPWc8aeJxwcqO12"><td data-page-node-id="AiuONZ1UYlNbY4Yqo0BHHy">光敏电阻</td><td data-page-node-id="EeEO2a9QOq0BBN1PpUX8eg">模拟</td><td class="pin" data-page-node-id="M7cRwg0vMLIsLbWs400NpM">A0</td></tr>
@@ -389,6 +419,7 @@
 <script src="assets/js/ble.js"></script>
 <script src="assets/js/link.js"></script>
 <script src="assets/js/connect.js"></script>
+<script src="assets/js/extras.js"></script>
 <script src="assets/js/pwa.js"></script>
 </body>
 </html>

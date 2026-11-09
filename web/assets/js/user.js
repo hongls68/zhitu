@@ -549,6 +549,8 @@
     confirm('求助已发送，十秒内可取消');
     audit.append('紧急求助', 'SOS', '已通知 2 位紧急联系人 · 附带位置');
     store.set('stat.sos', store.get('stat.sos', 0) + 1);
+    // 家属联动：广播给同浏览器的家属端标签页（见 sos.js）
+    if (window.ZTSOS) ZTSOS.fire({ place: '望江路 · 人行道', note: '使用者手动发起紧急求助' });
 
     clearTimeout(sosTimer);
     sosTimer = setTimeout(() => {
@@ -556,6 +558,7 @@
       sosUndo.hidden = true;
       AX.sayNow('求助已生效，联系人正在赶来');
       audit.append('求助生效', 'SOS', '10 秒撤销期结束');
+      if (window.ZTSOS) ZTSOS.fire({ place: '望江路 · 人行道', note: '10 秒撤销期结束，求助正式生效' });
     }, 10000);
   }
 
@@ -567,6 +570,7 @@
     sosUndo.hidden = true;
     confirm('已取消求助，联系人会收到取消通知');
     audit.append('求助取消', 'SOS', '用户在 10 秒内撤销');
+    if (window.ZTSOS) ZTSOS.cancel('使用者在 10 秒内撤销了求助');
     buzz(20);
     // 撤销后把焦点还给求助按钮，否则读屏用户会掉回页面顶部
     sosBtn.focus({ preventScroll: true });

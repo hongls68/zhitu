@@ -16,7 +16,9 @@
 #ifndef ZHITU_CONFIG_H
 #define ZHITU_CONFIG_H
 
-/* ---------- WiFi（手机热点或校园网，仅 2.4GHz）---------- */
+/* ---------- WiFi（与服务器同网，仅 2.4GHz）----------
+   2026-11-10 改用现场 WiFi，让 ESP32 与 192.168.1.100 服务器互通。
+   原来的手机热点 YOUR_WIFI_SSID 是独立 NAT 网段，访问不到服务器。 */
 #define ZT_WIFI_SSID "YOUR_WIFI_SSID"
 #define ZT_WIFI_PASS "YOUR_WIFI_PASS"
 

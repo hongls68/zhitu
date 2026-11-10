@@ -62,7 +62,18 @@
 <div class="container">
   <h1>🔌 知途AI引路杖 - 完整接线图</h1>
   <p class="subtitle">电池盒 5V 输出版：MAX30102 用 A1/A2（独立软件 I2C）</p>
-  
+
+  <div style="background:#fff3cd; border:2px solid #e74c3c; border-radius:10px; padding:16px 20px; margin:18px 0 24px; line-height:1.9;">
+    <strong style="color:#c0392b; font-size:17px;">⚠️ 本图的 SVG 示意与引脚标注是 v8 旧版，请勿照图插线</strong>
+    <p style="margin:10px 0 0;">2026-10-29 重新接过线。下方「完整引脚分配表」与各元件详情已更新为当前值，
+    <strong>但上方 SVG 里的引脚数字、连线落点、左右马达说明仍是旧版，只看表格和详情卡片即可。</strong></p>
+    <p style="margin:8px 0 0;">当前三路超声波（Trig / Echo）：<strong>前 D3/D2、左 D7/D5、右 D10/D6</strong>；
+    蜂鸣器 <strong>D9</strong>；马达 <strong>D13(右) / D4(左)</strong>，两马达同步驱动、不分左右；
+    RGB <strong>D11/D12/D8</strong>。三路全装，<code>HAS_RIGHT 1</code>。</p>
+    <p style="margin:8px 0 0;">唯一准绳：<code>code/guide_cane_v9/guide_cane_v9.ino</code> 的 <code>#define</code>
+    与 <code>docs/08_接线表.md</code>「十、当前接线」。摄像头 ESP32-CAM 独立供电、<strong>不接 Uno</strong>。</p>
+  </div>
+
   <div class="power-flow">
     <h4>⚡ 供电方案（不需要降压模块）</h4>
     <p style="font-size: 16px; padding: 10px; background: white; border-radius: 5px; margin: 10px 0;">
@@ -201,14 +212,14 @@
       <g id="motor1" class="component" data-info="motor1">
         <circle cx="340" cy="310" r="30" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
         <text x="340" y="305" text-anchor="middle" fill="white" font-size="9" font-weight="bold">左马达</text>
-        <text x="340" y="320" text-anchor="middle" fill="white" font-size="9" font-weight="bold">D12</text>
+        <text x="340" y="320" text-anchor="middle" fill="white" font-size="9" font-weight="bold">D4</text>
       </g>
       
       <!-- 振动马达 2 -->
       <g id="motor2" class="component" data-info="motor2">
         <circle cx="340" cy="430" r="30" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
         <text x="340" y="425" text-anchor="middle" fill="white" font-size="9" font-weight="bold">右马达</text>
-        <text x="340" y="440" text-anchor="middle" fill="white" font-size="9" font-weight="bold">D5</text>
+        <text x="340" y="440" text-anchor="middle" fill="white" font-size="9" font-weight="bold">D13</text>
       </g>
       
       <!-- RGB LED -->
@@ -246,7 +257,7 @@
       <g id="max30102" class="component" data-info="max30102">
         <rect x="850" y="400" width="100" height="80" rx="8" fill="#d35400" stroke="#c0392b" stroke-width="2"/>
         <text x="900" y="430" text-anchor="middle" fill="white" font-size="10" font-weight="bold">MAX30102</text>
-        <text x="900" y="445" text-anchor="middle" fill="#ffe0d0" font-size="8">心率血氧</text>
+        <text x="900" y="445" text-anchor="middle" fill="#ffe0d0" font-size="8">握持检测</text>
         <text x="900" y="465" text-anchor="middle" fill="#fff" font-size="7">VCC GND SCL SDA</text>
       </g>
       
@@ -365,23 +376,23 @@
     <table>
       <tr><th>引脚</th><th>模块</th><th>功能</th><th>备注</th></tr>
       <tr><td>Vin</td><td>电池盒 5V</td><td>5V电源输入</td><td>电池盒自带5V输出</td></tr>
-      <tr><td>D2</td><td>前方超声波</td><td>Trig触发</td><td>—</td></tr>
-      <tr><td>D3</td><td>前方超声波</td><td>Echo回波</td><td>—</td></tr>
-      <tr><td>D4</td><td>左侧超声波</td><td>Trig触发</td><td>—</td></tr>
-      <tr><td>D5</td><td>右侧振动马达</td><td>开关控制</td><td>PWM 可用，当前只用开关</td></tr>
-      <tr><td>D6</td><td>RGB LED</td><td>红色通道</td><td>PWM</td></tr>
-      <tr><td>D7</td><td>左侧超声波</td><td>Echo回波</td><td>—</td></tr>
-      <tr><td>D8</td><td>右侧超声波</td><td>Trig触发</td><td>—</td></tr>
-      <tr><td>D9</td><td>右侧超声波</td><td>Echo回波</td><td>蜂鸣器已挪到 D13</td></tr>
-      <tr><td>D10</td><td>RGB LED</td><td>绿色通道</td><td>PWM</td></tr>
-      <tr><td>D11</td><td>软串口 TX</td><td>摄像头回传占位，<strong>不接线</strong></td><td>RGB 蓝色停用</td></tr>
-      <tr><td>D12</td><td>左侧振动马达</td><td>开关控制</td><td>非 PWM，只能开关</td></tr>
-      <tr><td>D13</td><td>蜂鸣器</td><td>报警控制</td><td>HIGH响</td></tr>
+      <tr><td>D2</td><td>前方超声波</td><td>Echo回波</td><td>与 D3 成对，别接反</td></tr>
+      <tr><td>D3</td><td>前方超声波</td><td>Trig触发</td><td>与 D2 成对，别接反</td></tr>
+      <tr><td>D4</td><td>左马达</td><td>开关控制</td><td>与 D13 同步驱动</td></tr>
+      <tr><td>D5</td><td>左侧超声波</td><td>Echo回波</td><td>与 D7 成对</td></tr>
+      <tr><td>D6</td><td>右侧超声波</td><td>Echo回波</td><td>与 D10 成对；RGB 蓝不可用此脚</td></tr>
+      <tr><td>D7</td><td>左侧超声波</td><td>Trig触发</td><td>与 D5 成对</td></tr>
+      <tr><td>D8</td><td>RGB LED</td><td>蓝色通道</td><td>模块蓝色可不接</td></tr>
+      <tr><td>D9</td><td>蜂鸣器</td><td>报警控制</td><td>HIGH 响</td></tr>
+      <tr><td>D10</td><td>右侧超声波</td><td>Trig触发</td><td>与 D6 成对；HAS_RIGHT=1 时必须装</td></tr>
+      <tr><td>D11</td><td>RGB LED</td><td>红色通道</td><td>共阳模块，低电平亮</td></tr>
+      <tr><td>D12</td><td>RGB LED</td><td>绿色通道</td><td>共阳模块，高电平亮</td></tr>
+      <tr><td>D13</td><td>右马达</td><td>开关控制</td><td>与 D4 同步驱动</td></tr>
       <tr><td>A0</td><td>光敏电阻</td><td>光线检测</td><td>模拟输入</td></tr><tr><td>A4</td><td>MPU6050</td><td>SDA数据线</td><td>硬件I2C</td></tr><tr><td>A5</td><td>MPU6050</td><td>SCL时钟线</td><td>硬件I2C</td></tr>
       <tr><td>A1</td><td>MAX30102</td><td>SDA数据线</td><td>软件I2C（不共用）</td></tr>
       <tr><td>A2</td><td>MAX30102</td><td>SCL时钟线</td><td>软件I2C（不共用）</td></tr>
-      <tr><td>A3</td><td>摄像头回传</td><td>接 ESP32-CAM GPIO1 (TX)</td><td>软串口 RX，单向，共地</td></tr>
-      <tr><td>3.3V轨</td><td>ESP32-CAM</td><td>WiFi摄像头供电</td><td>接模块 <strong>3.3V 脚</strong>，不是 5V 脚</td></tr>
+      <tr><td>A3</td><td>未使用</td><td>—</td><td>软串口已关闭（USE_CAM_LINK=0）</td></tr>
+      <tr><td>3.3V轨</td><td>ESP32-CAM</td><td>WiFi摄像头供电</td><td>独立供电，<strong>不接 Uno 任何引脚</strong></td></tr>
     </table>
   </div>
 </div>
@@ -398,31 +409,31 @@ const infoData = {
   },
   'us-front': {
     title: '📡 前方超声波 HC-SR04 #1',
-    content: '<p>检测前方障碍物（2cm-400cm）。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">TRIG</span> → Arduino <strong>D2</strong></li><li><span class="pin-tag">ECHO</span> → Arduino <strong>D3</strong></li></ul>'
+    content: '<p>检测前方障碍物（2cm-400cm）。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">TRIG</span> → Arduino <strong>D3</strong></li><li><span class="pin-tag">ECHO</span> → Arduino <strong>D2</strong></li></ul><p style="color:#e74c3c;">注意 Trig 是 D3、Echo 是 D2，与旧版相反。</p>'
   },
   'us-left': {
     title: '📡 左侧超声波 HC-SR04 #2',
-    content: '<p>检测左侧障碍物。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">TRIG</span> → Arduino <strong>D4</strong></li><li><span class="pin-tag">ECHO</span> → Arduino <strong>D7</strong></li></ul>'
+    content: '<p>检测左侧障碍物。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">TRIG</span> → Arduino <strong>D7</strong></li><li><span class="pin-tag">ECHO</span> → Arduino <strong>D5</strong></li></ul>'
   },
   'us-stairs': {
     title: '📡 右侧超声波 HC-SR04 #3',
-    content: '<p>检测右侧障碍物（侧后方来的人、自行车）。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">TRIG</span> → Arduino <strong>D8</strong></li><li><span class="pin-tag">ECHO</span> → Arduino <strong>D9</strong></li></ul><p style="color:#e74c3c;">原来这颗是朝下探台阶的，一直没装。v7 改成装右侧——台阶功能因此取消。</p>'
+    content: '<p>检测右侧障碍物。装杖身右侧，朝右前方约 45°。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">TRIG</span> → Arduino <strong>D10</strong></li><li><span class="pin-tag">ECHO</span> → Arduino <strong>D6</strong></li></ul><p style="color:#e74c3c;">固件 HAS_RIGHT=1，这颗必须装，否则网页右侧一直显示 400（无回波）。台阶/坑洞检测已取消。</p>'
   },
   motor1: {
-    title: '📳 左侧振动马达',
-    content: '<p>左侧障碍时单独振，告诉用户"往右让"。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">S/信号</span> → Arduino <strong>D12</strong></li></ul><p style="color:#e74c3c;">D12 不是 PWM 脚，只能开/关，不能调强度。v7 用节奏而不是强度，所以没有影响。</p>'
+    title: '📳 左振动马达',
+    content: '<p>两个马达<strong>同步驱动</strong>，只表达振感强度，不表达左右方位（弯钩握把太窄，位置编码在物理上不成立）。方位改用节奏形状区分。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">S/信号</span> → Arduino <strong>D4</strong></li></ul>'
   },
   motor2: {
-    title: '📳 右侧振动马达',
-    content: '<p>右侧障碍时单独振，告诉用户"往左让"。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">S/信号</span> → Arduino <strong>D5</strong> (PWM)</li></ul><p style="color:#555;">装反了（左右颠倒）就把两根信号线对调。</p>'
+    title: '📳 右振动马达',
+    content: '<p>与左马达同步驱动，两根信号线接哪根马达都行，不用对调。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">S/信号</span> → Arduino <strong>D13</strong></li></ul>'
   },
   'rgb-led': {
     title: '💡 RGB LED 模块',
-    content: '<p>三色LED，可混合出任意颜色。</p><ul><li><span class="pin-tag">R</span> → Arduino <strong>D6</strong> (PWM)</li><li><span class="pin-tag">G</span> → Arduino <strong>D10</strong> (PWM)</li><li><span class="pin-tag">B</span> → <strong>不接</strong>（D11 让给摄像头回传，蓝色停用）</li><li><span class="pin-tag">GND</span> → GND</li></ul><p style="color:#555;">共阴极：HIGH=亮。PWM值0-255控制亮度。</p>'
+    content: '<p>只在夜间常亮红，让别人看见使用者；<strong>不参与避障反馈</strong>。</p><ul><li><span class="pin-tag">R</span> → Arduino <strong>D11</strong>（低电平亮）</li><li><span class="pin-tag">G</span> → Arduino <strong>D12</strong>（高电平亮）</li><li><span class="pin-tag">B</span> → <strong>D8</strong>，可不接</li><li><span class="pin-tag">GND</span> → GND（共阳模块）</li></ul><p style="color:#555;">本机实测 R/G 极性相反，固件已按此取反。</p>'
   },
   buzzer: {
     title: '🔔 蜂鸣器（有源）',
-    content: '<p>声音报警。</p><ul><li><span class="pin-tag">+</span> → Arduino <strong>D13</strong></li><li><span class="pin-tag">-</span> → GND</li></ul><p style="color:#e74c3c;">有源蜂鸣器：HIGH响，LOW停。</p>'
+    content: '<p>急障短促提示 + 开机两声。</p><ul><li><span class="pin-tag">+</span> → Arduino <strong>D9</strong></li><li><span class="pin-tag">-</span> → GND</li></ul><p style="color:#e74c3c;">D9 不是 D13；D13 现在是右马达。</p>'
   },
   photo: {
     title: '🌞 光敏电阻模块',
@@ -433,8 +444,8 @@ const infoData = {
     content: '<p>检测姿态和加速度，用于摔倒报警。</p><ul><li><span class="pin-tag">VCC</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">SCL</span> → Arduino <strong>A5</strong></li><li><span class="pin-tag">SDA</span> → Arduino <strong>A4</strong></li></ul><p style="color:#555;">I2C通信，地址0x68。</p>'
   },
   max30102: {
-    title: '❤️ MAX30102 心率血氧传感器',
-    content: '<p>检测心率和血氧饱和度。</p><ul><li><span class="pin-tag">VIN</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">SCL</span> → Arduino <strong>A2</strong>（软件I2C）</li><li><span class="pin-tag">SDA</span> → Arduino <strong>A1</strong>（软件I2C）</li></ul><p style="color:#555;">I2C通信，地址0x57。用A1/A2（软件I2C，不共用）。</p>'
+    title: '✋ MAX30102 握持检测传感器',
+    content: '<p>只判断手有没有握着拐杖（IR 直流分量），<strong>不测心率、不测血氧</strong>。握持状态用于决定摔倒倒计时长短。</p><ul><li><span class="pin-tag">VIN</span> → 5V</li><li><span class="pin-tag">GND</span> → GND</li><li><span class="pin-tag">SCL</span> → Arduino <strong>A2</strong>（软件I2C）</li><li><span class="pin-tag">SDA</span> → Arduino <strong>A1</strong>（软件I2C）</li></ul><p style="color:#555;">I2C通信，地址0x57。用A1/A2（软件I2C，不共用）。VIN-GND 间并 100μF 电容，防马达启动拉低电压掉线。</p>'
   },
   esp32: {
     title: '📷 ESP32-CAM（独立运行，不接 Arduino 数据线）',

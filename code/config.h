@@ -21,8 +21,12 @@
 #define ZT_WIFI_PASS "YOUR_WIFI_PASS"
 
 /* ---------- 拐杖遥测上报（zhitu_uploader 用）----------
-   末尾是 /telemetry，不要改成 /see。 */
-#define ZT_TELEMETRY_URL "https://<你的隧道域名>.trycloudflare.com/telemetry"
+   末尾是 /telemetry，不要改成 /see。
+   校园网内调试用局域网地址；若 ESP32 连的是手机热点（YOUR_WIFI_SSID），
+   热点是独立 NAT 网段，通常访问不到 192.168.1.100，此时改回隧道地址：
+       #define ZT_TELEMETRY_URL "https://xxxx.trycloudflare.com/telemetry"
+   或把 ESP32 接到与服务器同网的 WiFi。 */
+#define ZT_TELEMETRY_URL "http://192.168.1.100:8001/telemetry"
 
 /* ---------- 摄像头识别上传（cam_uploader 用）----------
    末尾是 /see，返回单字符识别结果给 Uno。 */

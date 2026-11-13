@@ -63,9 +63,9 @@
 }
 .au-kicker i{width:5px;height:5px;border-radius:50%;background:var(--amber);}
 .au-title{
-  margin:0;font-size:44px;line-height:1.16;font-weight:520;letter-spacing:-.038em;color:var(--tx);
+  margin:0;font-size:54px;line-height:1.12;font-weight:520;letter-spacing:-.04em;color:var(--tx);
 }
-.au-title span{display:block;color:var(--tx-3);font-size:20px;font-weight:400;letter-spacing:-.01em;margin-top:14px;line-height:1.6;}
+.au-title span{display:block;color:var(--tx-3);font-size:22px;font-weight:400;letter-spacing:-.01em;margin-top:16px;line-height:1.62;}
 .au-points{
   margin:30px 0 0;padding:0;list-style:none;
   display:flex;flex-direction:column;gap:12px;
@@ -278,7 +278,7 @@
   }
   .auth-left::after{display:none;}
   .au-hero{display:none;}
-  .au-title{font-size:19px;letter-spacing:-.02em;line-height:1.4;}
+  .au-title{font-size:24px;letter-spacing:-.02em;line-height:1.35;}
   .au-title span{display:none;}
   .au-kicker,.au-points{display:none;}
   .au-meta{display:none;}
@@ -287,6 +287,6 @@
 }
 
 @media (max-width:420px){
-  .au-title{font-size:17px;}
+  .au-title{font-size:21px;}
   .au-tabs{gap:22px;}
 }

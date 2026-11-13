@@ -235,51 +235,6 @@
     </div>
   </div>
 
-  <!-- ================= 固件 ================= -->
-  <div class="cn-sec-h" data-page-node-id="pHRqjq7D627vN0UAYcahbH">
-    <h2 data-page-node-id="4AN0fv3BQzSSqh7CRxazYX">固件要加的那几行</h2><span data-page-node-id="KQwpSJLfguYbK3ORySOgBW">FIRMWARE SNIPPET</span><div class="line" data-page-node-id="DrQqEYhiVBGue0McsOABG0"></div>
-  </div>
-
-  <section class="cn-panel" data-page-node-id="I3USHWynA5bTHjJLAUhEKu">
-    <div class="cn-code" data-page-node-id="BeUgNoWbx2wDJVfl8GJk6Z">
-      <div class="cn-code-h" data-page-node-id="gPEXP7YYXuUAK0yCgkOrKj">
-        <span data-page-node-id="F4Fn0RsfvyyizYlJsE4K1r">zhitu_uno.ino</span>
-        <button id="btnCopy" data-page-node-id="HIEbSFKhbCMOqKSD1p6nYF">复制</button>
-      </div>
-      <pre id="codeBlock" data-page-node-id="Bj4J5K2JxCvv6oBGm1OsWg"><span class="c" data-page-node-id="UYly37zuEabI156TFiGFsA">// 每 100ms 输出一帧，字段名可换，前端会自动认别名</span>
-<span class="k" data-page-node-id="pak0nNLIoOyGF9VF8RHFRl">void</span> emitFrame() {
-  <span class="k" data-page-node-id="T4ZzhO8l32jcsRlmf1rDXT">float</span> f = readUS(TRIG_F, ECHO_F);   <span class="c" data-page-node-id="cpsxpNKRPfWgLlY8iPwbOT">// 前，cm</span>
-  <span class="k" data-page-node-id="9rfEXmNn1N2SBeBcNOltaL">float</span> l = readUS(TRIG_L, ECHO_L);   <span class="c" data-page-node-id="hkZC9Q07tuawbMHMBTEBAR">// 左，cm</span>
-  <span class="k" data-page-node-id="qt9hWqKC8qJUFVuG0isBM8">float</span> r = readUS(TRIG_R, ECHO_R);   <span class="c" data-page-node-id="6xq6IqcKQ9WInHKEuxcpFx">// 右，cm（不要用 R，R 是横滚角）</span>
-  <span class="k" data-page-node-id="CK2cYESQEqerRPbPTvs66v">float</span> bat = analogRead(A1) * <span class="n" data-page-node-id="3fxEL2ldMMY1UHuKY2Wf2P">2.0</span> / <span class="n" data-page-node-id="qRJ9ejCEj189nCSyTSJCxU">1023.0</span> * <span class="n" data-page-node-id="dYpOFOp168n8XwqoDmU6P6">8.4</span> ... ; <span class="c" data-page-node-id="u0BiGqT6iWKmMNHhzH5EGv">// 分压还原</span>
-
-  Serial.print(<span class="s" data-page-node-id="MEUMib4nquBvmFFpArdK0g">"F="</span>);  Serial.print(f, 1);
-  Serial.print(<span class="s" data-page-node-id="YPYEil6phWkAZk41zSaiEp">",L="</span>); Serial.print(l, 1);
-  Serial.print(<span class="s" data-page-node-id="LWqu1NBTTpW5x5p6zDFCxa">",RT="</span>); Serial.print(r, 1);
-  Serial.print(<span class="s" data-page-node-id="f7CfRINiB8tdYHd0acAWLG">",AX="</span>); Serial.print(ax, 2);
-  Serial.print(<span class="s" data-page-node-id="9tt8wxH3CDmFiYwWpy2poo">",AY="</span>); Serial.print(ay, 2);
-  Serial.print(<span class="s" data-page-node-id="aSlyLUvvIqE0B92PHjMLna">",AZ="</span>); Serial.print(az, 2);
-  Serial.print(<span class="s" data-page-node-id="DURJamK1qYxhWdihRmzmTH">",P="</span>);  Serial.print(pitch, 1);
-  Serial.print(<span class="s" data-page-node-id="4radB1fHKAEiUBIKE36TF5">",R="</span>);  Serial.print(roll, 1);
-  Serial.print(<span class="s">",DN="</span>); Serial.print(hasDown ? <span class="n">1</span> : <span class="n">0</span>);  <span class="c">// 向下探头：没装就别冒充「平坦」</span>
-  Serial.print(<span class="s" data-page-node-id="QHo9mk9HefQg6JGePjBw7g">",LUX="</span>); Serial.print(analogRead(A0));
-  Serial.print(<span class="s" data-page-node-id="1kVwHxYYEt2ScVIO6qsVxy">",BAT="</span>); Serial.print(bat, 1);
-  Serial.print(<span class="s" data-page-node-id="oeVvnYMzrBz8UBaPwqcYI7">",SPO2="</span>); Serial.print(spo2, 1);   <span class="c" data-page-node-id="IMOjjOIhuWBPAnis7kbGHH">// MAX30102 血氧，%</span>
-  Serial.print(<span class="s" data-page-node-id="OC73kt67aU0ThVGHLqf0aa">",HR="</span>);   Serial.print(hr);          <span class="c" data-page-node-id="GFrzMOrPtD9xji0ZEiN3sl">// 心率，次/分</span>
-  Serial.print(<span class="s" data-page-node-id="EI6jxsLPlvZo3jBrCFuPxG">",FALT=0x"</span>); Serial.print(fault, HEX);  <span class="c" data-page-node-id="xcyGMSNoW4FyhnW9UYxDh8">// 故障位：1 超声 / 2 陀螺仪 / 4 血氧</span>
-  Serial.println();   <span class="c" data-page-node-id="ogo8CN795sx3NQZGhehcMa">// 必须换行，前端按行切帧</span>
-}
-
-<span class="k" data-page-node-id="dtf7DsHRhg4uKscBfsGBgy">void</span> loop() {
-  <span class="k" data-page-node-id="Jlb9MzVrDecDv5NCJUjn61">if</span> (millis() - lastEmit &gt;= <span class="n" data-page-node-id="9ar5E9cwIHcuvEwv660aSy">100</span>) {
-    lastEmit = millis();
-    emitFrame();
-  }
-  decide();   <span class="c" data-page-node-id="S33fzUEAEG5sDoET3AAB06">// 原有的避障 / 报警逻辑不动</span>
-}</pre>
-    </div>
-  </section>
-
   <!-- ================= 排查 ================= -->
   <div class="cn-sec-h" data-page-node-id="aVDZ4Esamp25pacChKw7sD">
     <h2 data-page-node-id="XuvoCuFPc6KVvyoJCyTPv1">连不上时按这个查</h2><span data-page-node-id="0BzgGQSY9RjtHki5aecrMK">TROUBLESHOOTING</span><div class="line" data-page-node-id="sgWjHESkbYGXofhhV7CrS8"></div>

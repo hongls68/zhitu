@@ -202,53 +202,193 @@ HTML = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>知途 · 识别结果</title>
+<meta name="theme-color" content="#F7F6F3">
+<title>知途 ZHI TU · 实时识别</title>
 <style>
-  body { margin:0; font-family:-apple-system,"Microsoft YaHei",sans-serif;
-         background:#1a1a18; color:#f0efe8; display:flex; align-items:center;
-         justify-content:center; min-height:100vh; }
-  .box { text-align:center; padding:40px; }
-  .label { font-size:14px; color:#888780; letter-spacing:2px; margin-bottom:12px; }
-  .big { font-size:96px; font-weight:700; line-height:1; margin:0; }
-  .name { font-size:28px; margin-top:16px; color:#d3d1c7; }
-  .meta { margin-top:32px; font-size:13px; color:#6f6d66; line-height:2; }
-  .dot { display:inline-block; width:8px; height:8px; border-radius:50%;
-         background:#3B6D11; margin-right:6px; }
-  .P { color:#EF9F27; }   /* 人 */
-  .V { color:#85B7EB; }   /* 车 */
-  .L { color:#E24B4A; }   /* 灯 */
-  .N { color:#5F5E5A; }   /* 无 */
+  :root{
+    --bg:#F7F6F3; --card:#FFFFFF; --fill:#F1EFE8;
+    --line:#E7E4DE; --line-hard:#D8D3CA;
+    --tx:#14130F; --tx2:#5C584F; --tx3:#6E6960; --tx4:#A8A399;
+    --amber:#B4562E; --amber-2:#C4693F; --amber-dim:#F9F1EC;
+    --green:#2C7452; --warn:#8A5D10; --blue:#45618B; --red:#AF372B;
+    --r:12px;
+    --font:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    --mono:ui-monospace,"SFMono-Regular",Consolas,Menlo,monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--font);
+       -webkit-font-smoothing:antialiased;line-height:1.6;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px 48px;}
+  header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+         padding:22px 0 18px;border-bottom:1px solid var(--line);margin-bottom:24px;}
+  .mark{width:30px;height:30px;border-radius:8px;background:var(--amber);
+        color:#fff;display:flex;align-items:center;justify-content:center;
+        font-size:15px;font-weight:500;flex:none;}
+  .brand{font-size:17px;font-weight:500;letter-spacing:.02em;}
+  .brand em{font-style:normal;font-size:11px;color:var(--tx4);
+            letter-spacing:.16em;margin-left:8px;}
+  .sp{flex:1;}
+  .state{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tx2);
+         background:var(--card);border:1px solid var(--line);border-radius:99px;
+         padding:6px 13px;}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--tx4);flex:none;}
+  .state[data-on="1"] .dot{background:var(--green);}
+  .state[data-on="0"] .dot{background:var(--warn);}
+  .model{font-size:11px;color:var(--tx3);font-family:var(--mono);}
+  .sub{font-size:12px;color:var(--tx3);margin:-8px 0 20px;}
+  .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;}
+  .main{background:var(--amber-dim);border:1px solid rgba(180,86,46,.18);
+        border-radius:var(--r);padding:28px 30px 26px;min-height:250px;
+        display:flex;flex-direction:column;}
+  .k{font-size:11px;letter-spacing:.14em;color:var(--tx3);text-transform:uppercase;}
+  .result{font-size:clamp(38px,7vw,64px);font-weight:500;line-height:1.15;
+          margin:14px 0 4px;color:var(--amber);letter-spacing:-.02em;}
+  .result.N{color:var(--tx2);}
+  .code{font-family:var(--mono);font-size:12px;color:var(--amber-2);}
+  .code.N{color:var(--tx3);}
+  .conf{margin-top:auto;padding-top:22px;}
+  .conf-top{display:flex;justify-content:space-between;font-size:12px;
+            color:var(--tx2);margin-bottom:8px;}
+  .bar{height:6px;background:rgba(180,86,46,.16);border-radius:99px;overflow:hidden;}
+  .bar > i{display:block;height:100%;width:0;background:var(--amber);
+           border-radius:99px;transition:width .35s ease;}
+  .side{display:flex;flex-direction:column;gap:16px;}
+  .cell{flex:1;background:var(--fill);border-radius:var(--r);padding:16px 20px;
+        display:flex;flex-direction:column;justify-content:center;}
+  .cell .k{font-size:11px;letter-spacing:.08em;}
+  .num{font-family:var(--mono);font-size:26px;font-weight:500;
+       font-variant-numeric:tabular-nums;margin-top:2px;letter-spacing:-.01em;}
+  .num small{font-size:13px;font-weight:400;color:var(--tx3);margin-left:3px;}
+  .trend{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+         padding:20px 24px 18px;margin-top:16px;}
+  .trend-head{display:flex;justify-content:space-between;align-items:baseline;
+              gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+  .trend-head .k{font-size:12px;letter-spacing:.04em;}
+  .note{font-size:11px;color:var(--tx4);}
+  .bars{display:flex;align-items:flex-end;gap:5px;height:44px;}
+  .bars i{flex:1;min-width:4px;height:8px;border-radius:2px;background:var(--line);
+          transition:height .3s ease,background .3s ease;}
+  .bars i.P{background:var(--amber);} .bars i.V{background:var(--blue);}
+  .bars i.L{background:var(--red);}  .bars i.N{background:#D3D1C7;}
+  .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+        font-size:11px;color:var(--tx4);margin-top:14px;
+        border-top:1px solid var(--line);padding-top:14px;}
+  .banner{display:none;margin-top:16px;background:#FBF3E4;border:1px solid #E8D6AE;
+          border-radius:10px;padding:11px 16px;font-size:12px;color:var(--warn);}
+  .banner.show{display:block;}
+  @media(max-width:720px){.grid{grid-template-columns:1fr;}.main{min-height:210px;}}
 </style>
 </head>
 <body>
-<div class="box">
-  <div class="label">当前识别</div>
-  <p class="big N" id="code">—</p>
-  <div class="name" id="name">等待数据</div>
-  <div class="meta">
-    <div><span class="dot"></span><span id="status">未连接</span></div>
-    <div id="info">—</div>
+<div class="wrap">
+  <header>
+    <span class="mark">途</span>
+    <span class="brand">知途<em>ZHI TU · 实时识别</em></span>
+    <span class="sp"></span>
+    <span class="state" id="state" data-on="0"><span class="dot"></span><span id="stateText">连接中</span></span>
+    <span class="model" id="model">—</span>
+  </header>
+
+  <p class="sub">ESP32-CAM 拍照 → YOLOv8n 识别 → 网页展示。数据来自 <code>/latest</code>，每 800ms 刷新。</p>
+
+  <div class="grid">
+    <section class="main">
+      <div class="k">当前识别</div>
+      <div class="result N" id="result">等待数据</div>
+      <div class="code N" id="code">—</div>
+      <div class="conf">
+        <div class="conf-top"><span>置信度</span><span id="confText">—</span></div>
+        <div class="bar"><i id="confBar"></i></div>
+      </div>
+    </section>
+
+    <div class="side">
+      <div class="cell"><div class="k">推理耗时</div><div class="num" id="ms">—<small>ms</small></div></div>
+      <div class="cell"><div class="k">累计帧数</div><div class="num" id="count">—</div></div>
+      <div class="cell"><div class="k">最后更新（UTC）</div><div class="num" id="time">—</div></div>
+    </div>
+  </div>
+
+  <section class="trend">
+    <div class="trend-head">
+      <span class="k">最近 20 帧识别分布</span>
+      <span class="note">仅本页浏览器本地记录 · 刷新页面即清空 · 非服务器历史</span>
+    </div>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <div class="banner" id="banner">等待设备 · 当前显示最后已知结果</div>
+
+  <div class="foot">
+    <span>知途 · AI 引路杖课程作品</span>
+    <span>状态以服务器 <code>/latest</code> 的 count 是否递增为准</span>
   </div>
 </div>
 <script>
-const ICON = { P:"人", V:"车", L:"灯", N:"—" };
-async function poll() {
-  try {
-    const r = await fetch("/latest");
-    const d = await r.json();
-    const el = document.getElementById("code");
-    el.textContent = ICON[d.code] || "—";
-    el.className = "big " + d.code;
-    document.getElementById("name").textContent = d.label;
-    document.getElementById("status").textContent = "已连接 · " + d.model;
-    document.getElementById("info").textContent =
-      `置信度 ${(d.conf*100).toFixed(0)}% · 推理 ${d.ms}ms · 第 ${d.count} 张 · ${d.time}`;
-  } catch(e) {
-    document.getElementById("status").textContent = "连接失败";
+(function(){
+  var NAME = {P:"PERSON · 人", V:"VEHICLE · 车", L:"TRAFFIC LIGHT · 红绿灯", N:"NONE · 无障碍物"};
+  var H    = {P:34, V:26, L:30, N:12};
+  var $ = function(id){ return document.getElementById(id); };
+  var lastCount = null, lastSeen = 0, sawNew = false, hist = [];
+  var ONLINE_MS = 10000;
+
+  var bars = $("bars");
+  for (var i=0;i<20;i++) bars.appendChild(document.createElement("i"));
+  var slots = bars.children;
+
+  function setOnline(on, text){
+    $("state").dataset.on = on ? "1" : "0";
+    $("stateText").textContent = text;
+    $("banner").className = on ? "banner" : "banner show";
   }
-}
-poll();
-setInterval(poll, 800);
+
+  function drawHist(){
+    for (var j=0;j<20;j++){
+      var c = hist[j];
+      slots[j].className = c || "";
+      slots[j].style.height = c ? (H[c] + "px") : "8px";
+      slots[j].title = c ? (NAME[c] || c) : "";
+    }
+  }
+
+  function paint(d, online){
+    var code = (d.code in NAME) ? d.code : "N";
+    $("result").textContent = d.label || "—";
+    $("result").className = "result " + code;
+    $("code").textContent = NAME[code];
+    $("code").className = "code " + code;
+    var pct = Math.round((Number(d.conf)||0)*100);
+    $("confText").textContent = pct + "%";
+    $("confBar").style.width = pct + "%";
+    $("ms").innerHTML = (d.ms==null?"—":d.ms) + "<small>ms</small>";
+    $("count").textContent = d.count==null?"—":d.count;
+    $("time").textContent = d.time || "—";
+    $("model").textContent = d.model || "—";
+    setOnline(online, online ? "实时 · 已连接" : "等待设备");
+    drawHist();
+  }
+
+  async function poll(){
+    try {
+      var r = await fetch("/latest", {cache:"no-store"});
+      var d = await r.json();
+      var c = Number(d.count)||0;
+      if (lastCount === null) lastCount = c;
+      else if (c !== lastCount){
+        lastCount = c; lastSeen = Date.now(); sawNew = true;
+        hist.push(d.code || "N");
+        if (hist.length > 20) hist.shift();
+      }
+      var online = sawNew && (Date.now() - lastSeen < ONLINE_MS);
+      paint(d, online);
+    } catch(e){
+      setOnline(false, "无法连接服务器");
+      $("banner").textContent = "无法连接服务器 · 当前显示最后已知结果";
+    }
+  }
+  poll();
+  setInterval(poll, 800);
+})();
 </script>
 </body>
 </html>

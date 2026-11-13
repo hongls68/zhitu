@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知途 ZHI TU · 项目汇报</title>
+<style>
+  :root{
+    --bg:#F7F6F3; --card:#FFFFFF; --fill:#F1EFE8; --fill2:#FBFAF8;
+    --line:#E7E4DE; --line2:#F0EEEA; --hard:#D8D3CA;
+    --tx:#14130F; --tx2:#5C584F; --tx3:#6E6960; --tx4:#A8A399;
+    --amber:#B4562E; --amber2:#C4693F; --amber-dim:#F9F1EC;
+    --teal:#0B6E6E; --teal2:#148F8F; --teal-dim:#EDF5F5;
+    --warn:#8A5D10; --warn-bg:#FBF3E4; --green:#2C7452;
+    --r:12px;
+    --font:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    --mono:ui-monospace,"SFMono-Regular",Consolas,Menlo,monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--font);
+       font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 28px 80px;}
+
+  /* ---------- 封面 ---------- */
+  .cover{padding:72px 0 48px;border-bottom:1px solid var(--line);}
+  .kicker{font-size:11px;letter-spacing:.2em;color:var(--amber);text-transform:uppercase;}
+  h1{font-size:clamp(44px,8vw,76px);font-weight:500;line-height:1.1;
+     letter-spacing:-.03em;margin:18px 0 10px;}
+  h1 span{color:var(--amber);}
+  .slogan{font-size:19px;color:var(--tx2);margin:0 0 26px;}
+  .lede{max-width:640px;color:var(--tx2);font-size:15px;margin:0 0 30px;}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;}
+  .badge{font-size:12px;border:1px solid var(--hard);border-radius:99px;
+         padding:5px 13px;color:var(--tx2);background:var(--card);}
+  .badge.on{border-color:rgba(44,116,82,.35);color:var(--green);background:#EDF4F0;}
+
+  /* ---------- 章节 ---------- */
+  section{padding:52px 0 0;}
+  .sec-no{font-family:var(--mono);font-size:11px;color:var(--amber);letter-spacing:.1em;}
+  h2{font-size:26px;font-weight:500;letter-spacing:-.01em;margin:8px 0 8px;}
+  .sec-lede{color:var(--tx2);margin:0 0 24px;max-width:720px;}
+  h3{font-size:15px;font-weight:500;margin:28px 0 10px;}
+  p{margin:0 0 14px;}
+
+  /* ---------- 卡片 ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;}
+  .c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;}
+  .c .k{font-size:11px;color:var(--tx3);letter-spacing:.06em;}
+  .c .v{font-family:var(--mono);font-size:30px;font-weight:500;
+        font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:6px 0 2px;}
+  .c .v small{font-size:13px;font-weight:400;color:var(--tx3);margin-left:3px;}
+  .c .s{font-size:11px;color:var(--tx4);}
+  .tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:4px;
+       vertical-align:middle;margin-left:6px;font-family:var(--font);}
+  .tag.real{background:#EDF4F0;color:var(--green);}
+  .tag.design{background:var(--warn-bg);color:var(--warn);}
+
+  /* ---------- 表格 ---------- */
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);
+        border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
+  th{text-align:left;font-weight:500;font-size:11px;letter-spacing:.08em;
+     color:var(--tx3);background:var(--fill2);padding:11px 14px;border-bottom:1px solid var(--line);}
+  td{padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--tx2);}
+  tr:last-child td{border-bottom:0;}
+  td b{color:var(--tx);font-weight:500;}
+  code{font-family:var(--mono);font-size:.9em;background:var(--fill);
+       padding:1px 5px;border-radius:4px;color:var(--tx2);}
+
+  /* ---------- 架构图 ---------- */
+  .figure{background:var(--card);border:1px solid var(--line);
+          border-radius:var(--r);padding:22px;overflow-x:auto;}
+  .figure svg{display:block;min-width:640px;width:100%;height:auto;}
+  figcaption{font-size:11.5px;color:var(--tx4);margin-top:12px;line-height:1.7;}
+
+  /* ---------- 两栏 ---------- */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .panel{background:var(--card);border:1px solid var(--line);
+         border-radius:var(--r);padding:20px 22px;}
+  .panel h3{margin:0 0 10px;}
+  .panel ul{margin:0;padding-left:18px;color:var(--tx2);font-size:13.5px;}
+  .panel li{margin-bottom:6px;}
+  .panel.local{border-top:3px solid var(--teal);}
+  .panel.cloud{border-top:3px solid var(--amber);}
+
+  /* ---------- 大屏示意 ---------- */
+  .demo{background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r);padding:18px;}
+  .demo-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+            padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:16px;}
+  .demo-mark{width:22px;height:22px;border-radius:6px;background:var(--amber);
+             color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;}
+  .demo-b{font-size:13px;font-weight:500;}
+  .demo-e{font-size:10px;color:var(--tx4);letter-spacing:.12em;}
+  .demo-state{margin-left:auto;font-size:11px;color:var(--warn);
+              background:var(--warn-bg);border-radius:99px;padding:4px 11px;}
+  .demo-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;}
+  .demo-main{background:var(--amber-dim);border-radius:10px;padding:20px 22px;min-height:168px;
+             display:flex;flex-direction:column;}
+  .demo-k{font-size:10px;letter-spacing:.12em;color:var(--tx3);}
+  .demo-r{font-size:40px;font-weight:500;color:var(--amber);line-height:1.3;margin-top:8px;}
+  .demo-code{font-family:var(--mono);font-size:11px;color:var(--amber2);}
+  .demo-side{display:flex;flex-direction:column;gap:12px;}
+  .demo-cell{background:var(--fill);border-radius:10px;padding:12px 16px;flex:1;
+             display:flex;flex-direction:column;justify-content:center;}
+  .demo-num{font-family:var(--mono);font-size:21px;font-weight:500;line-height:1.3;}
+  .demo-num small{font-size:11px;color:var(--tx3);}
+  .demo-bars{display:flex;align-items:flex-end;gap:5px;height:34px;margin-top:16px;}
+  .demo-bars i{flex:1;height:8px;background:var(--line);border-radius:2px;}
+  .demo-bars i.hot{background:var(--amber);}
+
+  /* ---------- 时间线 ---------- */
+  .tl{border-left:2px solid var(--line);padding-left:22px;margin-left:6px;}
+  .tl-item{position:relative;padding-bottom:22px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{content:"";position:absolute;left:-28px;top:7px;width:9px;height:9px;
+                   border-radius:50%;background:var(--card);border:2px solid var(--amber);}
+  .tl-d{font-family:var(--mono);font-size:11px;color:var(--amber);}
+  .tl-t{font-weight:500;font-size:14px;margin:2px 0 3px;}
+  .tl-x{font-size:13px;color:var(--tx2);}
+
+  /* ---------- 提示 ---------- */
+  .callout{background:var(--warn-bg);border:1px solid #E8D6AE;border-radius:10px;
+           padding:14px 18px;font-size:13.5px;color:#6B4A0E;margin-top:18px;}
+  .callout b{color:var(--warn);}
+  .note{background:var(--teal-dim);border:1px solid #CFE6E6;border-radius:10px;
+        padding:14px 18px;font-size:13.5px;color:#12595A;margin-top:18px;}
+
+  /* ---------- 页脚 ---------- */
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);
+         font-size:12px;color:var(--tx4);line-height:1.9;}
+  footer b{color:var(--tx2);font-weight:500;}
+
+  @media(max-width:680px){
+    .wrap{padding:0 18px 60px;} .two,.demo-grid{grid-template-columns:1fr;}
+    .cover{padding:48px 0 36px;} section{padding-top:40px;}
+    .demo-state{margin-left:0;}
+  }
+  @media print{
+    body{background:#fff;} .wrap{max-width:none;padding:0 12mm;}
+    section{break-inside:avoid;} .cover{padding-top:20mm;}
+    .c,.panel,table,.figure,.demo{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ 封面 ============ -->
+  <div class="cover">
+    <div class="kicker">Course Project · 2026</div>
+    <h1>知途<span> · </span>AI 引路杖</h1>
+    <p class="slogan">路，在手上。</p>
+    <p class="lede">面向视障人士的智能盲杖：三路超声波探障、六轴姿态感知、触觉节奏编码，
+      配合 ESP32-CAM 端侧视觉与 YOLOv8n 识别，以及使用者 / 家属 / 开发者三端网页。
+      安全判断全部在拐杖本地完成，AI 只做补充提示。</p>
+    <div class="badges">
+      <span class="badge on">原型可运行</span>
+      <span class="badge">Arduino Uno + ESP32-CAM</span>
+      <span class="badge">FastAPI + YOLOv8n</span>
+      <span class="badge">三端网页 + PWA</span>
+      <span class="badge">2026-11-13</span>
+    </div>
+  </div>
+
+  <!-- ============ 1 一眼看懂 ============ -->
+  <section>
+    <div class="sec-no">01 / OVERVIEW</div>
+    <h2>一眼看懂</h2>
+    <p class="sec-lede">下面每个数字都标了来源：绿色为实测记录，黄色为设计指标（未经实测）。</p>
+    <div class="cards">
+      <div class="c">
+        <div class="k">视觉识别推理耗时</div>
+        <div class="v">16–36<small>ms</small></div>
+        <div class="s">YOLOv8n · 服务端实测<span class="tag real">实测</span></div>
+      </div>
+      <div class="c">
+        <div class="k">摄像头累计上传</div>
+        <div class="v">1151<small>帧</small></div>
+        <div class="s">服务器 <code>/latest</code> count<span class="tag real">实测</span></div>
+      </div>
+      <div class="c">
+        <div class="k">完整 BOM 成本</div>
+        <div class="v">≈¥1000</div>
+        <div class="s">项目 README 估算<span class="tag design">设计值</span></div>
+      </div>
+      <div class="c">
+        <div class="k">杖身长度</div>
+        <div class="v">850–1150<small>mm</small></div>
+        <div class="s">五档可调 · 设计规格<span class="tag design">设计值</span></div>
+      </div>
+    </div>
+    <div class="note">
+      <b>边界原则：</b>避障、摔倒、握持、夜间警示 100% 在 Arduino Uno 本地运行，
+      断网、没手机、服务器挂掉，它仍是一根能用的盲杖。AI 视觉走独立链路，
+      <code>USE_CAM_LINK = 0</code>，识别结果只在网页显示，不参与避障决策。
+    </div>
+  </section>
+
+  <!-- ============ 2 问题与目标 ============ -->
+  <section>
+    <div class="sec-no">02 / PROBLEM</div>
+    <h2>要解决什么</h2>
+    <p class="sec-lede">传统盲杖只告诉使用者「前方有东西」，不告诉「还有几秒撞上」；
+      语音提示在嘈杂街头听不清，也容易泄露隐私。知途把障碍信息全部编码成触觉节奏。</p>
+    <div class="cards">
+      <div class="c"><div class="k">3 路超声波</div><div class="v" style="font-size:20px;margin-top:10px;">前 / 左 / 右</div>
+        <div class="s">40ms 轮询一路，横向错开 ≥4cm</div></div>
+      <div class="c"><div class="k">TTC 预测</div><div class="v" style="font-size:20px;margin-top:10px;">算还有几秒</div>
+        <div class="s">不是还剩几米，更贴近行走决策</div></div>
+      <div class="c"><div class="k">触觉编码</div><div class="v" style="font-size:20px;margin-top:10px;">节奏说方向</div>
+        <div class="s">左/右马达 + 快慢节奏，不用听不用看</div></div>
+      <div class="c"><div class="k">断网可用</div><div class="v" style="font-size:20px;margin-top:10px;">本地闭环</div>
+        <div class="s">安全判断不依赖 WiFi 与服务器</div></div>
+    </div>
+  </section>
+
+  <!-- ============ 3 系统架构 ============ -->
+  <section>
+    <div class="sec-no">03 / ARCHITECTURE</div>
+    <h2>系统架构</h2>
+    <p class="sec-lede">按当前代码重绘：<b>两条彼此独立的链路</b>。左侧是安全闭环，
+      右侧是视觉增强，中间没有信号线相连。</p>
+    <figure class="figure">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="知途系统架构图">
+        <rect width="900" height="300" fill="#FFFFFF"/>
+        <text x="20" y="26" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#14130F">本地闭环（安全相关）</text>
+        <text x="510" y="26" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#B4562E">视觉增强（独立子系统）</text>
+
+        <g transform="translate(20,44)">
+          <rect width="180" height="150" rx="12" fill="#EDF5F5" stroke="#0B6E6E" stroke-width="1.2"/>
+          <rect width="180" height="4" rx="2" fill="#0B6E6E"/>
+          <text x="16" y="30" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#0B6E6E">传感器</text>
+          <text x="16" y="54" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">HC-SR04 × 3（前/左/右）</text>
+          <text x="16" y="74" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">MPU6050 六轴</text>
+          <text x="16" y="94" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">MAX30102 握持</text>
+          <text x="16" y="114" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">光敏电阻</text>
+          <text x="16" y="136" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#A8A399">摔倒阈值 1.81g（设计）</text>
+        </g>
+        <g transform="translate(200,44)">
+          <line x1="0" y1="75" x2="24" y2="75" stroke="#5AC4C4" stroke-width="2"/>
+          <polygon points="24,70 32,75 24,80" fill="#5AC4C4"/>
+        </g>
+        <g transform="translate(234,44)">
+          <rect width="170" height="150" rx="12" fill="#FFFFFF" stroke="#148F8F" stroke-width="1.2"/>
+          <rect width="170" height="4" rx="2" fill="#148F8F"/>
+          <text x="16" y="30" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#148F8F">Arduino Uno</text>
+          <text x="16" y="54" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">v9 全非阻塞调度</text>
+          <text x="16" y="74" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">TTC 分档 / 摔倒判定</text>
+          <text x="16" y="94" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">握持感知 / 夜间警示</text>
+          <text x="16" y="116" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#2C7452">安全判断 100% 本地</text>
+          <text x="16" y="136" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#A8A399">USE_CAM_LINK = 0</text>
+        </g>
+        <g transform="translate(404,44)">
+          <line x1="0" y1="75" x2="24" y2="75" stroke="#5AC4C4" stroke-width="2"/>
+          <polygon points="24,70 32,75 24,80" fill="#5AC4C4"/>
+        </g>
+        <g transform="translate(438,44)">
+          <rect width="160" height="150" rx="12" fill="#FFFFFF" stroke="#148F8F" stroke-width="1.2"/>
+          <rect width="160" height="4" rx="2" fill="#148F8F"/>
+          <text x="16" y="30" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#148F8F">触觉输出</text>
+          <text x="16" y="54" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">振动马达 × 2（左/右）</text>
+          <text x="16" y="74" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">蜂鸣器 / RGB LED</text>
+          <text x="16" y="96" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">节奏编码方向</text>
+          <text x="16" y="116" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">8–12s 拍杖 3 下取消报警</text>
+        </g>
+
+        <line x1="499" y1="44" x2="499" y2="230" stroke="#D8D3CA" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="503" y="222" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#A8A399">无信号线</text>
+
+        <g transform="translate(518,44)">
+          <rect width="160" height="150" rx="12" fill="#F9F1EC" stroke="#B4562E" stroke-width="1.2"/>
+          <rect width="160" height="4" rx="2" fill="#B4562E"/>
+          <text x="16" y="30" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#B4562E">ESP32-CAM</text>
+          <text x="16" y="54" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">QVGA 320×240 JPEG</text>
+          <text x="16" y="74" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">独立供电（单节 18650）</text>
+          <text x="16" y="94" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">WiFi → HTTP POST /see</text>
+          <text x="16" y="116" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">不接 Uno、不参与避障</text>
+        </g>
+        <g transform="translate(678,44)">
+          <line x1="0" y1="75" x2="20" y2="75" stroke="#C4693F" stroke-width="2"/>
+          <polygon points="20,70 28,75 20,80" fill="#C4693F"/>
+        </g>
+        <g transform="translate(708,44)">
+          <rect width="172" height="150" rx="12" fill="#FFFFFF" stroke="#B4562E" stroke-width="1.2"/>
+          <rect width="172" height="4" rx="2" fill="#B4562E"/>
+          <text x="16" y="30" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#B4562E">服务端 + 网页</text>
+          <text x="16" y="54" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">FastAPI + SQLite</text>
+          <text x="16" y="74" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">YOLOv8n (COCO)</text>
+          <text x="16" y="94" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">/latest · /see</text>
+          <text x="16" y="116" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">三端网页 + PWA</text>
+        </g>
+
+        <g transform="translate(20,214)">
+          <rect width="860" height="66" rx="10" fill="#F1EFE8" stroke="#E7E4DE" stroke-width="1"/>
+          <text x="18" y="27" font-family="Microsoft YaHei, sans-serif" font-size="11.5" fill="#14130F">链路分工：左侧断网仍可用（避障 / 摔倒 / 握持 / 夜灯）；右侧需 WiFi 与服务器，只做视觉识别展示。</text>
+          <text x="18" y="49" font-family="Microsoft YaHei, sans-serif" font-size="11.5" fill="#6E6960">数据真实性：三端网页默认运行内置遥测模拟器并标注「模拟数据源」，真机模式需手动接入 WebSerial / 蓝牙 / WebSocket。</text>
+        </g>
+      </svg>
+      <figcaption>
+        按 <code>code/guide_cane_v9/guide_cane_v9.ino</code> 与 <code>code/cam_uploader/</code> 当前配置重绘。
+        仓库里 <code>docs/images/arch.svg</code> 画的是早期「ESP32 经 9600 串口桥接 Uno」方案，
+        与当前 <code>USE_CAM_LINK = 0</code> 不符，故未沿用。
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ 4 硬件与 BOM ============ -->
+  <section>
+    <div class="sec-no">04 / HARDWARE</div>
+    <h2>硬件构成</h2>
+    <p class="sec-lede">原型阶段优先选带防反接的成品模块，便于维护与逐项标定。</p>
+    <table>
+      <thead><tr><th style="width:24%">模块</th><th style="width:22%">角色</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><b>Arduino Uno</b></td><td>主控 · 安全闭环</td><td>ATmega328P，全非阻塞 <code>millis()</code> 调度；固件 v9 编译 14406 B / 44%</td></tr>
+        <tr><td><b>HC-SR04 × 3</b></td><td>前方 / 左 / 右探障</td><td>40ms 轮询一路，探头横向错开 ≥4cm；阈值 75 / 30cm、侧距 40cm</td></tr>
+        <tr><td><b>MPU6050</b></td><td>摔倒姿态</td><td>只判「撞击 + 角速度」，不判躺倒姿态（安装方向未刚性固定）</td></tr>
+        <tr><td><b>MAX30102</b></td><td>握持检测</td><td>软件 I2C 走 A1/A2，不跟 MPU6050 共用总线</td></tr>
+        <tr><td><b>光敏电阻</b></td><td>夜间警示</td><td>A0 分压，暗时点亮杖身灯带</td></tr>
+        <tr><td><b>ESP32-CAM</b></td><td>视觉采集（独立）</td><td>AI-Thinker 板，QVGA JPEG，WiFi 直传 <code>/see</code>，不接 Uno</td></tr>
+        <tr><td><b>18650 × 1</b></td><td>摄像头供电</td><td>电池管理模块自带 5V 升压与 Type-C 充电，输出 5V &lt;800mA</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <b>装配现状（照实说）：</b>模块已装在 PVC 管上，但电子件外露、未包覆外壳；
+      <code>docs/06_可行方案.md</code> 记录的装配完成度为 0%，
+      <code>docs/00_执行计划.md</code> 的 M4 装配清单尚未勾选。
+    </div>
+  </section>
+
+  <!-- ============ 5 三端网页 ============ -->
+  <section>
+    <div class="sec-no">05 / WEB</div>
+    <h2>三端网页</h2>
+    <p class="sec-lede">同一套设计系统（暖白底 / 陶土强调 / 细线 / 排版驱动），
+      共 10 个页面，含 PWA 可装桌面与纯前端账号。</p>
+    <div class="two">
+      <div class="panel local">
+        <h3>使用者与家属端</h3>
+        <ul>
+          <li><code>index.html</code> 首页：雷达动效、硬件规格、三端入口</li>
+          <li><code>user.html</code> 使用者端：障碍距离、状态、语音播报</li>
+          <li><code>guardian.html</code> 家属端：位置与告警</li>
+          <li><code>live.html</code> 实时大屏：三路距离与报警状态</li>
+          <li><code>login.html</code> / <code>register.html</code> 纯前端账号</li>
+        </ul>
+      </div>
+      <div class="panel cloud">
+        <h3>开发者与接入端</h3>
+        <ul>
+          <li><code>dev.html</code> 开发者端：遥测波形、传感器健康度</li>
+          <li><code>connect.html</code> 接入硬件：蓝牙 / WebSocket / 模拟</li>
+          <li><code>admin.html</code> 数据后台</li>
+          <li><code>web/assets/css/base.css</code> 设计系统</li>
+          <li><code>server/main.py</code> 根目录识别大屏（本次重做）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">
+      <b>数据来源诚实标注：</b>三端网页默认跑 <code>core.js</code> 内置的遥测模拟器，
+      页面明确显示「模拟数据源」；切换真机后显示「真实设备」。
+      <code>dev.js</code> 明确区分两者，没有把演示概率冒充实测置信度。
+    </div>
+  </section>
+
+  <!-- ============ 6 识别大屏 ============ -->
+  <section>
+    <div class="sec-no">06 / VISION DASHBOARD</div>
+    <h2>识别大屏（本次改版）</h2>
+    <p class="sec-lede">服务器根地址 <code>http://10.1.88.112:8001/</code> 的页面，
+      从「黑底一个大字」重做为识别大屏，并加入「等待设备」降级态。
+      下面是<b>静态页面示意，不是实时截图</b>，图中数字为排版占位。</p>
+    <div class="demo">
+      <div class="demo-top">
+        <span class="demo-mark">途</span>
+        <span class="demo-b">知途</span>
+        <span class="demo-e">ZHI TU · 实时识别</span>
+        <span class="demo-state">等待设备</span>
+      </div>
+      <div class="demo-grid">
+        <div class="demo-main">
+          <div class="demo-k">当前识别</div>
+          <div class="demo-r">无障碍物</div>
+          <div class="demo-code">NONE · 代码 N</div>
+          <div style="margin-top:auto;padding-top:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--tx2);">
+              <span>置信度</span><span>0%</span></div>
+            <div style="height:5px;background:rgba(180,86,46,.16);border-radius:99px;margin-top:6px;"></div>
+          </div>
+        </div>
+        <div class="demo-side">
+          <div class="demo-cell"><div class="demo-k">推理耗时</div><div class="demo-num">17<small> ms</small></div></div>
+          <div class="demo-cell"><div class="demo-k">累计帧数</div><div class="demo-num">1151</div></div>
+          <div class="demo-cell"><div class="demo-k">最后更新（UTC）</div><div class="demo-num">08:24:50</div></div>
+        </div>
+      </div>
+      <div class="demo-bars">
+        <i></i><i></i><i></i><i class="hot"></i><i></i><i></i><i></i><i class="hot"></i>
+        <i></i><i></i><i></i><i></i><i class="hot"></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div style="font-size:11px;color:var(--tx4);margin-top:8px;">
+        最近 20 帧识别分布 · 仅本页浏览器本地记录，刷新即清空，非服务器历史
+      </div>
+    </div>
+    <div class="callout">
+      <b>一个必须说明的限制：</b><code>/latest</code> 只返回最新一帧，没有历史接口
+      （<code>/history</code> 查的是 Uno 遥测表，与视觉帧无关）。
+      所以趋势条只能由浏览器攒下最近 20 次轮询，刷新页面就清空，不是历史数据分析。
+    </div>
+  </section>
+
+  <!-- ============ 7 实测记录 ============ -->
+  <section>
+    <div class="sec-no">07 / VERIFIED</div>
+    <h2>实测记录</h2>
+    <p class="sec-lede">以下均为服务器 <code>/latest</code> 与本地工具的实际输出，未做修饰。</p>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-d">2026-11-10 · 16:51 前</div>
+        <div class="tl-t">摄像头链路打通</div>
+        <div class="tl-x">改用与服务器同网段的 WiFi 后，<code>count</code> 从 0 涨到 84，
+          中途识别出「人」conf 0.311，识别耗时 16–33ms。此前手机热点是独立 NAT 网段，访问不到校园网服务器。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-d">2026-11-10 · 16:51 – 11-12 15:53</div>
+        <div class="tl-t">转电池供电后链路中断，定位完成</div>
+        <div class="tl-x"><code>count</code> 冻结在 84 共两天。串口缓冲区 0 字节、esptool 连不上（已不在下载模式），
+          均指向「没上电 / 没重启」。换回电脑 USB 5V 供电、四根线全接、拔插一次 USB 后链路立刻恢复。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-d">2026-11-12 · 15:53 – 16:24</div>
+        <div class="tl-t">对照实验成立</div>
+        <div class="tl-x"><code>count</code> 84 → 948 → 980 → 1151，推理 16–36ms，持续递增。
+          证明板子、固件、WiFi、服务器全部正常，唯一故障变量是电池供电：
+          单节 18650 为 3.7V，达不到 5V 脚后稳压芯片所需的 ≥4.3V。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-d">2026-11-12 · 16:24 之后</div>
+        <div class="tl-t">脱机供电验证中</div>
+        <div class="tl-x">已采购单节 18650 电池管理模块（自带 5V 升压、Type-C 充电），
+          <b>截至本汇报页生成时尚未验证通过</b>。演示时若 <code>count</code> 不增长，页面会显示「等待设备 · 显示最后已知结果」。</div>
+      </div>
+    </div>
+    <div class="note">
+      <b>固件编译：</b>7 份固件全部编译通过（Uno 版 4 份测试程序 + <code>guide_cane_v9</code>、
+      ESP32-CAM 版 <code>cam_uploader</code> / <code>zhitu_uploader</code>），
+      <code>bash check.sh</code> 六项自检全绿。
+    </div>
+  </section>
+
+  <!-- ============ 8 演示说明 ============ -->
+  <section>
+    <div class="sec-no">08 / DEMO</div>
+    <h2>演示说明</h2>
+    <table>
+      <thead><tr><th style="width:26%">项目</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><b>三端网页</b></td><td><code>http://10.1.88.112:8001/web/</code>，纯前端账号，可离线用本地静态服务打开</td></tr>
+        <tr><td><b>识别大屏</b></td><td><code>http://10.1.88.112:8001/</code>，每 800ms 轮询 <code>/latest</code></td></tr>
+        <tr><td><b>服务器依赖</b></td><td>FastAPI 服务需保持运行；视觉识别需本机存在 <code>yolov8n.pt</code></td></tr>
+        <tr><td><b>网络依赖</b></td><td>摄像头固件写死 WiFi <code>431</code> 与 <code>http://10.1.88.112:8001/see</code>；更换演示场地需改 <code>code/config.h</code> → 运行 <code>tools/sync_config.py</code> → 重新烧录</td></tr>
+        <tr><td><b>离线可看</b></td><td>本汇报页为单文件自包含 HTML，双击即可打开，不依赖网络、服务器与硬件</td></tr>
+        <tr><td><b>公网演示</b></td><td>Cloudflare Tunnel 域名每次重启会变，演示前需确认</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <b>判断链路是否通，只看一个数：</b>打开 <code>/latest</code> 看 <code>count</code> 是否递增。
+      板载红灯只在 WiFi 连上后亮，能说明连上网络，但说明不了图片有没有 POST 成功；
+      <code>DBG=0</code> 时串口不打日志。
+    </div>
+  </section>
+
+  <!-- ============ 9 未完成 ============ -->
+  <section>
+    <div class="sec-no">09 / LIMITATIONS</div>
+    <h2>未完成与局限</h2>
+    <p class="sec-lede">答辩时照实说，不把设计值说成实测值。</p>
+    <table>
+      <thead><tr><th style="width:30%">项</th><th>当前状态</th></tr></thead>
+      <tbody>
+        <tr><td><b>摔倒触发实测</b></td><td>阈值已定（1.81g），但没真摔过；<code>FALL_ENABLE 0</code> 演示版未开启</td></tr>
+        <tr><td><b>节奏可辨识度</b></td><td>目标 5 人 × 30 组、正确率 90%，未系统测试</td></tr>
+        <tr><td><b>整机装配</b></td><td>电子件外露、未包覆外壳；线束与支架为现场固定</td></tr>
+        <tr><td><b>摄像头脱机供电</b></td><td>单节 18650 升压模块刚到，尚未验证通过</td></tr>
+        <tr><td><b>遥测链路</b></td><td><code>zhitu_uploader</code> 编译通过但未真机联调，<code>/data</code> 尚无数据</td></tr>
+        <tr><td><b>视觉识别结果</b></td><td>只在网页显示，未回传拐杖（<code>USE_CAM_LINK 0</code>），不参与避障</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <b>知途 ZHI TU · AI 引路杖</b>　课程作品 · 2026-11-13<br>
+    仓库：<code>github.com/hongls68/zhitu</code>　|　
+    现场文档：<code>docs/25_现场调试卡.md</code>、<code>docs/08_接线表.md</code>、<code>README.md</code><br>
+    <b>数据声明：</b>本页所有数字均标注「实测」或「设计值」；架构图按当前代码重绘；
+    识别大屏区块为静态页面示意，非实时截图；未使用任何伪造的演示截图或补写数据。
+  </footer>
+
+</div>
+</body>
+</html>

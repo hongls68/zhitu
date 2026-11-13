@@ -59,7 +59,7 @@ do_check() {
 
 [ "${1:-}" = "check" ] && { do_check; exit $?; }
 if [ $# -lt 2 ]; then
-  echo "用法: bash tools/flash.sh <health|accept|sonar|uno|cam|upload|s3|i2c|check> <COM端口>"
+  echo "用法: bash tools/flash.sh <health|accept|sonar|uno|cam|upload|s3|i2c|hr|check> <COM端口>"
   echo "先跑 bash tools/flash.sh check 看在线端口"
   exit 1
 fi
@@ -71,6 +71,7 @@ case "$TARGET" in
   sonar)  SKETCH="$ROOT/code/test_ultrasonic_all";  FQBN="arduino:avr:uno";          BAUD=115200; DESC="三路超声单测" ;;
   uno)    SKETCH="$ROOT/code/guide_cane_v9";         FQBN="arduino:avr:uno";          BAUD=115200; DESC="Uno 主固件 v9" ;;
   i2c)    SKETCH="$ROOT/code/i2c_scan";              FQBN="arduino:avr:uno";          BAUD=115200; DESC="I2C 扫描" ;;
+  hr)     SKETCH="$ROOT/code/test_hr";               FQBN="arduino:avr:uno";          BAUD=115200; DESC="MAX30102 心率测试（临时）" ;;
   cam)    SKETCH="$ROOT/code/cam_uploader";          FQBN="esp32:esp32:esp32cam";     BAUD=115200; DESC="ESP32-CAM 摄像头识别" ;;
   upload) SKETCH="$ROOT/code/zhitu_uploader";        FQBN="esp32:esp32:esp32cam";     BAUD=115200; DESC="ESP32-CAM 数据上传" ;;
   s3)     SKETCH="$ROOT/code/guide_cane_s3";         FQBN="esp32:esp32:esp32s3";      BAUD=115200; DESC="ESP32-S3 主程序" ;;

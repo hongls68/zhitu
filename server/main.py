@@ -219,6 +219,9 @@ HTML = """<!DOCTYPE html>
   body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--font);
        -webkit-font-smoothing:antialiased;line-height:1.6;}
   .wrap{max-width:960px;margin:0 auto;padding:0 24px 48px;}
+  @media(min-width:721px) and (min-height:720px){
+    .wrap{min-height:100vh;display:flex;flex-direction:column;justify-content:center;}
+  }
   header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
          padding:22px 0 18px;border-bottom:1px solid var(--line);margin-bottom:24px;}
   .mark{width:30px;height:30px;border-radius:8px;background:var(--amber);
@@ -373,7 +376,10 @@ HTML = """<!DOCTYPE html>
       var r = await fetch("/latest", {cache:"no-store"});
       var d = await r.json();
       var c = Number(d.count)||0;
-      if (lastCount === null) lastCount = c;
+      if (lastCount === null){
+        lastCount = c;
+        hist.push(d.code || "N");
+      }
       else if (c !== lastCount){
         lastCount = c; lastSeen = Date.now(); sawNew = true;
         hist.push(d.code || "N");

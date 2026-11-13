@@ -224,76 +224,77 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="知途系统架构图">
         <rect width="900" height="300" fill="#FFFFFF"/>
         <text x="20" y="26" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#14130F">本地闭环（安全相关）</text>
-        <text x="510" y="26" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#B4562E">视觉增强（独立子系统）</text>
+        <text x="558" y="26" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#B4562E">视觉增强（独立子系统）</text>
 
         <g transform="translate(20,44)">
-          <rect width="180" height="150" rx="12" fill="#EDF5F5" stroke="#0B6E6E" stroke-width="1.2"/>
-          <rect width="180" height="4" rx="2" fill="#0B6E6E"/>
+          <rect width="160" height="150" rx="12" fill="#EDF5F5" stroke="#0B6E6E" stroke-width="1.2"/>
+          <rect width="160" height="4" rx="2" fill="#0B6E6E"/>
           <text x="16" y="30" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#0B6E6E">传感器</text>
-          <text x="16" y="54" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">HC-SR04 × 3（前/左/右）</text>
-          <text x="16" y="74" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">MPU6050 六轴</text>
-          <text x="16" y="94" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">MAX30102 握持</text>
-          <text x="16" y="114" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">光敏电阻</text>
-          <text x="16" y="136" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#A8A399">摔倒阈值 1.81g（设计）</text>
+          <text x="16" y="54" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">HC-SR04 × 3（前/左/右）</text>
+          <text x="16" y="74" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">MPU6050 六轴</text>
+          <text x="16" y="94" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">MAX30102 握持</text>
+          <text x="16" y="114" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">光敏电阻</text>
+          <text x="16" y="136" font-family="Microsoft YaHei, sans-serif" font-size="9.5" fill="#A8A399">摔倒阈值 1.81g（设计）</text>
         </g>
-        <g transform="translate(200,44)">
-          <line x1="0" y1="75" x2="24" y2="75" stroke="#5AC4C4" stroke-width="2"/>
-          <polygon points="24,70 32,75 24,80" fill="#5AC4C4"/>
+        <g transform="translate(180,119)">
+          <line x1="0" y1="0" x2="16" y2="0" stroke="#5AC4C4" stroke-width="2"/>
+          <polygon points="16,-4 24,0 16,4" fill="#5AC4C4"/>
         </g>
-        <g transform="translate(234,44)">
-          <rect width="170" height="150" rx="12" fill="#FFFFFF" stroke="#148F8F" stroke-width="1.2"/>
-          <rect width="170" height="4" rx="2" fill="#148F8F"/>
-          <text x="16" y="30" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#148F8F">Arduino Uno</text>
-          <text x="16" y="54" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">v9 全非阻塞调度</text>
-          <text x="16" y="74" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">TTC 分档 / 摔倒判定</text>
-          <text x="16" y="94" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">握持感知 / 夜间警示</text>
-          <text x="16" y="116" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#2C7452">安全判断 100% 本地</text>
-          <text x="16" y="136" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#A8A399">USE_CAM_LINK = 0</text>
-        </g>
-        <g transform="translate(404,44)">
-          <line x1="0" y1="75" x2="24" y2="75" stroke="#5AC4C4" stroke-width="2"/>
-          <polygon points="24,70 32,75 24,80" fill="#5AC4C4"/>
-        </g>
-        <g transform="translate(438,44)">
+        <g transform="translate(204,44)">
           <rect width="160" height="150" rx="12" fill="#FFFFFF" stroke="#148F8F" stroke-width="1.2"/>
           <rect width="160" height="4" rx="2" fill="#148F8F"/>
+          <text x="16" y="30" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#148F8F">Arduino Uno</text>
+          <text x="16" y="54" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">v9 全非阻塞调度</text>
+          <text x="16" y="74" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">TTC 分档 / 摔倒判定</text>
+          <text x="16" y="94" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">握持感知 / 夜间警示</text>
+          <text x="16" y="116" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#2C7452">安全判断 100% 本地</text>
+          <text x="16" y="136" font-family="Microsoft YaHei, sans-serif" font-size="9.5" fill="#A8A399">USE_CAM_LINK = 0</text>
+        </g>
+        <g transform="translate(364,119)">
+          <line x1="0" y1="0" x2="16" y2="0" stroke="#5AC4C4" stroke-width="2"/>
+          <polygon points="16,-4 24,0 16,4" fill="#5AC4C4"/>
+        </g>
+        <g transform="translate(388,44)">
+          <rect width="152" height="150" rx="12" fill="#FFFFFF" stroke="#148F8F" stroke-width="1.2"/>
+          <rect width="152" height="4" rx="2" fill="#148F8F"/>
           <text x="16" y="30" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#148F8F">触觉输出</text>
-          <text x="16" y="54" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">振动马达 × 2（左/右）</text>
-          <text x="16" y="74" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">蜂鸣器 / RGB LED</text>
-          <text x="16" y="96" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">节奏编码方向</text>
-          <text x="16" y="116" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">8–12s 拍杖 3 下取消报警</text>
+          <text x="16" y="54" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">振动马达 × 2（左/右）</text>
+          <text x="16" y="74" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">蜂鸣器 / RGB LED</text>
+          <text x="16" y="94" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">节奏编码方向</text>
+          <text x="16" y="114" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">拍杖 3 下取消报警</text>
         </g>
 
-        <line x1="499" y1="44" x2="499" y2="230" stroke="#D8D3CA" stroke-width="1" stroke-dasharray="4 4"/>
-        <text x="503" y="222" font-family="Microsoft YaHei, sans-serif" font-size="10" fill="#A8A399">无信号线</text>
+        <line x1="552" y1="44" x2="552" y2="194" stroke="#D8D3CA" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="552" y="208" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="9.5" fill="#A8A399">无信号线</text>
 
-        <g transform="translate(518,44)">
-          <rect width="160" height="150" rx="12" fill="#F9F1EC" stroke="#B4562E" stroke-width="1.2"/>
-          <rect width="160" height="4" rx="2" fill="#B4562E"/>
+        <g transform="translate(564,44)">
+          <rect width="152" height="150" rx="12" fill="#F9F1EC" stroke="#B4562E" stroke-width="1.2"/>
+          <rect width="152" height="4" rx="2" fill="#B4562E"/>
           <text x="16" y="30" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#B4562E">ESP32-CAM</text>
-          <text x="16" y="54" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">QVGA 320×240 JPEG</text>
-          <text x="16" y="74" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">独立供电（单节 18650）</text>
-          <text x="16" y="94" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">WiFi → HTTP POST /see</text>
-          <text x="16" y="116" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">不接 Uno、不参与避障</text>
+          <text x="16" y="54" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">QVGA 320×240 JPEG</text>
+          <text x="16" y="74" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">独立供电（18650×1）</text>
+          <text x="16" y="94" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">WiFi → POST /see</text>
+          <text x="16" y="114" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">不接 Uno</text>
+          <text x="16" y="136" font-family="Microsoft YaHei, sans-serif" font-size="9.5" fill="#A8A399">不参与避障决策</text>
         </g>
-        <g transform="translate(678,44)">
-          <line x1="0" y1="75" x2="20" y2="75" stroke="#C4693F" stroke-width="2"/>
-          <polygon points="20,70 28,75 20,80" fill="#C4693F"/>
+        <g transform="translate(716,119)">
+          <line x1="0" y1="0" x2="14" y2="0" stroke="#C4693F" stroke-width="2"/>
+          <polygon points="14,-4 22,0 14,4" fill="#C4693F"/>
         </g>
-        <g transform="translate(708,44)">
-          <rect width="172" height="150" rx="12" fill="#FFFFFF" stroke="#B4562E" stroke-width="1.2"/>
-          <rect width="172" height="4" rx="2" fill="#B4562E"/>
+        <g transform="translate(738,44)">
+          <rect width="142" height="150" rx="12" fill="#FFFFFF" stroke="#B4562E" stroke-width="1.2"/>
+          <rect width="142" height="4" rx="2" fill="#B4562E"/>
           <text x="16" y="30" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold" fill="#B4562E">服务端 + 网页</text>
-          <text x="16" y="54" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">FastAPI + SQLite</text>
-          <text x="16" y="74" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">YOLOv8n (COCO)</text>
-          <text x="16" y="94" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">/latest · /see</text>
-          <text x="16" y="116" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#5C584F">三端网页 + PWA</text>
+          <text x="16" y="54" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">FastAPI + SQLite</text>
+          <text x="16" y="74" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">YOLOv8n (COCO)</text>
+          <text x="16" y="94" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">/latest · /see</text>
+          <text x="16" y="114" font-family="Microsoft YaHei, sans-serif" font-size="10.5" fill="#5C584F">三端网页 + PWA</text>
         </g>
 
-        <g transform="translate(20,214)">
-          <rect width="860" height="66" rx="10" fill="#F1EFE8" stroke="#E7E4DE" stroke-width="1"/>
-          <text x="18" y="27" font-family="Microsoft YaHei, sans-serif" font-size="11.5" fill="#14130F">链路分工：左侧断网仍可用（避障 / 摔倒 / 握持 / 夜灯）；右侧需 WiFi 与服务器，只做视觉识别展示。</text>
-          <text x="18" y="49" font-family="Microsoft YaHei, sans-serif" font-size="11.5" fill="#6E6960">数据真实性：三端网页默认运行内置遥测模拟器并标注「模拟数据源」，真机模式需手动接入 WebSerial / 蓝牙 / WebSocket。</text>
+        <g transform="translate(20,224)">
+          <rect width="860" height="60" rx="10" fill="#F1EFE8" stroke="#E7E4DE" stroke-width="1"/>
+          <text x="18" y="25" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#14130F">链路分工：左侧断网仍可用（避障 / 摔倒 / 握持 / 夜灯）；右侧需 WiFi 与服务器，只做视觉识别展示。</text>
+          <text x="18" y="45" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#6E6960">数据真实性：三端网页默认运行内置遥测模拟器并标注「模拟数据源」，真机模式需手动接入 WebSerial / 蓝牙 / WebSocket。</text>
         </g>
       </svg>
       <figcaption>

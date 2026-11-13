@@ -366,7 +366,7 @@
     { id: 'spo2', name: 'MAX30102 血氧', sub: 'I²C 0x57 · 100Hz PPG', health: 95, noise: 0.4, bias: 0.2, status: 'ok', unit: '%', get: f => f.spo2, nominal: '70 – 100 %' },
     { id: 'hr', name: 'MAX30102 心率', sub: 'PPG 同芯片 · 峰值间隔', health: 95, noise: 0.8, bias: 0, status: 'ok', unit: 'bpm', get: f => f.hr, nominal: '30 – 200 bpm' },
     { id: 'lux', name: '光敏电阻', sub: '模拟 A0 · GL5528 · 控灯', health: 89, noise: 3.2, bias: -12, status: 'ok', unit: 'lx', get: f => f.lux, nominal: '10 – 700 lx' },
-    { id: 'bat', name: '18650 ×2 电池组', sub: 'A3 分压（未接）', health: 92, noise: 0.1, bias: 0, status: 'off', unit: '%', get: f => f.bat, nominal: '6.0 – 8.4 V' }
+    { id: 'bat', name: '18650 ×1 电池', sub: 'A3 分压（未接）', health: 92, noise: 0.1, bias: 0, status: 'off', unit: '%', get: f => f.bat, nominal: '3.0 – 4.2 V' }
   ];
 
   function healthColor(h) { return h >= 90 ? '#2F7D5A' : h >= 80 ? '#A9741B' : '#B23A2E'; }

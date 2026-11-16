@@ -2,7 +2,7 @@
    只在 https / localhost 下注册，file:// 双击打开不生效，也不影响正常使用 */
 'use strict';
 
-const VERSION = 'zhitu-v16';
+const VERSION = 'zhitu-v17';
 const SHELL = [
   './',
   'index.html',

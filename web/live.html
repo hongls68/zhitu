@@ -50,11 +50,12 @@
   </div>
 
 <script src="assets/js/core.js"></script>
+<script src="assets/js/link.js"></script>
 <script src="assets/js/extras.js"></script>
 <script>
 (function () {
   'use strict';
-  var Sim = window.ZT.Sim;
+  var Sim = window.ZT.Sim, Link = window.ZT.link;
   var $ = function (s) { return document.querySelector(s); };
 
   function clock() {
@@ -64,8 +65,6 @@
   }
   clock();
   setInterval(clock, 1000);
-
-  var AI_NAME = { wall: '墙体', person: '行人', stair: '台阶', door: '门/通道' };
 
   function level(v, warn, crit) {
     if (v == null) return 'ok';
@@ -85,7 +84,6 @@
     setCell('#cellL', f.left, '#vL', T.side, T.side * 0.6);
     setCell('#cellR', f.right, '#vR', T.side, T.side * 0.6);
 
-    // 以三路实测距离为准算状态
     var minD = Math.min(f.front == null ? 999 : f.front,
                         f.left == null ? 999 : f.left,
                         f.right == null ? 999 : f.right);
@@ -100,18 +98,81 @@
     $('#fFrames').textContent = f.frames || 0;
     $('#fSrc').textContent = f.src === 'live' ? '设备' : '模拟';
     $('#fTime').textContent = new Date(f.ts).toLocaleTimeString('zh-CN');
-
-    if (f.ai) {
-      var k = f.aiTop || Object.keys(f.ai).sort(function (a, b) { return f.ai[b] - f.ai[a]; })[0];
-      $('#aiTag').textContent = 'YOLOv8n · ' + (AI_NAME[k] || k) + ' ' + Math.round((f.ai[k] || 0) * 100) + '%';
-    }
     $('#dot').style.background = f.state === 'danger' ? '#E4604F' : '#C4693F';
+    // AI 标签由 /latest 单独负责，避免模拟分布覆盖真实识别结果
+  }
+
+  /* ------------------------------------------------------------
+     真实数据接入：同源 HTTP 轮询，不受 Web Serial 的 HTTPS 限制。
+     设备一上电 → /data 变 online → 停模拟、切真机；
+     断网/断电 → 连续 MAX_MISS 次无数据 → 回落模拟，页面不会定格。
+     ------------------------------------------------------------ */
+  var realMode = false, miss = 0;
+  var MAX_MISS = 4;              // 800ms × 4 ≈ 3.2 秒才判定掉线
+  var TELEMETRY_MS = 800;
+  var VISION_MS = 2500;
+  var vision = null;
+
+  function paintVision() {
+    if (!vision) return;
+    var conf = Number(vision.conf) || 0;
+    $('#aiTag').textContent = conf < 0.35
+      ? 'YOLOv8n · 未识别到目标'
+      : 'YOLOv8n · ' + (vision.label || '目标') + ' ' + Math.round(conf * 100) + '%';
+  }
+
+  function pullVision() {
+    fetch('/latest', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.count) return;
+        vision = d;
+        paintVision();
+      })
+      .catch(function () {});
+  }
+
+  function onLost() {
+    miss++;
+    if (realMode && miss >= MAX_MISS) {
+      realMode = false;
+      Sim.goSim();
+    }
+  }
+
+  function pullTelemetry() {
+    fetch('/data', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        // online 由服务端按 age<3s 判定；F=-1 是「从未收到过」的哨兵值
+        if (!d || !d.online || !(d.F >= 0) || d.age > 3) { onLost(); return; }
+
+        // 清掉无意义的哨兵值：-1 若被 take() 收下会 clamp 成 0cm，
+        // 前端会把「没测到」误报成「贴脸障碍」。
+        if (!(d.L >= 0)) delete d.L;
+        if (!(d.RT >= 0)) { d.RN = 0; delete d.RT; }
+        if (d.LUX === 0) delete d.LUX;
+
+        // 复用链路层的别名表：F/L/RT/RN/AX/P/R/LUX → front/left/right/...
+        var f = Link.parseLine(JSON.stringify(d));
+        if (!f) { onLost(); return; }
+
+        miss = 0;
+        if (!realMode) { realMode = true; Sim.goLive(); }
+        Sim.feed(f);
+      })
+      .catch(onLost);
   }
 
   Sim.warmup(60);
   Sim.start();
+  Sim.onFrame(function (f) { paint(f); if (realMode) paintVision(); });
   paint(Sim.snapshot());
-  Sim.onFrame(paint);
+
+  pullTelemetry();
+  pullVision();
+  setInterval(pullTelemetry, TELEMETRY_MS);
+  setInterval(pullVision, VISION_MS);
 })();
 </script>
 </body>

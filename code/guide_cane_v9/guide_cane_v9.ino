@@ -145,6 +145,7 @@ struct Track {
 
 #define IMPACT_G        2.5
 #define GYRO_DPS        250.0
+#define MOTOR_BLANK_MS  150     // 马达停振后的静默窗口，期间不做摔倒撞击判定
 #define FALL_CONFIRM_MS 1500
 #define FALL_COUNTDOWN  8000    // 手已离开握把（更像真摔）
 #define FALL_COUNTDOWN_SAFE 12000  // 手还握着（可能是敲击），多给 4 秒取消
@@ -201,6 +202,10 @@ unsigned long lastShake = 0;
 // 调度
 unsigned long lastImu = 0, lastSonar = 0, lastDecide = 0;
 unsigned long lastHR = 0, lastPrint = 0, lastLed = 0;
+
+// 马达振动状态：摔倒检测要避开马达自身振动（贴在握把上的 MPU 能读到 2.5g+）
+bool motorOn = false;
+unsigned long lastMotorOn = 0;
 unsigned long lastOut = 0;
 uint8_t sonarStep = 0;
 
@@ -516,6 +521,7 @@ void updateHaptic() {
   }
 
   if (curPat == NULL) {
+    motorOn = false;
     digitalWrite(MOTOR_L, LOW);
     digitalWrite(MOTOR_R, LOW);
     digitalWrite(BUZZER_PIN, (BUZZER_ENABLE && camBuzz) ? HIGH : LOW);
@@ -532,6 +538,8 @@ void updateHaptic() {
   }
 
   // 两个马达同步：不做左右位置编码，同步振感最强且无歧义
+  motorOn = on;
+  if (on) lastMotorOn = millis();
   digitalWrite(MOTOR_L, on ? HIGH : LOW);
   digitalWrite(MOTOR_R, on ? HIGH : LOW);
   digitalWrite(BUZZER_PIN, (BUZZER_ENABLE && ((on && hapBeep) || camBuzz)) ? HIGH : LOW);
@@ -559,11 +567,15 @@ void updateLed() {
 }
 
 // ========== 摔倒 ==========
-/* 调试期先关掉。
-   原因：马达一振，MPU 读到 2.5g 以上冲击就判定摔倒，
-   报警时马达强振，更误判，形成死循环，蜂鸣器一直响。
-   等模块装进握把、振动传导稳定后再打开。 */
-#define FALL_ENABLE 0
+/* 2026-11-16 重新启用（模块已装进握把，振动传导稳定）。
+   当初关掉的原因：马达一振，MPU 读到 2.5g 以上冲击就判定摔倒，
+   报警时马达强振更误判，形成死循环、蜂鸣器长鸣。
+   现在两条防线：
+     1) checkFall 里的「马达振动屏蔽」——马达在振、或刚停 150ms 内，
+        不做撞击判定，从源头掐掉避障振动引起的误报；
+     2) 报警阶段的拍打判据 SHAKE_G_ALARM = 3.0g，高于马达振动（约 1–2g）。
+   注意：屏蔽只在未进入摔倒流程时生效，倒计时/报警阶段照常判定拍打取消。 */
+#define FALL_ENABLE 1
 
 void checkFall() {
   if (!mpuReady) return;
@@ -574,10 +586,20 @@ void checkFall() {
 
   if (!FALL_ENABLE) return;   // 只跳过摔倒判定，姿态照读
 
+  unsigned long now = millis();
+
+  /* 马达振动屏蔽：马达是全速数字驱动，贴在握把上的 MPU 能读到 2.5g 以上，
+     这是"避障一振就误报摔倒、蜂鸣长鸣"的根因。
+     只在还没进入摔倒流程时屏蔽；一旦 fallDetected，就放行，
+     否则倒计时/报警阶段的拍打取消会被一起屏蔽掉。 */
+  if (!fallDetected && (motorOn || now - lastMotorOn < MOTOR_BLANK_MS)) {
+    impactFlag = false;
+    return;
+  }
+
   float accMag = sqrt(ax * ax + ay * ay + az * az);
   float gyroMag = sqrt(gx * gx + gy * gy + gz * gz);
   float accG = accMag / 9.80665;
-  unsigned long now = millis();
 
   if (!impactFlag && accG > IMPACT_G) {
     impactFlag = true;

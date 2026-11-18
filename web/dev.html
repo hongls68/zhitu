@@ -401,15 +401,15 @@
             <div class="p-head" data-page-node-id="GBFAHBDDRC0rlF5p89VIsM"><h3 data-page-node-id="9CJMX8HkCfhB2m7xRY8Y0T">模型信息</h3></div>
             <div class="p-body" data-page-node-id="zqLdMZeJI3gFciaBST3FTq">
               <table class="kv" data-page-node-id="QwdvUKycphe06k5zHaiJjn">
-                <tr><td>部署状态</td><td><span class="badge warn">未接入</span> 固件 <code>HAS_ESP_LINK=0</code>，无摄像头取流代码</td></tr>
-                <tr data-page-node-id="UVChdbBpCO0LCBYh66BsoK"><td data-page-node-id="60Z402HGIhUyAOF5RaE3B4">架构</td><td data-page-node-id="c8K6A7gacCGCAQfmyCz9tb">YOLOv8n-nano / 端侧 4 分类（墙·人·台阶·门）</td></tr>
-                <tr data-page-node-id="t6JCD2haWPwEvo7E3DHILp"><td data-page-node-id="HziZeVbUGYzZVhtM4AVLKd">输入</td><td data-page-node-id="Y5grWfycYy4HWTR3GQMVs7">160 × 120 RGB</td></tr>
-                <tr data-page-node-id="59mOnysBGDnV3HBGxhnMkT"><td data-page-node-id="D9JiMYKSLjlggjuf8ZVIMd">量化</td><td data-page-node-id="bobEBfQzDCRRbsbSx0mv6R">INT8（训练后量化）</td></tr>
-                <tr data-page-node-id="9l95DyC9l8O4SJUgfFdvED"><td data-page-node-id="cbbUJjw1BLVQHChuhTa3cY">Flash 占用</td><td data-page-node-id="vZ0VCAnUflb5F2bpcAk1Ws">412 KB / 4 MB</td></tr>
-                <tr data-page-node-id="xgUPGX1UESqqyvYvHPmaPR"><td data-page-node-id="geWXNeghlvYn2ARaORFuMc">RAM 峰值</td><td data-page-node-id="DtiXn6Af1lNIfYm68NEN0q">186 KB / 320 KB</td></tr>
-                <tr data-page-node-id="5y3FPKwEnfYfOgp9oL5CdB"><td data-page-node-id="XJxMFaTC2DcdQ4x0h5AVSb">平均推理</td><td data-page-node-id="R5lc8IUMWmiL4UpwFQA1nX">196 ms <i>（设计目标，未实测）</i></td></tr>
-                <tr data-page-node-id="9ThtwysMN3NXBcpkzNOUaa"><td data-page-node-id="Mdk2FzFXTTfg70yMKNkFnO">训练样本</td><td data-page-node-id="f7EefBoODHAC5FCGSColu8">3 类场景 × 420 张 + 负样本 300 张</td></tr>
-                <tr data-page-node-id="bUhGI4MX4AJhYDeUwPFNEf"><td data-page-node-id="zhETVKzi8UGPmU2vPogSEJ">隐私</td><td data-page-node-id="ahbrmgYE1BrmOflCJDG5I0">图像仅在 RAM 中处理，不写入 SD、不上传</td></tr>
+                <tr><td>部署状态</td><td><span class="badge ok">运行中</span> ESP32-CAM 拍照 → 自建 FastAPI 识别</td></tr>
+                <tr data-page-node-id="UVChdbBpCO0LCBYh66BsoK"><td data-page-node-id="60Z402HGIhUyAOF5RaE3B4">架构</td><td data-page-node-id="c8K6A7gacCGCAQfmyCz9tb">ESP32-CAM 采集 + 服务端 YOLOv8n（COCO 80 类），非端侧推理</td></tr>
+                <tr data-page-node-id="t6JCD2haWPwEvo7E3DHILp"><td data-page-node-id="HziZeVbUGYzZVhtM4AVLKd">输入</td><td data-page-node-id="Y5grWfycYy4HWTR3GQMVs7">320 × 240 RGB（QVGA，JPEG）</td></tr>
+                <tr data-page-node-id="59mOnysBGDnV3HBGxhnMkT"><td data-page-node-id="D9JiMYKSLjlggjuf8ZVIMd">推理位置</td><td data-page-node-id="bobEBfQzDCRRbsbSx0mv6R">服务器 GPU（PyTorch / Ultralytics）</td></tr>
+                <tr data-page-node-id="9l95DyC9l8O4SJUgfFdvED"><td data-page-node-id="cbbUJjw1BLVQHChuhTa3cY">实测推理</td><td data-page-node-id="vZ0VCAnUflb5F2bpcAk1Ws">16–36 ms / 帧（见 `/latest` 的 `ms` 字段）</td></tr>
+                <tr data-page-node-id="xgUPGX1UESqqyvYvHPmaPR"><td data-page-node-id="geWXNeghlvYn2ARaORFuMc">上传频率</td><td data-page-node-id="DtiXn6Af1lNIfYm68NEN0q">约 1.5 秒一帧（`SEND_INTERVAL 1500ms`）</td></tr>
+                <tr data-page-node-id="5y3FPKwEnfYfOgp9oL5CdB"><td data-page-node-id="XJxMFaTC2DcdQ4x0h5AVSb">模型</td><td data-page-node-id="R5lc8IUMWmiL4UpwFQA1nX">yolov8n.pt 官方预训练权重（COCO），未自训</td></tr>
+                <tr data-page-node-id="9ThtwysMN3NXBcpkzNOUaa"><td data-page-node-id="Mdk2FzFXTTfg70yMKNkFnO">实时大屏</td><td data-page-node-id="f7EefBoODHAC5FCGSColu8">`http://10.1.88.112:8001/`（类别 / 置信度 / 耗时 / 帧数）</td></tr>
+                <tr data-page-node-id="bUhGI4MX4AJhYDeUwPFNEf"><td data-page-node-id="zhETVKzi8UGPmU2vPogSEJ">隐私</td><td data-page-node-id="ahbrmgYE1BrmOflCJDG5I0">只进自建服务器，0 次第三方云调用；画面不进数据库</td></tr>
               </table>
             </div>
           </div>
@@ -559,13 +559,13 @@
               <div class="flow" data-page-node-id="1jaMZYz4XW0WqKryE6jQ7O">
                 <div class="fl-node" data-page-node-id="VOjyl2e2CTH1Sdi0IrrNWm"><b data-page-node-id="xyVP0R1AE4zQ1S6wUSqG7b">传感器</b><span data-page-node-id="gDYcN0udM8WiNQ8J7U0LCw">3×超声波 / IMU / 光敏</span></div>
                 <div class="fl-arrow" data-page-node-id="unMt1uGTxDbAtX3bsv6sU0">→</div>
-                <div class="fl-node" data-page-node-id="YVIJ0pcNv0M2m24NFAu8yK"><b data-page-node-id="XcbzCWarSG8gKpW02EogIJ">ESP32-CAM</b><span data-page-node-id="KCLF3uEppuCpEUmiel7jf1">端侧 YOLOv8n 推理</span></div>
+                <div class="fl-node" data-page-node-id="YVIJ0pcNv0M2m24NFAu8yK"><b data-page-node-id="XcbzCWarSG8gKpW02EogIJ">ESP32-CAM</b><span data-page-node-id="KCLF3uEppuCpEUmiel7jf1">320×240 拍照上传</span></div>
                 <div class="fl-arrow" data-page-node-id="hg97wKW6WMuCkVmEZ8vAaH">→</div>
-                <div class="fl-node" data-page-node-id="6kmyhpaf8AflgzyCNAXqiF"><b data-page-node-id="hqF5UPeUS1uR5PbZ3saD5I">手机本地</b><span data-page-node-id="PECjQG2y9P3j37VNQyr88I">BLE · 加密存储</span></div>
+                <div class="fl-node" data-page-node-id="6kmyhpaf8AflgzyCNAXqiF"><b data-page-node-id="hqF5UPeUS1uR5PbZ3saD5I">自建服务器</b><span data-page-node-id="PECjQG2y9P3j37VNQyr88I">YOLOv8n 推理 · 识别大屏</span></div>
                 <div class="fl-arrow muted" data-page-node-id="A76SBs1lXuMfK7kjazduLF">⇢</div>
-                <div class="fl-node muted" data-page-node-id="fTOjc175B7HuTM8PA1HGT9"><b data-page-node-id="m7dUvy8E5nLMxa4svWfApi">云端</b><span data-page-node-id="wdSZhmUHZkXKhB3UeVbmbA">仅匿名崩溃日志（可选）</span></div>
+                <div class="fl-node muted" data-page-node-id="fTOjc175B7HuTM8PA1HGT9"><b data-page-node-id="m7dUvy8E5nLMxa4svWfApi">公网隧道</b><span data-page-node-id="wdSZhmUHZkXKhB3UeVbmbA">Cloudflare · 手机远程看大屏</span></div>
               </div>
-              <p class="hint" data-page-node-id="BvtuyUw5excXzaQAO8Pm3a">图像帧在第二步就被丢弃，只有类别标签与置信度继续向下传递。整条链路不经过任何第三方。</p>
+              <p class="hint" data-page-node-id="BvtuyUw5excXzaQAO8Pm3a">图片进自建服务器推理后只在内存保留最新一帧，不写数据库、不经过任何第三方云。公网隧道只用于远程查看。</p>
             </div>
           </div>
         </div>

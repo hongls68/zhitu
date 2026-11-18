@@ -23,7 +23,7 @@
     card.className = 'ai-card';
     card.setAttribute('aria-label', 'AI 场景识别结果');
     card.innerHTML =
-      '<div class="ai-head"><b>YOLOv8n 场景识别</b><em>端侧视觉推理 · 4 分类</em></div>' +
+      '<div class="ai-head"><b>YOLOv8n 场景识别</b><em>服务端推理 · COCO 80 类</em></div>' +
       '<div class="ai-top"><span class="tag">TOP 1</span><span class="name" id="aiTopName">—</span>' +
       '<span class="conf" id="aiTopConf">—</span></div>' +
       '<div id="aiBars"></div>' +

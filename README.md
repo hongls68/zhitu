@@ -240,13 +240,13 @@ python android/build_apk.py        # 需 Android SDK；debug.keystore 会自动�
 - **三端网页**：首页 / 使用者 / 家属 / 开发者 / 接入硬件 + 登录注册（纯前端账号）
 - **安卓 APP**：`android/` 原生 Java 源码（蓝牙 / WebSocket / 语音播报 / 地图）
 - **部署脚本**：`deploy/` nginx + HTTPS 一键部署；`server/relay.js` WebSocket 中转
-- **内网穿透**：Cloudflare Tunnel，任何 WiFi 都能演示
+- **内网穿透**：Cloudflare Tunnel，任何 WiFi 都能演示（当前地址见 `docs/27`，每次重启会变）
 
 ### 未完成（答辩时照实说）
 
 | 项 | 状态 |
 |---|---|
-| 摔倒触发实测 | 阈值定了，但没真摔过（`FALL_ENABLE 0` 演示版暂不开启） |
+| 摔倒触发实测 | 已启用（`FALL_ENABLE 1`）+ 马达振动屏蔽防误报；**待真摔复核**（误报就把 `IMPACT_G 2.5→3.0`） |
 | 节奏可辨识度 | 目标 5 人 × 30 组、正确率 90%；现状：未系统测试 |
 | 模块装配 | 已装在 PVC 管上，但电子件外露、未包覆外壳 |
 | 防水 / 续航 | 未验证 |

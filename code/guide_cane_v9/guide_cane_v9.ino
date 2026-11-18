@@ -97,7 +97,12 @@ struct Track {
 
 /* 网页兼容层：帧率与中文调试行 */
 #define OUT_MS    200     // 10 Hz，和网页仪表刷新一致
-#define DEBUG_CN  0       // 1 = 同时打印中文调试行（会被网页算成坏帧）
+/* 串口输出：
+   - 机器帧 F=... 是网页/cam_uploader 的协议，键名不能改（改了网页全断）。
+   - 中文行给人看，不带 '='，cam_uploader 的 pollUno 只收带 '=' 的行，互不干扰。
+   想只留机器帧（接网页时）就把 HUMAN_LOG 改 0。 */
+#define HUMAN_LOG  1       // 1 = 每 500ms 打印一行人话（默认开，串口监视器直接能读）
+#define DEBUG_CN  HUMAN_LOG  // 兼容旧宏名
 #define MOTOR_R    13     // 右侧马达
 #define MOTOR_L    4      // 左侧马达
 #define PIN_R      11   // D11 接 R
@@ -387,23 +392,48 @@ void loop() {
     emitFrame();
   }
 
-#if DEBUG_CN
+#if HUMAN_LOG
   if (now - lastPrint >= 500) {
     lastPrint = now;
-    Serial.print("前:"); Serial.print(sonarFront);
-    Serial.print(" 左:"); Serial.print(sonarLeft);
-    Serial.print(" 右:"); Serial.print(sonarRight);
-    Serial.print(" 光:"); Serial.print(lightLevel);
-    Serial.print(" 握持:"); Serial.print(handOnCane ? 1 : 0);
-    Serial.print(" IR:"); Serial.print(irDc);
-    Serial.print(" 方位:"); Serial.print(hapDir);
-    Serial.print(" 档位:"); Serial.print(hapLevel);
-    Serial.print(" 前速:"); Serial.print(trackF.speed, 1);
-    Serial.print(" TTC:"); Serial.println(timeToCollision(trackF, sonarFront), 1);
+    printHumanLine();
   }
 #else
   lastPrint = now;
 #endif
+}
+
+/* 人话行：把机器数值翻译成普通人一眼能懂的状态。
+   400cm = 超声波没回波（开阔/超出量程），显示成「开阔」而不是吓人的 400。 */
+static void printHumanLine() {
+  const char* dirName[] = {"无", "左侧", "右侧", "正前"};
+  const char* lvlName[] = {"无", "远", "中", "近"};
+
+  Serial.print("["); Serial.print(millis() / 1000); Serial.print("s] ");
+
+  Serial.print("前方");
+  if (sonarFront < 0) Serial.print("开阔");
+  else { Serial.print(sonarFront); Serial.print("cm"); }
+  Serial.print(" · 左");
+  if (sonarLeft < 0) Serial.print("开阔");
+  else { Serial.print(sonarLeft); Serial.print("cm"); }
+  Serial.print(" · 右");
+  if (!HAS_RIGHT || sonarRight < 0) Serial.print("未装");
+  else { Serial.print(sonarRight); Serial.print("cm"); }
+
+  Serial.print(" | ");
+  Serial.print(lightLevel > DARK_LEVEL ? "夜间" : "白天");
+  Serial.print("(光"); Serial.print(lightLevel); Serial.print(")");
+  Serial.print(" · ");
+  Serial.print(handOnCane ? "握持中" : "无人握持");
+
+  Serial.print(" | 提示:");
+  if (hapLevel == 0) Serial.print("安全");
+  else { Serial.print(dirName[hapDir]); Serial.print(lvlName[hapLevel]); Serial.print("障碍"); }
+
+  if (fallPhase == 1) Serial.print(" | !!疑似摔倒 倒计时");
+  else if (fallPhase == 2) Serial.print(" | !!摔倒报警 拍3下取消");
+
+  Serial.println();
 }
 
 // ========== 超声波 ==========

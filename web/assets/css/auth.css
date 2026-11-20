@@ -21,7 +21,7 @@
 /* ---------------- 左：品牌陈述 ---------------- */
 .auth-left{
   position:relative;
-  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
   padding:44px 52px 34px;
   border-right:1px solid var(--line);
   overflow:hidden;
@@ -58,7 +58,8 @@
   color:var(--tx-4);letter-spacing:.14em;
 }
 
-.au-hero{margin:0;padding:0;max-width:500px;width:100%;}
+/* 左栏文字整体水平居中：标题、要点都收在中间，不再贴左边留一大片空 */
+.au-hero{margin:0;padding:0;max-width:560px;width:100%;text-align:center;}
 .au-kicker{
   display:inline-flex;align-items:center;gap:8px;
   margin:0 0 20px;padding:6px 13px 6px 11px;
@@ -71,11 +72,11 @@
 }
 .au-title span{display:block;color:var(--tx-3);font-size:24px;font-weight:400;letter-spacing:-.01em;margin-top:18px;line-height:1.66;}
 .au-points{
-  margin:32px 0 0;padding:0;list-style:none;
-  display:flex;flex-direction:column;gap:14px;
+  margin:32px auto 0;padding:0;list-style:none;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
   font-size:15.5px;color:var(--tx-2);
 }
-.au-points li{display:flex;align-items:flex-start;gap:10px;}
+.au-points li{display:flex;align-items:flex-start;gap:10px;text-align:left;}
 .au-points li::before{
   content:'';flex:0 0 auto;width:14px;height:1.5px;margin-top:11px;
   background:var(--amber);border-radius:2px;opacity:.75;

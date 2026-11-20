@@ -449,34 +449,35 @@ html.fx .fx-line{display:block;overflow:hidden;padding-bottom:.10em;margin-botto
 html.fx .fx-line-in{
   display:inline-block;
   transform:translateY(112%);
-  transition:transform .82s var(--ease-reveal);
+  transition:transform .62s var(--ease-reveal);
 }
 html.fx.fx-ready .fx-line-in{transform:translateY(0);}
 
-html.fx .fx-rise{opacity:0;translate:0 16px;}
+html.fx .fx-rise{opacity:0;translate:0 14px;}
 html.fx.fx-ready .fx-rise{
   opacity:1;translate:0 0;
-  transition:opacity .85s var(--ease-reveal) var(--d,0ms),
-             translate .85s var(--ease-reveal) var(--d,0ms);
+  transition:opacity .6s var(--ease-reveal) var(--d,0ms),
+             translate .6s var(--ease-reveal) var(--d,0ms);
 }
 
-/* 首屏视觉：杖先立起来，雷达再展开 */
-html.fx .cane{opacity:0;translate:0 30px;scale:.975;}
+/* 首屏视觉：杖先立起来，雷达再展开。
+   时长压到 0.6s 级：2 秒以上的入场在演示现场像"页面卡住了"，专业站不超过 1 秒。 */
+html.fx .cane{opacity:0;translate:0 20px;scale:.985;}
 html.fx.fx-ready .cane{
   opacity:1;translate:0 0;scale:1;
-  transition:opacity 1s var(--ease-reveal) .1s,
-             translate 1s var(--ease-reveal) .1s,
-             scale 1.15s var(--ease-reveal) .1s;
+  transition:opacity .55s var(--ease-reveal) .06s,
+             translate .55s var(--ease-reveal) .06s,
+             scale .7s var(--ease-reveal) .06s;
 }
-html.fx .radar{opacity:0;scale:.94;}
+html.fx .radar{opacity:0;scale:.97;}
 html.fx.fx-ready .radar{
   opacity:1;scale:1;
-  transition:opacity .95s var(--ease-reveal) .26s,scale 1.2s var(--ease-reveal) .26s;
+  transition:opacity .55s var(--ease-reveal) .14s,scale .7s var(--ease-reveal) .14s;
 }
-html.fx .float-tag{opacity:0;translate:0 8px;}
+html.fx .float-tag{opacity:0;translate:0 6px;}
 html.fx.fx-ready .float-tag{
   opacity:1;translate:0 0;
-  transition:opacity .8s var(--ease-reveal) .75s,translate .8s var(--ease-reveal) .75s;
+  transition:opacity .5s var(--ease-reveal) .36s,translate .5s var(--ease-reveal) .36s;
 }
 
 /* 雷达扫描头：一颗小点沿圆周走，9s 一圈。浅底上放扇形一定显廉价，一个点就够了 */

@@ -149,6 +149,17 @@ input,select{font-family:inherit;}
 }
 .skip:focus{top:10px;outline:3px solid var(--amber);outline-offset:2px;}
 
+/* 键盘焦点环：只在键盘操作时出现，鼠标点击不显示。
+   专业站标配——评委若用 Tab 键浏览，每个可点元素都要看得见焦点在哪。 */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid var(--amber);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+/* 文字选中态：默认蓝底在暖白设计里很跳，统一成品牌色 */
+::selection{background:var(--amber-glow);color:var(--tx);}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{
     animation-duration:.01ms !important;

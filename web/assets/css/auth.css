@@ -21,12 +21,16 @@
 /* ---------------- 左：品牌陈述 ---------------- */
 .auth-left{
   position:relative;
-  display:flex;flex-direction:column;justify-content:space-between;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
   padding:44px 52px 34px;
   border-right:1px solid var(--line);
   overflow:hidden;
   background:var(--bg-0);
 }
+/* 品牌与页脚钉在上下两端，中间 hero 真正垂直居中——
+   原先 space-between + hero margin:auto 双重作用会把文字挤偏上、显得空。 */
+.auth-left > .au-brand{position:absolute;top:44px;left:52px;}
+.auth-left > .au-meta{position:absolute;bottom:34px;left:52px;right:52px;}
 .auth-left::before{
   content:'';position:absolute;inset:0;pointer-events:none;
   background:
@@ -54,7 +58,7 @@
   color:var(--tx-4);letter-spacing:.14em;
 }
 
-.au-hero{margin:auto;padding:0;max-width:500px;}
+.au-hero{margin:0;padding:0;max-width:500px;width:100%;}
 .au-kicker{
   display:inline-flex;align-items:center;gap:8px;
   margin:0 0 20px;padding:6px 13px 6px 11px;

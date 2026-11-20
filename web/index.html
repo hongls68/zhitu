@@ -15,8 +15,8 @@
 <link rel="stylesheet" href="assets/css/extras.css">
 <script>
 /* 首帧之前先挂 fx 标记，避免「先看见再隐藏」的闪动。
-   兜底：2.2 秒后还没有 fx-ready —— 说明脚本没加载或卡住了 —— 立刻把页面放出来，
-   动画可以没有，内容不能看不见。 */
+   兜底：1 秒后还没有 fx-ready —— 说明脚本没加载或卡住了 —— 立刻把页面放出来，
+   动画可以没有，内容不能看不见。1 秒是演示现场能容忍的最长空白。 */
 (function () {
   var h = document.documentElement;
   try {
@@ -26,7 +26,7 @@
   setTimeout(function () {
     if (!window.__fxReady) h.classList.remove('fx');
     else if (!h.classList.contains('fx-ready')) h.classList.add('fx-ready');
-  }, 2200);
+  }, 1000);
 })();
 </script>
 </head>

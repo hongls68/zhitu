@@ -36,7 +36,7 @@
 
   /* ---------------- 1. 首屏标题：逐字遮罩 ---------------- */
   /* 每个汉字单独一个裁剪盒，从下方 115% 推上来。比整行推入更"编辑"，
-     也更贵一点：9 个字错开 38ms，总时长约 1.35s。
+     也更贵一点：9 个字错开 16ms，总时长约 0.6s——演示现场入场超过 1 秒会像卡住。
      给读屏留 aria-label 全文，逐字结构对辅助技术隐藏，避免逐字停顿。 */
   function splitHeroGlyphs() {
     var h1 = document.querySelector('.hero h1');
@@ -66,7 +66,7 @@
               var inner = document.createElement('span');
               inner.className = 'fx-g-in';
               inner.textContent = ch;
-              inner.style.transitionDelay = (80 + n * 26) + 'ms';
+              inner.style.transitionDelay = (40 + n * 16) + 'ms';
               box.appendChild(inner);
               frag.appendChild(box);
               n++;

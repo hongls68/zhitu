@@ -256,27 +256,34 @@ python android/build_apk.py        # 需 Android SDK；debug.keystore 会自动�
 
 ## 目录结构
 
+> 完整索引（含"演示时看哪个文件"）见 [`docs/44_项目结构地图.md`](docs/44_项目结构地图.md)。
+
 ```
 知途/
-├── code/
-│   ├── config.h            ← WiFi / 上报地址唯一真源，改这里
-│   ├── guide_cane_v9/      ← 主固件，烧这个
-│   ├── zhitu_uploader/     ← ESP32 上传到服务器（演示用）
-│   ├── zhitu_bridge_ws/    ← ESP32 热点桥（局域网备用）
-│   ├── cam_uploader/       ← 摄像头拍照识别
-│   ├── guide_cane_s3/      ← ESP32-S3 版
-│   ├── i2c_scan/           ← I2C 扫描（MPU6050 排查用）
-│   └── test_*/             ← 单模块测试程序
-├── web/                    网页 + PWA + APK（2026-11 换为纯前端账号版）
+├── code/              固件唯一源头
+│   ├── config.h         ← WiFi / 服务器地址唯一真源，改这里再 sync_config.py
+│   ├── guide_cane_v9/   ★ Uno 主固件（正常烧这个）
+│   ├── cam_uploader/    ★ ESP32-CAM：拍照识别 + 读 Uno 串口上传遥测
+│   ├── guide_cane_s3/   ESP32-S3 版（备用，引脚不同别烧错）
+│   ├── test_hr/         MAX30102 心率测试（验完烧回 uno）
+│   └── test_* / i2c_scan/  单模块测试
+├── web/                网页 + PWA（SW v20）★ 入口 /web/
 ├── server/
-│   ├── main.py             FastAPI + SQLite + YOLOv8n
-│   └── relay.js            静态站 + WebSocket 中转（零依赖 Node）
-├── android/                安卓 APP 原生源码
-├── deploy/                 nginx / HTTPS 一键部署脚本
-├── docs/                   文档（编号 00–43，按用途分组）
-├── tools/                  调试脚本、PPT 生成、配置同步
-├── assets/                 产品图
-└── archive/                归档：旧固件、测试程序
+│   ├── main.py         FastAPI + SQLite + YOLOv8n（改它要重启服务）
+│   └── relay.js        静态站 + WebSocket 中转
+├── android/            安卓 APP 原生 Java 源码
+├── deploy/             部署脚本 / APK / 网页包 / 演示二维码
+├── docs/               文档（编号 00–44，按用途分组）
+│   ├── 26_演示前采购清单与倒排计划.md
+│   ├── 28_答辩口径统一表.md
+│   ├── 29_商业化_供应链与AI路线图.md
+│   ├── 30_网页演示演讲词.md
+│   └── 44_项目结构地图.md
+├── tools/              烧录 / 配置同步 / 二维码 / PPT 生成
+├── assets/             产品图
+├── 材料包/             给老师的成品（HTML + PDF）
+├── archive/            归档：旧固件、旧服务端（勿改）
+└── .workbuddy-ai/memory/  工作日志（不进 git）
 ```
 
 ---
@@ -292,7 +299,11 @@ python android/build_apk.py        # 需 Android SDK；debug.keystore 会自动�
 | **照着接线** | [`docs/08_接线表.md`](docs/08_接线表.md) |
 | **配公网访问** | [`docs/09_公网访问.md`](docs/09_公网访问.md) |
 | 烧录后怎么验收 | [`docs/23_上板调试清单.md`](docs/23_上板调试清单.md) |
-| 准备答辩 | [`docs/12_PPT演讲稿.md`](docs/12_PPT演讲稿.md) |
+| **准备答辩（演讲词 + 口径）** | [`docs/30_网页演示演讲词.md`](docs/30_网页演示演讲词.md) · [`docs/28_答辩口径统一表.md`](docs/28_答辩口径统一表.md) |
+| 演示前采购与倒排计划 | [`docs/26_演示前采购清单与倒排计划.md`](docs/26_演示前采购清单与倒排计划.md) |
+| 商业 / 供应链 / AI 规划 | [`docs/29_商业化_供应链与AI路线图.md`](docs/29_商业化_供应链与AI路线图.md) |
+| **找文件 / 结构索引** | [`docs/44_项目结构地图.md`](docs/44_项目结构地图.md) |
+| 准备答辩（PPT 稿） | [`docs/12_PPT演讲稿.md`](docs/12_PPT演讲稿.md) |
 | 查成本与进度 | [`docs/32_项目管理文档.docx`](docs/32_项目管理文档.docx) |
 
 ---

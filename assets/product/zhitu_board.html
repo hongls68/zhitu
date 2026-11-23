@@ -40,19 +40,21 @@ body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:#eef0f
 .tagline small{ display:block; font-size:11px; color:#7d93a6; letter-spacing:2px; margin-top:8px; font-weight:400; }
 
 /* ===== 右栏 ===== */
-.right { position:absolute; left:1000px; top:0; width:920px; height:1200px; padding:56px 48px 0 20px; }
+.right { position:absolute; left:1000px; top:0; width:920px; height:1200px; padding:44px 48px 0 20px; }
 .sec { font-size:20px; font-weight:800; color:#16324f; margin-bottom:16px; }
 .sec::before{ content:""; display:inline-block; width:5px; height:18px; background:#2e8b8b; border-radius:3px; margin-right:8px; vertical-align:-2px; }
-.hlgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.hlgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
 .hl { background:#fff; border-radius:14px; padding:16px; box-shadow:0 4px 14px rgba(22,50,79,.05); border:1px solid #e3e8ee; }
-.hl .art { height:92px; border-radius:10px; background:linear-gradient(135deg,#e8edf2,#dfe6ec); position:relative; overflow:hidden; margin-bottom:12px; }
+.hl .art { height:80px; border-radius:10px; background:linear-gradient(135deg,#e8edf2,#dfe6ec); position:relative; overflow:hidden; margin-bottom:12px; }
 .hl .art svg{ position:absolute; inset:0; width:100%; height:100%; }
 .hl b { font-size:15.5px; color:#16324f; display:block; }
 .hl p { font-size:12px; color:#6b8194; margin-top:5px; line-height:1.6; }
-.row2 { display:flex; gap:16px; margin-top:28px; }
+.row2 { display:flex; gap:16px; margin-top:20px; }
 .sense { flex:1.25; background:#fff; border-radius:14px; padding:20px; box-shadow:0 4px 14px rgba(22,50,79,.05); border:1px solid #e3e8ee; }
 .sense .wrap { display:flex; gap:16px; }
-.sense .crop { width:172px; height:172px; border-radius:12px; background-image:url('zhitu_premium_产品图.png'); background-size:250%; background-position:20% 8%; flex:none; }
+.sense .schema { width:158px; height:158px; border-radius:12px; background:linear-gradient(140deg,#eef2f6,#e0e8ef); flex:none; position:relative; }
+.sense .schema svg { position:absolute; inset:0; width:100%; height:100%; }
+.sense .num { display:inline-flex; width:18px; height:18px; border-radius:50%; background:#2e8b8b; color:#fff; font-size:11px; font-weight:700; align-items:center; justify-content:center; margin-right:7px; vertical-align:-3px; }
 .sense ul { list-style:none; }
 .sense li { font-size:13px; color:#42586b; margin-bottom:13px; line-height:1.45; }
 .sense li b { color:#16324f; font-size:13.5px; display:block; }
@@ -64,12 +66,12 @@ body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:#eef0f
 .phone { width:68px; height:126px; border-radius:13px; background:#16324f; padding:5px; box-shadow:0 6px 14px rgba(22,50,79,.2); }
 .phone .scr { width:100%; height:100%; border-radius:9px; background:#f4f6f8; position:relative; overflow:hidden; }
 .phone .scr svg{ width:100%; height:100%; }
-.row3 { display:flex; gap:16px; margin-top:28px; }
+.row3 { display:flex; gap:16px; margin-top:20px; }
 .dimbox { flex:1; background:#fff; border-radius:14px; padding:18px; box-shadow:0 4px 14px rgba(22,50,79,.05); border:1px solid #e3e8ee; }
-.dimbox svg{ width:100%; height:200px; }
+.dimbox svg{ width:100%; height:185px; }
 .specbox { flex:1.4; background:#fff; border-radius:14px; padding:20px 24px; box-shadow:0 4px 14px rgba(22,50,79,.05); border:1px solid #e3e8ee; }
 .specbox table{ width:100%; border-collapse:collapse; font-size:13px; }
-.specbox td{ padding:10px 2px; color:#42586b; border-bottom:1px dashed #e3e8ee; }
+.specbox td{ padding:8px 2px; color:#42586b; border-bottom:1px dashed #e3e8ee; }
 .specbox td:nth-child(odd){ color:#8aa0b2; width:68px; }
 .specbox td:nth-child(even){ color:#16324f; font-weight:600; }
 </style>
@@ -82,15 +84,15 @@ body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:#eef0f
     <div class="brand">知途 <span>ZhiTu</span></div>
     <div class="subtitle">AI 引路杖 · 智能导盲杖设计</div>
     <div class="slogan">主动感知 · 触觉反馈 · 安全出行</div>
-    <div class="intro">知途是一款融合多传感器感知、AI 识别与触觉反馈的智能导盲杖。三路超声波与摄像头提前感知障碍、台阶与路况，通过节奏化振动实时传递方向与紧急度，帮助视障人士安全、独立、自信地出行。</div>
+    <div class="intro">知途是一款融合多传感器感知、AI 识别与触觉反馈的智能导盲杖。三路超声波与摄像头提前感知障碍与路况，通过节奏化振动实时传递方向与紧急度，帮助视障人士安全、独立、自信地出行。</div>
     <div class="featlist">
-      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 7-7M19 12a7 7 0 0 1-7 7"/></svg></div><div><b>主动感知</b><p>三路超声波 + AI 视觉，提前识别障碍与台阶</p></div></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 7-7M19 12a7 7 0 0 1-7 7"/></svg></div><div><b>主动感知</b><p>三路超声波 + AI 视觉，提前识别障碍与路况</p></div></div>
       <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h3l2-6 3 12 2-9 2 3h4"/></svg></div><div><b>触觉语言</b><p>哒-哒=左 · 哒——=右 · 哒哒哒=前方，无需低头</p></div></div>
-      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><div><b>TTC 分级预警</b><p>按剩余碰撞时间分慢 / 中 / 急三档，越近越急</p></div></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><div><b>三档节奏预警</b><p>慢 / 中 / 急三档振动节奏，障碍越近节奏越急</p></div></div>
       <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v10M8 9l4 4 4-4"/><circle cx="12" cy="19" r="2"/></svg></div><div><b>摔倒报警</b><p>六轴陀螺仪检测，3 秒倒计时，拍打 3 下可取消</p></div></div>
       <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 4a7 7 0 0 1 7 7c0 4-7 9-7 9s-7-5-7-9a7 7 0 0 1 7-7z"/><path d="M9 9l6 6"/></svg></div><div><b>离线可用</b><p>避障、报警全部本地运行，安全不依赖网络</p></div></div>
       <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg></div><div><b>夜间安全</b><p>光敏检测天黑自动点亮警示灯带，让别人看见你</p></div></div>
-      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v6c0 5-7 8-7 8s-7-3-7-8V7z"/></svg></div><div><b>轻量化设计</b><p>铝合金杖身约 450g，重心靠下，长时间握持不累</p></div></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v6c0 5-7 8-7 8s-7-3-7-8V7z"/></svg></div><div><b>握持感知</b><p>实时感知握持状态，离手自动向家人提醒</p></div></div>
     </div>
     <div class="quote">
       <b>把环境翻译成触觉，把独立还给用户。</b>
@@ -100,7 +102,7 @@ body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:#eef0f
 
   <!-- 中栏 -->
   <div class="center">
-    <img class="heroimg" src="zhitu_premium_产品图.png">
+    <img class="heroimg" src="zhitu_premium_7字款_产品图.png">
     <svg class="leaders" viewBox="0 0 520 1200">
       <!-- 连接线 -->
       <g fill="none" stroke="#8fa3b5" stroke-width="1.2">
@@ -137,11 +139,11 @@ body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:#eef0f
   <div class="right">
     <div class="sec">功能亮点</div>
     <div class="hlgrid">
-      <div class="hl"><div class="art"><svg viewBox="0 0 120 74"><path d="M0 66h30v-14h24v-14h24v-14h48" fill="none" stroke="#16324f" stroke-width="3"/><path d="M14 40a16 16 0 0 1 12-10M10 48a24 24 0 0 1 20-16" fill="none" stroke="#2e8b8b" stroke-width="2.4" stroke-linecap="round"/><circle cx="60" cy="20" r="3" fill="#d97a2b"/></svg></div><b>台阶识别</b><p>向下测距，提前预警高差与坑洞，避免踩空</p></div>
+      <div class="hl"><div class="art"><svg viewBox="0 0 120 74"><path d="M60 66V26" stroke="#16324f" stroke-width="4" stroke-linecap="round"/><path d="M60 26H40" stroke="#16324f" stroke-width="6" stroke-linecap="round"/><path d="M34 44a16 16 0 0 1 0-18M26 50a24 24 0 0 1 0-30" fill="none" stroke="#2e8b8b" stroke-width="2.2" stroke-linecap="round"/><path d="M86 44a16 16 0 0 0 0-18M94 50a24 24 0 0 0 0-30" fill="none" stroke="#d97a2b" stroke-width="2.2" stroke-linecap="round"/><circle cx="60" cy="60" r="5" fill="none" stroke="#16324f" stroke-width="2"/></svg></div><b>三路避障</b><p>前 / 左 / 右三路超声波，2–400cm 实时测距</p></div>
       <div class="hl"><div class="art"><svg viewBox="0 0 120 74"><path d="M20 74V44m20 30V44m20 30V44m20 30V44m20 30V44" stroke="#b9c6d3" stroke-width="1"/><path d="M8 30h104" stroke="#8fa3b5" stroke-width="1.4" stroke-dasharray="6 5"/><circle cx="86" cy="22" r="9" fill="none" stroke="#16324f" stroke-width="2.4"/><path d="M86 22v-6m0 6l5 3" stroke="#16324f" stroke-width="2"/><path d="M30 52c4-8 10-8 14 0" fill="none" stroke="#2e8b8b" stroke-width="2.4"/><rect x="34" y="52" width="10" height="8" rx="2" fill="#2e8b8b"/></svg></div><b>障碍识别</b><p>AI 识别行人、车辆、路障，蜂鸣短提示不扰听觉</p></div>
       <div class="hl"><div class="art"><svg viewBox="0 0 120 74"><path d="M60 66V20" stroke="#16324f" stroke-width="4" stroke-linecap="round"/><path d="M60 20H36" stroke="#16324f" stroke-width="6" stroke-linecap="round"/><path d="M44 34a14 14 0 0 0-10 10M50 30a20 20 0 0 0-16 16" fill="none" stroke="#2e8b8b" stroke-width="2.4" stroke-linecap="round"/><path d="M76 34a14 14 0 0 1 10 10M70 30a20 20 0 0 1 16 16" fill="none" stroke="#d97a2b" stroke-width="2.4" stroke-linecap="round"/></svg></div><b>方向引导</b><p>左右节奏振动提示避让方向，像导盲犬的牵引</p></div>
       <div class="hl"><div class="art"><svg viewBox="0 0 120 74"><path d="M20 60h84" stroke="#8fa3b5" stroke-width="1.6"/><circle cx="42" cy="40" r="7" fill="none" stroke="#16324f" stroke-width="2.4"/><path d="M42 47l-8 13m8-13l10 12m-18-26l-12-6m30 4l12-8" stroke="#16324f" stroke-width="2.4" stroke-linecap="round"/><circle cx="90" cy="26" r="13" fill="rgba(192,57,43,.12)" stroke="#c0392b" stroke-width="2"/><text x="90" y="30" font-size="10" fill="#c0392b" text-anchor="middle" font-weight="700">SOS</text></svg></div><b>摔倒报警</b><p>异常姿态 3 秒倒计时，自动通知家人与联系人</p></div>
-      <div class="hl"><div class="art"><svg viewBox="0 0 120 74"><path d="M60 56s-22-14-22-30a11 11 0 0 1 22-2 11 11 0 0 1 22 2c0 16-22 30-22 30z" fill="none" stroke="#c0392b" stroke-width="2.6"/><path d="M38 40h12l5-9 7 16 4-7h16" fill="none" stroke="#2e8b8b" stroke-width="2.2" stroke-linecap="round"/></svg></div><b>心率 · 握持</b><p>MAX30102 监测心率与握持状态，离手即提醒</p></div>
+      <div class="hl"><div class="art"><svg viewBox="0 0 120 74"><circle cx="60" cy="34" r="11" fill="none" stroke="#16324f" stroke-width="2.6"/><circle cx="60" cy="34" r="19" fill="none" stroke="#2e8b8b" stroke-width="1.8" stroke-dasharray="5 7"/><circle cx="60" cy="34" r="27" fill="none" stroke="#2e8b8b" stroke-width="1.2" stroke-dasharray="3 9"/><path d="M60 45v22" stroke="#16324f" stroke-width="3.5" stroke-linecap="round"/></svg></div><b>握持感知</b><p>MAX30102 感知握持状态，离手自动提醒家人</p></div>
       <div class="hl"><div class="art"><svg viewBox="0 0 120 74"><circle cx="60" cy="34" r="16" fill="none" stroke="#2e8b8b" stroke-width="2.4"/><circle cx="60" cy="34" r="26" fill="none" stroke="#2e8b8b" stroke-width="1.4" stroke-dasharray="4 6"/><circle cx="60" cy="34" r="36" fill="none" stroke="#2e8b8b" stroke-width="1" stroke-dasharray="3 8"/><path d="M60 10v6m0 36v6M36 34h-6m54 0h-6" stroke="#2e8b8b" stroke-width="2" stroke-linecap="round"/><path d="M14 62h92" stroke="#16324f" stroke-width="1.4"/></svg></div><b>夜间警示</b><p>天黑自动点亮环形灯带，提升夜间可见性</p></div>
     </div>
 
@@ -149,13 +151,28 @@ body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:#eef0f
       <div class="sense">
         <div class="sec" style="font-size:17px; margin-bottom:14px;">智能感知系统</div>
         <div class="wrap">
-          <div class="crop"></div>
+          <div class="schema">
+            <svg viewBox="0 0 160 160">
+              <path d="M38 44H112" stroke="#16324f" stroke-width="15" stroke-linecap="round"/>
+              <path d="M112 44V52" stroke="#16324f" stroke-width="15" stroke-linecap="round"/>
+              <path d="M112 52V134" stroke="#16324f" stroke-width="8" stroke-linecap="round"/>
+              <path d="M106 134h12v9h-12z" fill="#16324f"/>
+              <circle cx="40" cy="44" r="6" fill="#0d2438"/>
+              <g font-size="10" font-weight="700" text-anchor="middle">
+                <circle cx="34" cy="24" r="9" fill="#2e8b8b"/><text x="34" y="28" fill="#fff">2</text>
+                <circle cx="66" cy="66" r="9" fill="#2e8b8b"/><text x="66" y="70" fill="#fff">1</text>
+                <circle cx="132" cy="74" r="9" fill="#2e8b8b"/><text x="132" y="78" fill="#fff">3</text>
+                <circle cx="86" cy="24" r="9" fill="#d97a2b"/><text x="86" y="28" fill="#fff">4</text>
+                <circle cx="132" cy="122" r="9" fill="#2e8b8b"/><text x="132" y="126" fill="#fff">5</text>
+              </g>
+            </svg>
+          </div>
           <ul>
-            <li><b>超声波传感器 ×3</b>前方 / 左 / 右 实时测距</li>
-            <li><b>AI 视觉模块</b>ESP32-CAM 识别物体与路况</li>
-            <li><b>六轴陀螺仪</b>摔倒检测与姿态感知</li>
-            <li><b>双振动马达</b>节奏化触觉语言输出</li>
-            <li><b>光敏元件</b>夜间自动警示联动</li>
+            <li><b><span class="num">1</span>超声波传感器 ×3</b>前方 / 左 / 右 实时测距</li>
+            <li><b><span class="num">2</span>AI 视觉模块</b>ESP32-CAM 识别物体与路况</li>
+            <li><b><span class="num">3</span>六轴陀螺仪</b>摔倒检测与姿态感知</li>
+            <li><b><span class="num">4</span>双振动马达</b>节奏化触觉语言输出</li>
+            <li><b><span class="num">5</span>光敏元件</b>夜间自动警示联动</li>
           </ul>
         </div>
       </div>
@@ -192,14 +209,15 @@ body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:#eef0f
         </svg>
       </div>
       <div class="specbox">
-        <div class="sec" style="font-size:17px; margin-bottom:10px;">产品参数</div>
+        <div class="sec" style="font-size:17px; margin-bottom:10px;">工业设计目标</div>
         <table>
           <tr><td>重量</td><td>约 450g</td><td>材质</td><td>铝合金 + ABS</td></tr>
           <tr><td>电池</td><td>18650 ×2 · 2600mAh</td><td>续航</td><td>约 8–12 小时</td></tr>
           <tr><td>充电</td><td>Type-C</td><td>连接</td><td>WiFi / 蓝牙 5.0</td></tr>
-          <tr><td>传感器</td><td>超声×3 · 六轴 · 心率 · 光敏</td><td>反馈</td><td>双马达 · 蜂鸣 · RGB</td></tr>
+          <tr><td>传感器</td><td>超声×3 · 六轴 · 握持 · 光敏</td><td>反馈</td><td>双马达 · 蜂鸣 · RGB</td></tr>
           <tr><td>成本</td><td>约 1000 元</td><td>颜色</td><td>曜石黑 / 珍珠白</td></tr>
         </table>
+        <p style="font-size:11px;color:#8aa0b2;margin-top:12px;line-height:1.7;">* 本图为工业设计概念渲染，参数为目标值。当前原型：Arduino Uno + 三路超声波 + 双振动马达 + 六轴陀螺仪 + 握持/光敏传感，固件 v9 已编译烧录。</p>
       </div>
     </div>
   </div>

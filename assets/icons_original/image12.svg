@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="text/ecmascript" fill="none" width="48" zoomAndPan="magnify" style="stroke-opacity: 1.0;" contentStyleType="text/css" viewBox="0 0 48 48" height="48" preserveAspectRatio="xMidYMid meet" version="1.0">
+<path d="M6 14V12C6 8.68629 8.68629 6 12 6H36C39.3137 6 42 8.68629 42 12V14" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke="#1E40AF"/>
+<path d="M32 18V30" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke="#1E40AF"/>
+<path d="M40 20V28" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke="#1E40AF"/>
+<path d="M24 15V33" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke="#1E40AF"/>
+<path d="M16 18V30" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke="#1E40AF"/>
+<path d="M8 20V28" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke="#1E40AF"/>
+<path d="M6 34V36C6 39.3137 8.68629 42 12 42H36C39.3137 42 42 39.3137 42 36V34" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke="#1E40AF"/>
+</svg>

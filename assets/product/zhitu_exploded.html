@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>知途 · 产品爆炸图</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:#eef0f2; }
+.board { width:1920px; height:1200px; background:linear-gradient(160deg,#f6f7f9 0%,#eceef1 100%); position:relative; overflow:hidden; color:#16324f; }
+.board::before{ content:""; position:absolute; right:-200px; top:-200px; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle,rgba(46,139,139,.08),transparent 70%); }
+
+.left { position:absolute; left:0; top:0; width:460px; height:1200px; padding:60px 44px; }
+.brand { font-size:52px; font-weight:800; }
+.brand span{ color:#2e8b8b; }
+.subtitle { font-size:27px; font-weight:700; margin-top:8px; }
+.badge { display:inline-block; margin-top:16px; font-size:15px; font-weight:700; color:#2e8b8b; border:1.5px solid #2e8b8b; border-radius:6px; padding:4px 12px; letter-spacing:1px; }
+.badge em { font-style:normal; color:#8aa0b2; font-size:12px; margin-left:8px; letter-spacing:2px; }
+.intro { font-size:14px; line-height:2; color:#42586b; margin-top:22px; }
+.mods { margin-top:34px; }
+.mod { display:flex; margin-bottom:24px; }
+.mod .n { width:30px; height:30px; border-radius:50%; background:#2e8b8b; color:#fff; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center; flex:none; margin-right:14px; margin-top:2px; }
+.mod b { font-size:16.5px; display:block; margin-bottom:4px; }
+.mod p { font-size:13px; color:#6b8194; line-height:1.65; }
+
+.center { position:absolute; left:460px; top:0; width:660px; height:1200px; }
+.center svg { position:absolute; inset:0; width:660px; height:1200px; }
+
+.right { position:absolute; left:1120px; top:0; width:800px; height:1200px; padding:60px 56px 0 20px; }
+.sec { font-size:20px; font-weight:800; margin-bottom:18px; }
+.sec::before{ content:""; display:inline-block; width:5px; height:18px; background:#2e8b8b; border-radius:3px; margin-right:8px; vertical-align:-2px; }
+.featcard { background:#fff; border-radius:16px; padding:26px 28px; box-shadow:0 4px 14px rgba(22,50,79,.05); border:1px solid #e3e8ee; }
+.frow { display:flex; align-items:flex-start; margin-bottom:20px; }
+.frow:last-child{ margin-bottom:0; }
+.frow .ico { width:42px; height:42px; border-radius:50%; background:#eef4f4; border:1px solid #d5dbe2; display:flex; align-items:center; justify-content:center; flex:none; margin-right:14px; }
+.frow .ico svg{ width:21px; height:21px; stroke:#2e8b8b; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.frow b { font-size:15.5px; display:block; }
+.frow p { font-size:12.5px; color:#6b8194; margin-top:3px; line-height:1.55; }
+.partcard { margin-top:26px; background:#fff; border-radius:16px; padding:24px 28px; box-shadow:0 4px 14px rgba(22,50,79,.05); border:1px solid #e3e8ee; }
+.partcard ol { margin-left:20px; }
+.partcard li { font-size:13.5px; color:#42586b; margin-bottom:11px; }
+.partcard li::marker { color:#2e8b8b; font-weight:700; }
+.note { margin-top:18px; font-size:11px; color:#8aa0b2; line-height:1.7; }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <div class="left">
+    <div class="brand">知途 <span>ZhiTu</span></div>
+    <div class="subtitle">AI 引路杖 · 产品爆炸图</div>
+    <div class="badge">产品爆炸图<em>EXPLODED VIEW</em></div>
+    <div class="intro">知途以 7 字形悬伸握把为核心形态：感知与交互集中在横把内，杖身走线隐藏，杖头集成测距与警示。全部安全功能本地运行，断网可用。</div>
+    <div class="mods">
+      <div class="mod"><div class="n">1</div><div><b>智能握把模块</b><p>集成摄像头、双振动马达、控制电路板与电池，承担感知、决策与触觉反馈</p></div></div>
+      <div class="mod"><div class="n">2</div><div><b>肘节与伸缩结构</b><p>7字形悬伸把与杖身稳固连接，伸缩锁扣支持 850–1100mm 长度调节</p></div></div>
+      <div class="mod"><div class="n">3</div><div><b>杖身杆体</b><p>铝合金管材，内部走线，轻量坚固，防水防尘</p></div></div>
+      <div class="mod"><div class="n">4</div><div><b>传感模块</b><p>三路超声波测距 + 光敏元件，支撑避障分级与夜间警示联动</p></div></div>
+      <div class="mod"><div class="n">5</div><div><b>杖头保护组件</b><p>环形警示灯与耐磨橡胶杖尖，提升夜间可见性与多地面支撑</p></div></div>
+    </div>
+  </div>
+
+  <div class="center">
+    <svg viewBox="0 0 660 1200">
+      <defs>
+        <linearGradient id="gShell" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#46525f"/><stop offset=".5" stop-color="#232b35"/><stop offset="1" stop-color="#12171e"/>
+        </linearGradient>
+        <linearGradient id="gSilver" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#e2e7ec"/><stop offset=".45" stop-color="#aab4bf"/><stop offset="1" stop-color="#78838f"/>
+        </linearGradient>
+        <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6db3ef"/><stop offset="1" stop-color="#2b6cb0"/>
+        </linearGradient>
+        <linearGradient id="gPcb" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2f9e63"/><stop offset="1" stop-color="#17603a"/>
+        </linearGradient>
+        <radialGradient id="gLens" cx=".35" cy=".35" r=".9">
+          <stop offset="0" stop-color="#8fc3e8"/><stop offset=".5" stop-color="#1d4a7a"/><stop offset="1" stop-color="#0b1520"/>
+        </radialGradient>
+        <pattern id="knurl" width="10" height="30" patternUnits="userSpaceOnUse">
+          <rect width="10" height="30" fill="#2c3540"/><rect x="3" width="2.4" height="30" fill="#4a5663"/>
+        </pattern>
+        <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- ===== 爆炸部件 ===== -->
+      <!-- 1 镜头 -->
+      <circle cx="185" cy="78" r="24" fill="url(#gShell)"/><circle cx="185" cy="78" r="14" fill="url(#gLens)"/><circle cx="180" cy="73" r="4" fill="#cfe6f8" opacity=".8"/>
+      <!-- 2 上壳 -->
+      <rect x="225" y="42" width="200" height="34" rx="17" fill="url(#gShell)"/>
+      <!-- 3 滚花握把 -->
+      <rect x="235" y="112" width="180" height="30" rx="15" fill="url(#knurl)"/>
+      <!-- 4 双马达 -->
+      <circle cx="268" cy="188" r="19" fill="#232b35" stroke="#d97a2b" stroke-width="3.5"/>
+      <circle cx="326" cy="188" r="19" fill="#232b35" stroke="#d97a2b" stroke-width="3.5"/>
+      <circle cx="268" cy="188" r="6" fill="#d97a2b"/><circle cx="326" cy="188" r="6" fill="#d97a2b"/>
+      <!-- 5 PCB -->
+      <rect x="245" y="240" width="160" height="28" rx="4" fill="url(#gPcb)"/>
+      <rect x="258" y="247" width="18" height="14" rx="2" fill="#0d2438"/>
+      <rect x="284" y="247" width="10" height="14" rx="2" fill="#0d2438"/>
+      <rect x="302" y="247" width="26" height="14" rx="2" fill="#cfd6dd"/>
+      <rect x="338" y="247" width="14" height="14" rx="2" fill="#0d2438"/>
+      <rect x="360" y="247" width="20" height="14" rx="2" fill="#f0c674"/>
+      <!-- 6 电池 -->
+      <rect x="250" y="300" width="66" height="24" rx="12" fill="url(#gBlue)"/>
+      <rect x="322" y="300" width="66" height="24" rx="12" fill="url(#gBlue)"/>
+      <!-- 7 下壳 -->
+      <rect x="225" y="360" width="200" height="34" rx="17" fill="url(#gShell)"/>
+      <!-- 8 肘节 -->
+      <path d="M430 377 H 497 V 448" stroke="url(#gShell)" stroke-width="28" fill="none" stroke-linecap="round"/>
+      <!-- 9 上管 -->
+      <rect x="484" y="452" width="26" height="150" rx="12" fill="url(#gSilver)"/>
+      <path d="M497 460 V 594" stroke="#5a6572" stroke-width="2" stroke-dasharray="5 7"/>
+      <!-- 10 锁扣 -->
+      <rect x="478" y="620" width="38" height="20" rx="7" fill="url(#gShell)"/>
+      <!-- 11 下管 -->
+      <rect x="486" y="658" width="22" height="150" rx="10" fill="url(#gSilver)"/>
+      <!-- 12 传感模块 -->
+      <circle cx="497" cy="845" r="30" fill="#1a2129"/>
+      <circle cx="480" cy="838" r="5.5" fill="#2e8b8b"/><circle cx="497" cy="860" r="5.5" fill="#2e8b8b"/><circle cx="514" cy="838" r="5.5" fill="#2e8b8b"/>
+      <!-- 13 环形警示灯 -->
+      <circle cx="497" cy="920" r="24" fill="#10151c"/><circle cx="497" cy="920" r="24" fill="none" stroke="#2e8b8b" stroke-width="7" filter="url(#glow)"/>
+      <!-- 14 杖尖 -->
+      <path d="M482 975 h 30 v 22 a 15 15 0 0 1 -30 0 z" fill="url(#gShell)"/>
+
+      <!-- ===== 引线 + 标签 ===== -->
+      <g stroke="#8fa3b5" stroke-width="1.2" fill="none">
+        <path d="M161 78 H 140"/>
+        <path d="M425 59 H 526"/>
+        <path d="M235 127 H 140"/>
+        <path d="M345 188 H 526"/>
+        <path d="M245 254 H 140"/>
+        <path d="M388 312 H 526"/>
+        <path d="M425 377 H 520" opacity="0"/>
+        <path d="M225 377 H 140"/>
+        <path d="M510 400 H 560" opacity="0"/>
+        <path d="M484 500 H 140"/>
+        <path d="M516 630 H 526"/>
+        <path d="M486 710 H 140"/>
+        <path d="M527 845 H 526"/>
+        <path d="M473 920 H 140"/>
+        <path d="M512 990 H 526"/>
+      </g>
+      <g font-family="Microsoft YaHei" font-weight="700" font-size="14.5" fill="#16324f">
+        <text x="136" y="74" text-anchor="end">摄像头镜头</text>
+        <text x="530" y="56">握把上壳</text>
+        <text x="136" y="123" text-anchor="end">滚花防滑握把</text>
+        <text x="530" y="185">双振动马达 ×2</text>
+        <text x="136" y="250" text-anchor="end">控制电路板</text>
+        <text x="530" y="309">18650 电池组</text>
+        <text x="136" y="373" text-anchor="end">握把下壳</text>
+        <text x="136" y="496" text-anchor="end">杖身 · 内部走线</text>
+        <text x="530" y="627">伸缩锁扣</text>
+        <text x="136" y="706" text-anchor="end">杖身下管</text>
+        <text x="530" y="842">超声波 ×3</text>
+        <text x="136" y="916" text-anchor="end">环形警示灯</text>
+        <text x="530" y="987">橡胶杖尖</text>
+      </g>
+      <g font-family="Microsoft YaHei" font-size="11.5" fill="#6b8194">
+        <text x="530" y="74">ESP32-CAM 前端</text>
+        <text x="136" y="140" text-anchor="end">贴合手型 · 内置马达</text>
+        <text x="530" y="203">节奏触觉反馈</text>
+        <text x="136" y="268" text-anchor="end">Arduino Uno 主控</text>
+        <text x="530" y="327">约 8–12 小时续航</text>
+        <text x="136" y="514" text-anchor="end">铝合金管材</text>
+        <text x="530" y="645">850–1100mm 可调</text>
+        <text x="136" y="724" text-anchor="end">防水防尘走线</text>
+        <text x="530" y="860">前 / 左 / 右 测距</text>
+        <text x="136" y="934" text-anchor="end">夜间自动点亮</text>
+        <text x="530" y="1005">耐磨 · 多地面支撑</text>
+      </g>
+      <text x="530" y="392" font-family="Microsoft YaHei" font-weight="700" font-size="14.5" fill="#16324f">肘节连接</text>
+      <path d="M511 396 H 526" stroke="#8fa3b5" stroke-width="1.2" fill="none"/>
+    <ellipse cx="497" cy="1035" rx="70" ry="10" fill="#16324f" opacity=".07"/></svg>
+  </div>
+
+  <div class="right">
+    <div class="sec">核心功能</div>
+    <div class="featcard">
+      <div class="frow"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 7-7M19 12a7 7 0 0 1-7 7"/></svg></div><div><b>主动感知</b><p>三路超声波 + AI 视觉，提前识别障碍与路况</p></div></div>
+      <div class="frow"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h3l2-6 3 12 2-9 2 3h4"/></svg></div><div><b>触觉语言</b><p>哒-哒=左 · 哒——=右 · 哒哒哒=前方</p></div></div>
+      <div class="frow"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v10M8 9l4 4 4-4"/><circle cx="12" cy="19" r="2"/></svg></div><div><b>摔倒报警</b><p>六轴陀螺仪检测，3 秒倒计时，拍打 3 下取消</p></div></div>
+      <div class="frow"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="4"/><circle cx="12" cy="10" r="8" stroke-dasharray="4 5"/><path d="M12 14v7"/></svg></div><div><b>握持感知</b><p>离手自动向家人提醒，MAX30102 实时检测</p></div></div>
+      <div class="frow"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 4a7 7 0 0 1 7 7c0 4-7 9-7 9s-7-5-7-9a7 7 0 0 1 7-7z"/><path d="M9 9l6 6"/></svg></div><div><b>离线可用</b><p>避障与报警全部本地运行，安全不依赖网络</p></div></div>
+      <div class="frow"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg></div><div><b>夜间安全</b><p>光敏联动环形警示灯，让别人看见你</p></div></div>
+    </div>
+
+    <div class="partcard">
+      <div class="sec" style="margin-bottom:14px;">部件清单</div>
+      <ol>
+        <li>智能握把组件（上壳 / 下壳 / 滚花握把）×1</li>
+        <li>ESP32-CAM 摄像头模组 ×1</li>
+        <li>硬币振动马达 ×2</li>
+        <li>控制电路板（Arduino Uno）×1</li>
+        <li>18650 锂电池 ×2（2600mAh）</li>
+        <li>伸缩杖身（上管 / 下管 / 锁扣）×1</li>
+        <li>HC-SR04 超声波传感器 ×3</li>
+        <li>六轴陀螺仪 / 握持 / 光敏模组 ×1</li>
+        <li>环形警示灯头 + 橡胶杖尖 ×1</li>
+      </ol>
+      <div class="note">* 本图为工业设计爆炸示意，用于表达结构分层与部件关系；当前原型以面包板 + PVC 管验证，形态向本目标收敛。</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -7,7 +7,7 @@
 <img src="https://img.shields.io/badge/ESP32--CAM-上传桥-E7352C?style=flat-square&logo=espressif&logoColor=white" />
 <img src="https://img.shields.io/badge/FastAPI-服务器-009688?style=flat-square&logo=fastapi&logoColor=white" />
 <img src="https://img.shields.io/badge/YOLOv8n-视觉识别-111F68?style=flat-square" />
-<img src="https://img.shields.io/badge/成本-约1000元-D97A2B?style=flat-square" />
+<img src="https://img.shields.io/badge/成本-约555元-D97A2B?style=flat-square" />
 <img src="https://img.shields.io/badge/许可-课程作品-6E6E6E?style=flat-square" />
 
 </div>
@@ -195,7 +195,7 @@ python android/build_apk.py        # 需 Android SDK；debug.keystore 会自动�
 | 杖身 | PVC 管 + 弯头 | 1 | 15 元 |
 | 摄像头 | ESP32-CAM | 1 | 69 元 |
 
-**物料成本约 1000 元。**
+**物料成本约 555 元**（电子件 355 + 外壳/导线/辅料/备件/损耗 200）。
 
 ### 引脚表（guide_cane_v9，以固件为准）
 

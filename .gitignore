@@ -40,3 +40,15 @@ _*.html
 
 # 本地运行配置（可含口令）
 .env
+
+# 多模态融合层演示数据集（推流会写入，保持真实样本纯净）
+server/dataset/
+server/dataset_demo/
+
+# 路演中间产物（备份/暂存/二维码/演讲稿生成脚本）
+output/_*
+output/feishu_*.md
+output/feishu_auth_qr.png
+output/make_*.py
+output/brief-compose/
+output/知途AI引路杖_最终修复版.pptx

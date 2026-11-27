@@ -40,11 +40,37 @@
     </div>
   </div>
 
+  <style>
+  .fusion-bar{display:flex;align-items:center;gap:14px;margin:0 18px 14px;padding:12px 18px;
+    border-radius:14px;background:rgba(20,19,15,.55);border:1px solid rgba(255,255,255,.12)}
+  .fusion-bar[data-ev="STOP"]{border-color:rgba(228,96,79,.6);box-shadow:0 0 22px rgba(228,96,79,.25)}
+  .fb-ev{font-size:22px;font-weight:800;letter-spacing:.06em;color:#9AA3AF}
+  .fusion-bar[data-ev="STOP"] .fb-ev{color:#E4604F}
+  .fusion-bar[data-ev="AVOID_LEFT"] .fb-ev,.fusion-bar[data-ev="AVOID_RIGHT"] .fb-ev{color:#6FA8FF}
+  .fusion-bar[data-ev="CAUTION"] .fb-ev{color:#FFC53D}
+  .fusion-bar[data-ev="SAFE"] .fb-ev{color:#3DDC97}
+  .fb-marks{display:flex;gap:6px}
+  .fb-mark{font-size:11px;padding:3px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.18);color:#C7CDD6}
+  .fb-mark.ok{color:#3DDC97;border-color:rgba(61,220,151,.5)}
+  .fb-mark.warn{color:#FFC53D;border-color:rgba(255,197,61,.5)}
+  .fb-mark.info{color:#6FA8FF;border-color:rgba(111,168,255,.5)}
+  .fb-why{font-size:13px;color:rgba(247,246,243,.75)}
+  .fb-sp{flex:1}
+  .fb-vf{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#8A93A0}
+  </style>
+  <div class="fusion-bar" id="fusionBar" hidden>
+    <span class="fb-ev" id="fbEv">—</span>
+    <span class="fb-marks" id="fbMarks"></span>
+    <span class="fb-why" id="fbWhy">等待融合数据</span>
+    <span class="fb-sp"></span>
+    <span class="fb-vf" id="fbVf"></span>
+  </div>
   <div class="live-foot">
     <span>状态 <b id="fState">—</b></span>
     <span>环境光 <b id="fLux">—</b></span>
     <span>电量 <b id="fBat">—</b></span>
     <span>帧数 <b id="fFrames">0</b></span>
+    <span>数据集 <b id="fDs">0</b> 条</span>
     <span>数据源 <b id="fSrc">模拟</b></span>
     <span id="fTime">—</span>
   </div>
@@ -132,6 +158,36 @@
       .catch(function () {});
   }
 
+  /* ---- 多模态融合事件（/fusion） ---- */
+  var FUSION_MS = 800, statsTick = 0;
+  var EV_TEXT = { STOP: '急停', AVOID_LEFT: '避左', AVOID_RIGHT: '避右', CAUTION: '注意', SAFE: '安全' };
+
+  function pullFusion() {
+    fetch('/fusion', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.last) return;
+        var bar = document.getElementById('fusionBar');
+        bar.hidden = false;
+        var ev = d.last.event || 'SAFE';
+        bar.dataset.ev = ev;
+        document.getElementById('fbEv').textContent = (EV_TEXT[ev] || ev) + ' · ' + ev;
+        var marks = '';
+        if (d.last.agree) marks += '<span class="fb-mark ok">模态一致</span>';
+        if (d.last.suspect) marks += '<span class="fb-mark warn">疑似串扰·已降级</span>';
+        if (d.last.blind) marks += '<span class="fb-mark info">超声盲区·视觉补位</span>';
+        document.getElementById('fbMarks').innerHTML = marks;
+        document.getElementById('fbWhy').textContent = (d.last.reasons || []).join(' ');
+        document.getElementById('fbVf').textContent = 'vF ' + Math.round(d.last.vF) + 'cm/s · F ' + d.last.F + 'cm';
+      })
+      .catch(function () {});
+    if (++statsTick % 5 === 0) {
+      fetch('/fusion/stats', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (s) { if (s) document.getElementById('fDs').textContent = s.dataset_lines; })
+        .catch(function () {});
+    }
+  }
   function onLost() {
     miss++;
     if (realMode && miss >= MAX_MISS) {
@@ -173,6 +229,8 @@
   pullVision();
   setInterval(pullTelemetry, TELEMETRY_MS);
   setInterval(pullVision, VISION_MS);
+  pullFusion();
+  setInterval(pullFusion, FUSION_MS);
 })();
 </script>
 </body>

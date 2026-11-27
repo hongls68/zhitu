@@ -214,3 +214,28 @@ COCO 数据集里没有这些类别。要识别它们，得自己拍几百张照
 比之前估的 1–3 秒快，因为图片压到了 QVGA。
 
 **但仍然不能用来避障**——避障还是靠超声波。
+
+---
+
+## 多模态融合层（2026-11-25 加入）
+
+| 文件 | 作用 |
+|---|---|
+| `fusion.py` | 融合决策引擎：超声+视觉+IMU → 5类事件（STOP/AVOID_LEFT/AVOID_RIGHT/CAUTION/SAFE），串扰降级、盲区补位、每帧落样本 |
+| `fusion_demo.py` | 离线演示4场景，不需要服务器：`python fusion_demo.py` |
+| `fusion_train.py` | 基线训练（随机森林+MLP）：`python fusion_train.py` |
+| `fusion_push_sim.py` | 无硬件推流：按剧本喂 /telemetry+/see_json，答辩现场让大屏动起来 |
+
+### 新接口
+
+| 接口 | 方法 | 说明 |
+|---|---|---|
+| `/fusion` | GET | 最新融合决策事件（大屏徽章轮询） |
+| `/fusion/stats` | GET | 帧数/疑似串扰率/数据集条数（路演数据页引用） |
+| `/see_json` | POST | 演示用视觉结果注入（不参与本地安全决策） |
+
+### 注意
+
+- 数据集在 `server/dataset/mm.jsonl`，**推流演示的数据也会写进去**。正式采集真数据前，先把它改名备份（如 `mm-sim.jsonl`），保持真实样本纯净
+- 安全兜底仍在设备端固件（guide_cane_v9），融合层只做云端展示与数据积累——断网不影响避障，口径不变
+

@@ -26,6 +26,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from fusion import FusionEngine
 
 app = FastAPI(title="知途识别服务")
 
@@ -116,8 +117,36 @@ async def see(request: Request):
     })
     print(f"[{latest['time']}] {result['label']} ({result['conf']}) {len(data)//1024}KB {ms}ms")
 
+    engine.on_vision(result["code"], result["label"], result["conf"])
     return {"ok": True, **result}
 
+
+# ---------- 多模态融合决策层 ----------
+engine = FusionEngine(dataset_path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "dataset", "mm.jsonl"))
+
+@app.get("/fusion")
+async def fusion_latest():
+    """融合层最新决策事件（大屏/网页轮询）"""
+    return engine.snapshot()
+
+@app.get("/fusion/stats")
+async def fusion_stats():
+    """融合层统计 + 数据集规模（开发者端/路演数据页）"""
+    return engine.stats()
+
+@app.post("/see_json")
+async def see_json(request: Request):
+    """演示/联调接口：直接注入视觉结果（无摄像头时点亮融合层），不参与本地安全决策"""
+    d = await request.json()
+    code = str(d.get("code", "N"))[:1].upper()
+    if code not in ("P", "V", "L", "N"):
+        code = "N"
+    result = {"code": code, "label": str(d.get("label", ""))[:16] or "未识别",
+              "conf": float(d.get("conf", 0) or 0)}
+    latest.update({**result, "count": latest["count"] + 1,
+                   "time": datetime.now().strftime("%H:%M:%S"), "ms": 0})
+    engine.on_vision(result["code"], result["label"], result["conf"])
+    return {"ok": True, **result}
 
 @app.get("/latest")
 async def get_latest():
@@ -172,6 +201,7 @@ async def telemetry_post(request: Request):
         except Exception as e:
             print("[存库] 失败", e)
 
+    engine.on_telemetry(telemetry)
     return {"ok": True, "n": n}
 
 

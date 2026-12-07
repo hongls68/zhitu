@@ -45,6 +45,12 @@ _*.html
 server/dataset/
 server/dataset_demo/
 
+# YOLO 权重与训练数据（体积大，不进 git；脚本和实测记录进 git）
+server/*.pt
+server/coco128/
+server/coco128.zip
+server/test_bus.jpg
+
 # 路演中间产物（备份/暂存/二维码/演讲稿生成脚本）
 output/_*
 output/feishu_*.md

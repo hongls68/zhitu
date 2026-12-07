@@ -6,7 +6,7 @@
 <img src="https://img.shields.io/badge/Arduino-Uno-00979D?style=flat-square&logo=arduino&logoColor=white" />
 <img src="https://img.shields.io/badge/ESP32--CAM-上传桥-E7352C?style=flat-square&logo=espressif&logoColor=white" />
 <img src="https://img.shields.io/badge/FastAPI-服务器-009688?style=flat-square&logo=fastapi&logoColor=white" />
-<img src="https://img.shields.io/badge/YOLOv8n-视觉识别-111F68?style=flat-square" />
+<img src="https://img.shields.io/badge/YOLO26n-视觉识别-111F68?style=flat-square" />
 <img src="https://img.shields.io/badge/成本-约555元-D97A2B?style=flat-square" />
 <img src="https://img.shields.io/badge/许可-课程作品-6E6E6E?style=flat-square" />
 
@@ -236,7 +236,7 @@ python android/build_apk.py        # 需 Android SDK；debug.keystore 会自动�
 
 - **硬件标定**：三路超声波全通、光敏 >700 判暗（旧板为 <400）、握持 20000、摔倒 1.81g
 - **固件 v9**：三路避障 + TTC 分档 + 节奏编码 + 摔倒检测 + 握持检测 + 夜间警示
-- **服务器**：FastAPI + SQLite（每 10 秒存一条历史）+ YOLOv8n 推理
+- **服务器**：FastAPI + SQLite（每 10 秒存一条历史）+ **YOLO26n 推理**（2026-12-07 已切换并实测；可回退 YOLOv8n，也可切到知途自训权重 `zhitu_yolo26n_ft.pt`（COCO 公开数据 1200 张微调，mAP50 +57%），见 `server/README.md`、`docs/58`）
 - **三端网页**：首页 / 使用者 / 家属 / 开发者 / 接入硬件 + 登录注册（纯前端账号）
 - **安卓 APP**：`android/` 原生 Java 源码（蓝牙 / WebSocket / 语音播报 / 地图）
 - **部署脚本**：`deploy/` nginx + HTTPS 一键部署；`server/relay.js` WebSocket 中转
@@ -269,7 +269,7 @@ python android/build_apk.py        # 需 Android SDK；debug.keystore 会自动�
 │   └── test_* / i2c_scan/  单模块测试
 ├── web/                网页 + PWA（SW v20）★ 入口 /web/
 ├── server/
-│   ├── main.py         FastAPI + SQLite + YOLOv8n（改它要重启服务）
+│   ├── main.py         FastAPI + SQLite + 可切换 YOLO 权重（默认 yolo26n，改它要重启服务）
 │   └── relay.js        静态站 + WebSocket 中转
 ├── android/            安卓 APP 原生 Java 源码
 ├── deploy/             部署脚本 / APK / 网页包 / 演示二维码

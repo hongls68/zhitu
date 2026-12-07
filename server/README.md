@@ -1,7 +1,8 @@
 # 识别服务器部署
 
 > 目标机器：`10.1.88.112`（ubuntu，CUDA 12.8）
-> 作用：接收 ESP32-CAM 上传的图片，用 YOLOv8n 检测人 / 车 / 红绿灯，返回结果。
+> 作用：接收 ESP32-CAM 上传的图片，用服务端 YOLO 检测人 / 车 / 红绿灯，返回结果。
+> 当前默认权重是 **`yolo26n.pt`**（2026-12-07 已切换并实测）；启动参数 `ZT_MODEL` 可回退 `yolov8n.pt`，也可切到 `zhitu_yolo26n_ft.pt`（知途自己微调的权重，COCO 公开数据 1200 张 3 类，mAP50 +57%，见 `docs/58`）。换权重后必须重测延迟，未重测前不对外报新数字。
 
 ---
 
@@ -74,14 +75,30 @@ PID=$(ps -eo pid,cmd | grep "[p]ython3 main.py" | awk '{print $1}' | head -1); k
 
 **注意**：不要用 `pkill -f main.py`，会把你自己那条 SSH 命令也杀掉。
 
-第一次启动会自动下载 `yolov8n.pt`（约 6 MB）。
+第一次启动会自动下载 `yolo26n.pt`（约 5.3 MB）。
 
 看到这样就是成功了：
 
 ```
-[模型] YOLOv8n (COCO) 已加载
+[模型] YOLO26n (COCO) 已加载（yolo26n.pt）
 INFO:     Uvicorn running on http://0.0.0.0:8001
 ```
+
+回退或换模型（先把权重放到 `main.py` 同目录）：
+
+```bash
+# 回退旧基线
+ZT_MODEL=yolov8n.pt ~/zhitu-env/bin/python3 main.py
+
+# 用知途自训权重（COCO 公开数据 1200 张 3 类微调，mAP50 +57%，见 docs/58）
+ZT_MODEL=zhitu_yolo26n_ft.pt ~/zhitu-env/bin/python3 main.py
+
+# 无 NMS 端到端（默认用 NMS；本机实测 NMS 更快）
+ZT_NMS=0 ~/zhitu-env/bin/python3 main.py
+```
+
+右上角 `/latest.model` 会显示实际加载的型号；`ZT_NMS=0` 在旧版 ultralytics 上会自动回退到默认 NMS。
+**换模型 ≠ 已完成升级**：要重新测 `/see` 的推理耗时和误检情况，再把口径写进 `docs/28`、`docs/56`。本地实测脚本：`python bench_yolo.py --n 50`。
 
 ---
 
@@ -155,13 +172,19 @@ const char* SERVER_URL = "http://10.1.88.112:8001/see";
 
 ### 模型下载卡住
 
-`yolov8n.pt` 从 GitHub 拉，可能很慢。手动下载：
+当前默认 `yolo26n.pt` 从 GitHub 拉，可能很慢。手动下载：
+
+```bash
+wget https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt
+```
+
+放在 `main.py` 同一个目录。旧基线 `yolov8n.pt` 的下载地址是：
 
 ```bash
 wget https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt
 ```
 
-放在 `main.py` 同一个目录。
+官方页：<https://docs.ultralytics.com/zh/models/yolo26/>。注意官方给出的 CPU / T4 数字不是本项目实测，不能直接拿去答辩。
 
 ### 不想装模型，先跑通链路
 
@@ -185,7 +208,7 @@ sudo lsof -i:8001     # 看谁占着
 
 ## 八、识别能力说明
 
-用的是 **YOLOv8n 预训练模型（COCO 80 类）**，能直接识别：
+当前默认用的是 **YOLO26n 预训练模型（COCO 80 类）**；回退 `ZT_MODEL=yolov8n.pt` 后类别映射不变，能直接识别：
 
 | 能识别 | 对应代码 | 给拐杖的信号 |
 |---|---|---|
@@ -207,11 +230,12 @@ COCO 数据集里没有这些类别。要识别它们，得自己拍几百张照
 |---|---|
 | 拍照 | 约 100 ms |
 | 上传（QVGA 320×240） | 约 200–500 ms |
-| 服务器推理（GPU） | 约 20–50 ms |
+| 服务器推理（GPU） | 约 7.11 ms 均值（本地 RTX 5070，YOLO26n；部署端未重测） |
 | 返回 + 串口发给 Uno | 约 50 ms |
-| **合计** | **约 0.5–1 秒** |
+| **合计** | **约 0.5–1 秒**（瓶颈仍是拍照与上传） |
 
 比之前估的 1–3 秒快，因为图片压到了 QVGA。
+**推理数字是 2026-12-07 本地实测**（50 帧、p95 11.29ms）；旧 YOLOv8n 同机 5.29ms，升级不是为了提速。
 
 **但仍然不能用来避障**——避障还是靠超声波。
 

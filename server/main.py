@@ -1,14 +1,18 @@
 """
 知途 · 识别服务器
 
-接收 ESP32-CAM 上传的图片，用 YOLOv8n 检测，返回识别结果。
+接收 ESP32-CAM 上传的图片，用 YOLO 检测人 / 车 / 红绿灯，返回识别结果。
 网页端轮询 /latest 显示最新结果。
 
 启动：
-    python3 main.py
-默认端口 8000。
+    python3 main.py                         # 默认 yolo26n.pt（2026-12-07 已实测）
+    ZT_MODEL=yolov8n.pt python3 main.py     # 回退到旧模型基线
+    ZT_MODEL=yolo11n.pt python3 main.py     # 切换到 YOLO11n
+    ZT_NMS=0 python3 main.py                # 无 NMS 端到端（默认用 NMS，本机实测更快）
+默认端口 8001。
 
-没装 ultralytics 时自动降级为「假数据模式」，用于先跑通链路。
+没装 ultralytics 或没放权重时自动降级为「假数据模式」，用于先跑通链路。
+切换模型只改启动参数，不改识别结果映射（P / V / L / N）。
 """
 
 import io
@@ -38,22 +42,43 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ---------- 模型（可选） ----------
+# ---------- 模型（可选，可替换） ----------
 MODEL = None
 MODEL_NAME = "未加载"
 
+# 默认已切到 YOLO26n（2026-12-07 实测）；ZT_MODEL 可回退到 yolov8n.pt 对比
+MODEL_PATH = os.getenv("ZT_MODEL", "yolo26n.pt").strip() or "yolo26n.pt"
+MODEL_LABEL = os.getenv("ZT_MODEL_NAME", "").strip()
+USE_NMS = os.getenv("ZT_NMS", "1").strip().lower() not in ("0", "false", "no")
+
+
+def guess_model_name(path: str) -> str:
+    """从权重文件名生成展示名，避免换来换去网页还写 YOLOv8n。"""
+    base = os.path.splitext(os.path.basename(path))[0].lower()
+    if base.startswith("zhitu_"):
+        pretty = "知途自训 YOLO26n（3类微调）" if "yolo26" in base else "知途自训模型"
+        return pretty
+    for prefix, pretty in (("yolo26", "YOLO26"), ("yolo11", "YOLO11"), ("yolov8", "YOLOv8")):
+        if base.startswith(prefix):
+            size = base[len(prefix):] or "n"
+            return f"{pretty}{size} (COCO)"
+    return f"{os.path.basename(path)} (COCO)"
+
+
 # 只在本机已有模型文件时才加载，避免启动时联网下载卡住
-if os.path.exists("yolov8n.pt"):
+if os.path.exists(MODEL_PATH):
     try:
         from ultralytics import YOLO
-        MODEL = YOLO("yolov8n.pt")
-        MODEL_NAME = "YOLOv8n (COCO)"
-        print(f"[模型] {MODEL_NAME} 已加载")
+        MODEL = YOLO(MODEL_PATH)
+        MODEL_NAME = MODEL_LABEL or guess_model_name(MODEL_PATH)
+        if not USE_NMS:
+            MODEL_NAME += " · 无NMS"
+        print(f"[模型] {MODEL_NAME} 已加载（{MODEL_PATH}）")
     except Exception as e:
         print(f"[模型] 加载失败，进入假数据模式：{e}")
 else:
-    print("[模型] 未找到 yolov8n.pt，进入假数据模式（链路可测，不真识别）")
-    print("[模型] 补模型：把 yolov8n.pt 放到本目录，重启即可")
+    print(f"[模型] 未找到 {MODEL_PATH}，进入假数据模式（链路可测，不真识别）")
+    print("[模型] 回退/切换：把 yolo26n.pt / yolov8n.pt / zhitu_yolo26n_ft.pt 放到本目录，启动时设 ZT_MODEL=文件名")
 
 # ---------- 最新结果 ----------
 latest = {
@@ -69,6 +94,7 @@ latest = {
 # 只关心几类：人、车、交通灯
 CLASS_MAP = {
     "person":       ("P", "人"),
+    "vehicle":      ("V", "车辆"),   # 知途自训模型（3类微调）把车合并成一类
     "bicycle":      ("V", "自行车"),
     "car":          ("V", "汽车"),
     "motorcycle":   ("V", "摩托车"),
@@ -92,7 +118,17 @@ async def see(request: Request):
         if img is None:
             return JSONResponse({"ok": False, "error": "图片解码失败"}, status_code=400)
 
-        r = MODEL(img, verbose=False)[0]
+        # YOLO26 支持 nms=False 端到端；老版本 ultralytics 不认这个参数，自动回退
+        predict_kwargs = {"verbose": False}
+        if not USE_NMS:
+            predict_kwargs["nms"] = False
+        try:
+            r = MODEL(img, **predict_kwargs)[0]
+        except TypeError:
+            if not USE_NMS:
+                print("[模型] 当前 ultralytics 不支持 nms=False，已回退到默认 NMS")
+            r = MODEL(img, verbose=False)[0]
+
         best = None
         for box in r.boxes:
             name = MODEL.names[int(box.cls)]
@@ -345,7 +381,7 @@ HTML = """<!DOCTYPE html>
     <span class="model" id="model">—</span>
   </header>
 
-  <p class="sub">ESP32-CAM 拍照 → YOLOv8n 识别 → 网页展示。数据来自 <code>/latest</code>，每 800ms 刷新。</p>
+  <p class="sub">ESP32-CAM 拍照 → 服务端 YOLO 识别（型号见右上角）→ 网页展示。数据来自 <code>/latest</code>，每 800ms 刷新。</p>
 
   <div class="grid">
     <section class="main">

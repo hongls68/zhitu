@@ -58,3 +58,7 @@ output/feishu_auth_qr.png
 output/make_*.py
 output/brief-compose/
 output/知途AI引路杖_最终修复版.pptx
+
+# 表格生成中间素材与工作目录（正式 xlsx 仍提交）
+.sheet-materials/
+docs/.*.ref/

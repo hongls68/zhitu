@@ -62,3 +62,13 @@ output/知途AI引路杖_最终修复版.pptx
 # 表格生成中间素材与工作目录（正式 xlsx 仍提交）
 .sheet-materials/
 docs/.*.ref/
+
+# 固件真实配置：含 WiFi 密码，只留模板在仓库
+code/config.h
+code/cam_uploader/config.h
+code/zhitu_uploader/config.h
+
+# 本地备份与个人材料，不进仓库
+output/backup_*/
+output/年度总结_*改前备份*
+docs/智能创造者实验班-*.docx

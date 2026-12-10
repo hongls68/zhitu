@@ -1,0 +1,37 @@
+/* ============================================================
+   知途 · 全局配置模板
+   ------------------------------------------------------------
+   用法：
+       1. 复制本文件为 code/config.h
+              cp code/config.h.example code/config.h
+       2. 填入你自己的 WiFi 与服务器地址
+       3. 运行一次分发脚本，让各固件目录拿到同一份配置：
+              python tools/sync_config.py
+
+   code/config.h 已被 .gitignore 排除，不会被提交。
+   这样真实密码只留在你本机，不会进仓库、不会进历史。
+
+   【演示前必改】Cloudflare Tunnel 每次重启都会换域名！
+   拿到新的 https://xxxx.trycloudflare.com 后，把下面的
+   ZT_TELEMETRY_URL 换成新地址，重新运行同步脚本并烧录 ESP32。
+   同一局域网内演示可以直接用局域网地址，不用隧道。
+   ============================================================ */
+#ifndef ZHITU_CONFIG_H
+#define ZHITU_CONFIG_H
+
+/* ---------- WiFi（必须与服务器同网，仅支持 2.4GHz）----------
+   注意：手机热点是独立 NAT 网段，通常访问不到内网服务器。
+   要让 ESP32 与服务器互通，两者必须连同一个 2.4G 路由器。 */
+#define ZT_WIFI_SSID "YOUR_WIFI_SSID"
+#define ZT_WIFI_PASS "YOUR_WIFI_PASS"
+
+/* ---------- 拐杖遥测上报（zhitu_uploader 用）----------
+   末尾是 /telemetry，不要改成 /see。
+   把 192.168.1.100 换成你服务器在局域网内的实际地址。 */
+#define ZT_TELEMETRY_URL "http://192.168.1.100:8001/telemetry"
+
+/* ---------- 摄像头识别上传（cam_uploader 用）----------
+   末尾是 /see，返回单字符识别结果给 Uno。 */
+#define ZT_VISION_URL "http://192.168.1.100:8001/see"
+
+#endif /* ZHITU_CONFIG_H */
